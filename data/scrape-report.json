@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-01T09:24:09.078Z",
-  "totaalNieuw": 26906,
+  "timestamp": "2026-12-02T10:58:28.962Z",
+  "totaalNieuw": 17321,
   "bronnen": {
-    "Marktplaats": 20026,
-    "Gaspedaal": 3716,
-    "ViaBovag": 24,
-    "AutoTrack": 1449,
-    "AutoScout24": 1509,
+    "Marktplaats": 10401,
+    "Gaspedaal": 3712,
+    "ViaBovag": 25,
+    "AutoTrack": 1489,
+    "AutoScout24": 1512,
     "AutoTrader": 182
   }
 }
