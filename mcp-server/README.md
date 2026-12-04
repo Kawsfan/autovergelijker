@@ -15,7 +15,8 @@ server-side in de Worker.
 | Tool | Wat |
 |---|---|
 | `search_listings` | Zoek/filter in het actuele aanbod (merk, model, prijs, jaar, km, brandstof, carrosserie, transmissie), gesorteerd op dealscore. |
-| `get_market_stats` | Marktstatistieken per merk: gemiddelde/mediaan prijs, prijsrange, trend t.o.v. ~30 dagen terug. |
+| `get_market_stats` | Marktstatistieken per merk, of per merk+model voor een specifiek model: gemiddelde/mediaan prijs, prijsrange, trend t.o.v. ~30 dagen terug. |
+| `get_listing_details` | Volledige gegevens van één advertentie by id: prijshistorie, eersteGezien, afschrijving per jaar/km, prijstrend -- velden die `search_listings` bewust weglaat. |
 | `get_dealscore_uitleg` | Uitleg van de dealscore-methodiek. |
 
 ## AI-zoekassistent voor sitebezoekers (`POST /ask`)

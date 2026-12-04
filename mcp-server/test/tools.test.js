@@ -11,7 +11,10 @@ const {
   filterListings,
   sorteerOpDealscore,
   zoekListings,
+  marktSegmentKey,
   marktStatsVoorMerk,
+  volledigeListingDetails,
+  vindListingById,
   DEALSCORE_UITLEG,
   MAX_LIMIET,
   DEFAULT_LIMIET,
@@ -146,10 +149,39 @@ test('DEALSCORE_UITLEG', async (t) => {
   });
 });
 
+test('marktSegmentKey', async (t) => {
+  await t.test('alleen merk', () => {
+    assert.equal(marktSegmentKey('Audi'), 'audi');
+  });
+
+  await t.test('merk + model zonder spatie in het model', () => {
+    assert.equal(marktSegmentKey('Volkswagen', 'Golf'), 'volkswagen_golf');
+  });
+
+  await t.test('merk + model MET spatie in het model -- identiek aan scrape.js/generate-occasions.js, anders matcht een opzoeking nooit met de echte data', () => {
+    assert.equal(marktSegmentKey('Tesla', 'Model 3'), 'tesla_model_3');
+  });
+
+  await t.test('merk zelf met spatie', () => {
+    assert.equal(marktSegmentKey('Land Rover', 'Range Rover Evoque'), 'land_rover_range_rover_evoque');
+  });
+
+  await t.test('ontbrekend merk geeft lege string als basis', () => {
+    assert.equal(marktSegmentKey(null), '');
+    assert.equal(marktSegmentKey(undefined, 'Golf'), '_golf');
+  });
+});
+
 test('marktStatsVoorMerk', async (t) => {
   const historie = [
-    { datum: '2026-08-01', segmenten: { audi: { n: 500, avg: 20000, med: 18000, min: 5000, max: 60000, p25: 12000, p75: 26000 } } },
-    { datum: '2026-08-31', segmenten: { audi: { n: 520, avg: 21500, med: 19000, min: 5000, max: 62000, p25: 12500, p75: 27000 } } },
+    { datum: '2026-08-01', segmenten: {
+      audi: { n: 500, avg: 20000, med: 18000, min: 5000, max: 60000, p25: 12000, p75: 26000 },
+      tesla_model_3: { n: 90, avg: 24000, med: 23500, min: 15000, max: 40000, p25: 20000, p75: 28000 },
+    } },
+    { datum: '2026-08-31', segmenten: {
+      audi: { n: 520, avg: 21500, med: 19000, min: 5000, max: 62000, p25: 12500, p75: 27000 },
+      tesla_model_3: { n: 95, avg: 25200, med: 24000, min: 15500, max: 41000, p25: 20500, p75: 29000 },
+    } },
   ];
 
   await t.test('geeft de laatste entry + trend t.o.v. ~30 dagen terug', () => {
@@ -157,6 +189,7 @@ test('marktStatsVoorMerk', async (t) => {
     assert.equal(r.datum, '2026-08-31');
     assert.equal(r.gemiddeldePrijs, 21500);
     assert.equal(r.aantalAdvertenties, 520);
+    assert.equal(r.model, null);
     assert.equal(r.trend30Dagen.percentage, 7.5);
     assert.equal(r.trend30Dagen.referentieDatum, '2026-08-01');
   });
@@ -180,5 +213,63 @@ test('marktStatsVoorMerk', async (t) => {
     const kort = [{ datum: '2026-08-30', segmenten: { audi: { n: 1, avg: 100 } } }, { datum: '2026-08-31', segmenten: { audi: { n: 1, avg: 110 } } }];
     const r = marktStatsVoorMerk(kort, 'Audi');
     assert.equal(r.trend30Dagen, null);
+  });
+
+  await t.test('merk + model samen geeft het modelsegment terug, inclusief een model met spatie in de naam', () => {
+    const r = marktStatsVoorMerk(historie, 'Tesla', 'Model 3');
+    assert.equal(r.merk, 'Tesla');
+    assert.equal(r.model, 'Model 3');
+    assert.equal(r.aantalAdvertenties, 95);
+    assert.equal(r.mediaanPrijs, 24000);
+    assert.ok(r.trend30Dagen);
+  });
+
+  await t.test('merk + onbekend model geeft null (merk zelf bestaat wel)', () => {
+    assert.equal(marktStatsVoorMerk(historie, 'Tesla', 'Model Onbekend'), null);
+  });
+});
+
+test('vindListingById / volledigeListingDetails', async (t) => {
+  const volledigeListing = {
+    id: 'mp-123', titel: 'VW Golf 8', merk: 'Volkswagen', model: 'Golf', prijs: 21000, jaar: 2020, km: 55000,
+    brandstof: 'Diesel', carrosserie: 'Hatchback', transmissie: 'Handgeschakeld', kleur: 'Grijs', locatie: 'Utrecht',
+    bron: 'Marktplaats', url: 'https://example.com/golf', bijgewerkt: '2026-12-01', eersteGezien: '2026-09-01',
+    dealScore: 85, dealBasis: 'regressie', afschrijvingJaar: 1200, afschrijvingKm: 8000, priceTrend: 'dalend',
+    verdachtGoedkoop: false, prijsHistorie: [{ datum: '2026-09-01', prijs: 22000 }, { datum: '2026-10-01', prijs: 21000 }],
+    imgSrc: 'https://example.com/foto.jpg', imgs: ['a', 'b'],
+  };
+
+  await t.test('vindt een bestaande advertentie by id en geeft alle detailvelden terug', () => {
+    const r = vindListingById([volledigeListing], 'mp-123');
+    assert.ok(r);
+    assert.equal(r.id, 'mp-123');
+    assert.deepEqual(r.prijsHistorie, volledigeListing.prijsHistorie);
+    assert.equal(r.eersteGezien, '2026-09-01');
+    assert.equal(r.afschrijvingJaar, 1200);
+    assert.equal(r.priceTrend, 'dalend');
+  });
+
+  await t.test('bevat geen imgs/imgSrc-ruis (zelfde afspraak als compacteListing)', () => {
+    const r = volledigeListingDetails(volledigeListing);
+    assert.equal('imgs' in r, false);
+    assert.equal('imgSrc' in r, false);
+  });
+
+  await t.test('onbekend id geeft null', () => {
+    assert.equal(vindListingById([volledigeListing], 'mp-does-not-exist'), null);
+  });
+
+  await t.test('ontbrekend id of lege/ontbrekende lijst geeft null, geen crash', () => {
+    assert.equal(vindListingById([volledigeListing], null), null);
+    assert.equal(vindListingById([], 'mp-123'), null);
+    assert.equal(vindListingById(null, 'mp-123'), null);
+  });
+
+  await t.test('ontbrekende optionele velden worden null/lege array, geen crash', () => {
+    const r = volledigeListingDetails({ id: 'mp-999', titel: 'Kale advertentie' });
+    assert.equal(r.kleur, null);
+    assert.equal(r.dealScore, null);
+    assert.deepEqual(r.prijsHistorie, []);
+    assert.equal(r.verdachtGoedkoop, false);
   });
 });

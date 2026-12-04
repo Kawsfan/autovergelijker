@@ -1978,7 +1978,7 @@ async function main() {
     const _segMap = {};
     for (const l of (data.listings || [])) {
       if (!l.merk || !l.prijs || l.prijs < 500 || l.prijs > 300000) continue;
-      const _key = (l.merk + (l.model ? '_' + l.model : '')).toLowerCase().replace(/\\s+/g, '_');
+      const _key = (l.merk + (l.model ? '_' + l.model : '')).toLowerCase().replace(/\s+/g, '_');
       if (!_segMap[_key]) _segMap[_key] = [];
       _segMap[_key].push(l.prijs);
     }
