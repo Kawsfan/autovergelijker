@@ -115,3 +115,50 @@ deployen -- zie `.assetsignore`, die deze map daar nu expliciet van uitsluit).
 
 Live op `https://mcp.carkijker.nl/` (sinds 12 nov 2026) -- staat verwerkt in
 `/voor-agents/`, `llms.txt` en `ASK_URL` in `ai-zoeken/index.html`.
+
+## Registreren in de officiële MCP-registry
+
+`server.json` in deze map staat klaar om de server aan te melden bij de
+officiële MCP-registry (`registry.modelcontextprotocol.io`) -- dat is de
+bron die Smithery, PulseMCP en Docker Hub automatisch van voeden, dus één
+keer hier publiceren is in principe genoeg. Geen review, geen auth/OAuth
+nodig op de server zelf -- de registry checkt alleen dat je het domein
+`carkijker.nl` bezit.
+
+**Dit moet buiten deze sandbox gebeuren** (de `mcp-publisher` CLI vereist
+een npm-install, en package-managers staan in deze cloud-omgeving uit):
+
+1. Installeer de CLI lokaal: `npm install -g @modelcontextprotocol/publisher`
+   (of de huidige aanbevolen manier op
+   [modelcontextprotocol.io/registry](https://modelcontextprotocol.io/registry) --
+   het pakket/commando kan inmiddels anders heten, dit is een preview-product).
+2. Genereer een sleutelpaar en log in met de domeinnaam-methode:
+   ```bash
+   mcp-publisher login dns --domain=carkijker.nl
+   ```
+   Dit commando geeft een regel terug in de vorm
+   `v=MCPv1; k=ed25519; p=<base64-sleutel>`.
+3. Zet die regel als **DNS TXT-record op de apex van `carkijker.nl`** (dus
+   direct op `carkijker.nl`, niet op een subdomein zoals `_mcp.carkijker.nl`)
+   via het Cloudflare DNS-dashboard. Propagatie kan een paar minuten tot
+   (in uitzonderingsgevallen) 24 uur duren.
+4. Valideer en publiceer vanuit deze map:
+   ```bash
+   cd mcp-server
+   mcp-publisher validate
+   mcp-publisher publish
+   ```
+5. Check het resultaat op `https://registry.modelcontextprotocol.io` en meld
+   de server daarna (vrijwillig, lage moeite) ook aan bij
+   [glama.ai/mcp/servers](https://glama.ai/mcp/servers) (GitHub-login, indexeert
+   publieke repo's automatisch) en [mcp.so](https://mcp.so) (Submit-knop).
+
+> **Let op:** de exacte CLI-commando's/schema-URL hierboven komen uit de
+> documentatie van begin december 2026 -- de officiële registry is nog in
+> preview en kan tussentijds breken. Check `mcp-publisher --help` en
+> [modelcontextprotocol.io/registry](https://modelcontextprotocol.io/registry)
+> voor de actuele syntax voor je publiceert.
+
+Bij een nieuwe versie van deze server (gewijzigde tools/beschrijving):
+`version` in `server.json` ophogen en stap 4 herhalen -- gepubliceerde
+versies zijn onveranderlijk, net als bij npm.
