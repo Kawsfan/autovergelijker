@@ -410,10 +410,10 @@ function buildPage({ merkSlug, modelSlug, filtered, listings }) {
     ? (modelSlug ? '/occasions/' + merkSlug + '/' + modelSlug + '/' : '/occasions/' + merkSlug + '/')
     : '/occasions/';
   const pageTitle = modelName
-    ? merkName + ' ' + modelName + ' occasions - ' + filtered.length + ' aanbiedingen | Carkijker'
+    ? 'Tweedehands ' + merkName + ' ' + modelName + ' kopen: ' + fmt(filtered.length) + ' occasions | Carkijker'
     : merkSlug
-      ? merkName + ' occasions kopen - ' + filtered.length + ' tweedehands | Carkijker'
-      : 'Tweedehands occasions kopen - ' + listings.length + ' aanbiedingen | Carkijker';
+      ? 'Tweedehands ' + merkName + ' kopen: ' + fmt(filtered.length) + ' occasions | Carkijker'
+      : 'Tweedehands auto kopen: ' + fmt(listings.length) + ' occasions van 6 platforms | Carkijker';
   const metaDesc = [
     filtered.length + ' tweedehands ' + merkName + (modelName ? ' ' + modelName : '') + ' occasions.',
     gemPrijs ? 'Gemiddelde vraagprijs: EUR ' + fmt(gemPrijs) + '.' : '',
@@ -632,7 +632,7 @@ const MERK_INTRO = {
     (merkSlug ? '<a href="/occasions/'+merkSlug+'/">'+merkName+'</a>' : '') +
     (modelSlug ? '<a href="/occasions/'+merkSlug+'/'+modelSlug+'/">'+modelName+'</a>' : '') +
     '</nav>\n  <div class="container">\n' +
-    '  <h1>'+(modelName?merkName+' '+modelName+' occasions':merkSlug?merkName+' occasions kopen':'Tweedehands occasions')+'</h1>\n' +
+    '  <h1>'+(modelName?merkName+' '+modelName+' occasions':merkSlug?merkName+' occasions':'Tweedehands auto\'s per merk en stad')+'</h1>\n' +
     '  <p class="subtitle">'+filtered.length+' tweedehands '+merkName+(modelName?' '+modelName:'')+' occasions, dagelijks bijgewerkt van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader</p>\n' +
     '  '+statsHtml+'\n' +
     (merkLinks?'  <h2 style="font-size:.95rem;font-weight:700;color:#1a1a2e;margin-bottom:.5rem">Occasions per merk</h2>\n  <div class="model-nav">'+merkLinks+'</div>\n':'') +
@@ -837,7 +837,7 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
     OUT_TRACK_SNIPPET +
     FOTO_FOUT_SCRIPT +
     DEAL_TIP_SCRIPT +
-    '<title>Tweedehands auto '+stad.naam+' | Carkijker</title>'+
+    '<title>Tweedehands auto '+stad.naam+': '+filtered.length+' occasions | Carkijker</title>'+
     '<meta name="description" content="Bekijk '+filtered.length+' tweedehands auto occasions in '+stad.naam+', '+stad.regio+'. Vergelijk vraagprijzen, kilometerstanden en dealscores.">'+
     '<link rel="canonical" href="https://carkijker.nl/occasions/'+stadSlug+'/">'+
     '<script type="application/ld+json">'+safeJsonLd(stadSchema)+'<\/script>'+
@@ -888,7 +888,7 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
     '</style></head><body>'+
     '<nav><a href="/" class="logo">Car<span>kijker</span></a><a href="/occasions/">Occasions</a><a href="/occasions/'+stadSlug+'/">'+stad.naam+'</a></nav>'+
     '<div class="container">'+
-    '<h1>Tweedehands auto occasions '+stad.naam+'</h1>'+
+    '<h1>Tweedehands auto\'s in '+stad.naam+'</h1>'+
     '<p class="subtitle">'+filtered.length+' occasions gevonden in en rond '+stad.naam+', '+stad.regio+'</p>'+
     '<div class="geo-blok"><p>'+[regioTekst, aanbodTekst, stad.tekst].filter(Boolean).join(' ')+'</p></div>'+
     '<div class="stats-grid">'+

@@ -1,7 +1,7 @@
 
 var TRANS = {
   nl: {
-    hero_h1: "Alle occasions. Één zoekopdracht.",
+    hero_h1: "Tweedehands auto's van 6 platforms, in één zoekopdracht",
     hero_p:  "Dagelijks gescraped van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader. Geen account, geen kosten.",
     search_ph: "Zoek op trefwoord, merk, model of plaats",
     lbl: ["Merk","Model","Bouwjaar","Prijs","Brandstof","Km.stand","Transmissie","Carrosserie"],
@@ -37,7 +37,7 @@ var TRANS = {
     sub: function(b){ return b.length ? 'Via ' + b.join(', ') : 'Autoadvertenties'; }
   },
   en: {
-    hero_h1: "All occasions. One search.",
+    hero_h1: "Used cars from 6 platforms, in one search",
     hero_p:  "Daily scraped from Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack and AutoTrader. No account, no costs.",
     search_ph: "Search by keyword, make, model or city",
     lbl: ["Make","Model","Year","Price","Fuel","Mileage","Transmission","Body type"],
