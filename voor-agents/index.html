@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Voor developers en AI-agents: hoe je Carkijker-data ophaalt</title>
-<meta name="description" content="Carkijker's occasion-data is vrij te raadplegen: geen login, geen API-key. Documentatie voor developers en AI-agents die willen zoeken, filteren of de beste deal willen vinden.">
+<meta name="description" content="De occasion-data van Carkijker is vrij op te halen, zonder login of API-key. Documentatie van de JSON-bestanden, velden, MCP-server en spelregels.">
 <meta name="keywords" content="carkijker api, auto data json, ai agent auto zoeken, mcp autovergelijker, occasion data feed">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://carkijker.nl/voor-agents/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://carkijker.nl/voor-agents/">
 <meta property="og:title" content="Voor developers en AI-agents: hoe je Carkijker-data ophaalt">
-<meta property="og:description" content="Carkijker's occasion-data is vrij te raadplegen: geen login, geen API-key. Documentatie voor developers en AI-agents die willen zoeken, filteren of de beste deal willen vinden.">
+<meta property="og:description" content="De occasion-data van Carkijker is vrij op te halen, zonder login of API-key. Documentatie van de JSON-bestanden, velden, MCP-server en spelregels.">
 <meta property="og:image" content="https://carkijker.nl/og-image.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -196,7 +196,7 @@
 <div class="page">
 
   <section aria-labelledby="wat-titel">
-    <h2 id="wat-titel">Wat staat er klaar om op te halen?</h2>
+    <h2 id="wat-titel">Beschikbare data</h2>
     <p>Carkijker aggregeert tweedehands autoaanbod van 6 grote Nederlandse platforms, drie keer per dag automatisch ververst. Alle onderliggende data staat als statisch JSON-bestand op deze site: dezelfde bestanden die de website zelf gebruikt.</p>
     <div class="stat-strook">
       <div class="stat-tegel"><b>63.000+</b><span>advertenties, dagelijks bijgewerkt</span></div>
@@ -206,7 +206,7 @@
   </section>
 
   <section aria-labelledby="mcp-titel">
-    <h2 id="mcp-titel">Voor agents: praat er rechtstreeks tegen (MCP)</h2>
+    <h2 id="mcp-titel">MCP-server voor AI-agents</h2>
     <p>Ben je een AI-agent (Claude, ChatGPT, ...) en wil je zoeken/filteren zonder zelf JSON-bestanden te parsen? Carkijker heeft een <a href="https://modelcontextprotocol.io/" rel="nofollow">MCP-server</a> (Model Context Protocol): een los, stateless endpoint dat drie tools aanbiedt en zelf de juiste databestanden opzoekt en filtert.</p>
     <div class="endpoint-kaart">
       <h3>MCP-endpoint</h3>
@@ -231,10 +231,10 @@ console.log(result.tools);</pre>
   </section>
 
   <section aria-labelledby="top-titel">
-    <h2 id="top-titel">De snelste weg naar de beste deal</h2>
+    <h2 id="top-titel">Beste deals: de top 300 op dealscore</h2>
     <p>Zoek je "de beste deal" of "de beste deal binnen een merk/model", dan is dit het bestand dat je nodig hebt: een gewone array van objecten, al gesorteerd op dealscore (hoogste eerst).</p>
     <div class="endpoint-kaart">
-      <h3>Top-dealscore selectie</h3>
+      <h3>listings-top.json</h3>
       <span class="pad">GET /data/listings-top.json</span>
       <p>Bevat de <strong>300 advertenties met de hoogste dealscore</strong> van het volledige aanbod (al voorgesorteerd, dus geen eigen sorteerlogica nodig), lichtgewicht gehouden voor een snelle eerste render. Formaat: gewoon een array van objecten onder de sleutel <code>listings</code>, geen bijzondere structuur.</p>
       <table class="veld-tabel">
@@ -253,10 +253,10 @@ console.log(result.tools);</pre>
   </section>
 
   <section aria-labelledby="volledig-titel">
-    <h2 id="volledig-titel">Het volledige aanbod</h2>
+    <h2 id="volledig-titel">Volledig aanbod</h2>
     <p>Wil je verder dan de top 300, dan staat het complete aanbod (alle 68.000+ advertenties) verspreid over meerdere bestanden om ruim onder Cloudflare's bestandsgrootte-limiet te blijven.</p>
     <div class="endpoint-kaart">
-      <h3>Volledig aanbod (chunked, kolomvorm)</h3>
+      <h3>listings-lean-*.json (in delen, kolomvorm)</h3>
       <span class="pad">GET /data/listings-lean-0.json, -1.json, -2.json, ...</span>
       <p><strong>Let op: dit is geen array van objecten.</strong> Om herhaling van dezelfde ~20 veldnamen per advertentie te vermijden, staat elk bestand in kolomvorm: een gedeelde <code>fields</code>-lijst plus <code>rows</code> met alleen de waarden, in dezelfde volgorde. Elk bestand bevat ook <code>chunkIndex</code> en <code>totalChunks</code>, zodat je weet hoeveel bestanden je in totaal moet ophalen (dit aantal groeit mee met het aanbod).</p>
       <pre class="code-blok"><span class="cm">// reconstructie naar gewone objecten, in JavaScript:</span>
@@ -271,7 +271,7 @@ const listings = rows.map(row =>
   </section>
 
   <section aria-labelledby="zoeken-titel">
-    <h2 id="zoeken-titel">Zoeken via de site zelf</h2>
+    <h2 id="zoeken-titel">Zoeken via URL-parameters</h2>
     <p>Carkijker's zoekmachine ondersteunt filteren via URL-parameters, handig als je resultaten wilt delen of naar een specifieke selectie wilt linken:</p>
     <div class="endpoint-kaart">
       <span class="pad">https://carkijker.nl/?merk=Volkswagen&amp;model=Golf&amp;prijsMax=15000</span>
@@ -288,7 +288,7 @@ const listings = rows.map(row =>
   </section>
 
   <section aria-labelledby="dealscore-titel">
-    <h2 id="dealscore-titel">Wat betekent dealscore precies?</h2>
+    <h2 id="dealscore-titel">Wat betekent de dealscore?</h2>
     <p>Kort: 0&ndash;100, waarbij een hogere score betekent dat de vraagprijs relatief laag is <em>vergeleken met andere advertenties van hetzelfde merk, model, bouwjaar en km-stand</em>. Het is geen kwaliteitsoordeel over de auto zelf. De volledige rekenmethode (regressie op bouwjaar en km-stand binnen elke merk/modelgroep) staat uitgelegd in <a href="/artikelen/dealscore-uitgelegd/">dit artikel</a>.</p>
   </section>
 
@@ -327,7 +327,7 @@ const listings = rows.map(row =>
   </section>
 
   <section aria-labelledby="contact-titel">
-    <h2 id="contact-titel">Bouw je iets met deze data?</h2>
+    <h2 id="contact-titel">Contact</h2>
     <div class="contact-kaart">
       <p>Loop je tegen iets aan, mis je een veld, of bouw je iets moois met deze data? Laat het weten.</p>
       <a class="contact-btn" href="mailto:info@carkijker.nl">✉️ info@carkijker.nl</a>
