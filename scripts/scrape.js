@@ -1323,7 +1323,15 @@ function parseerAutoScout24(html, gezien, label) {
         return slug.split('-').slice(0, 3).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ').trim().substring(0, 80);
       })(),
       prijs: typeof prijs === 'string' ? parseInt(prijs.replace(/[^\d]/g, '')) : Math.round(prijs),
-      jaar: item.firstRegistrationYear || item.vehicle?.firstRegistrationYear || item.registrationYear || (item.firstRegistration ? parseInt(String(item.firstRegistration).slice(0,4)) : null) || null,
+      // tracking.firstRegistration ("MM-JJJJ", bijv. "06-2006") is sinds een
+      // site-wijziging de enige plek waar dit nog staat -- de oudere
+      // kandidaten hierboven (firstRegistrationYear/registrationYear/
+      // firstRegistration) leverden bij een live check (dec '26) voor GEEN
+      // enkele advertentie nog een waarde op, waardoor elke AutoScout24-
+      // advertentie stil zonder bouwjaar (en dus zonder regressie-gebaseerde
+      // dealscore-component die bouwjaar nodig heeft) terechtkwam. Oudere
+      // kandidaten laten staan als AutoScout24 ooit weer wisselt van structuur.
+      jaar: item.firstRegistrationYear || item.vehicle?.firstRegistrationYear || item.registrationYear || (item.firstRegistration ? parseInt(String(item.firstRegistration).slice(0,4)) : null) || (item.tracking?.firstRegistration ? parseInt(String(item.tracking.firstRegistration).slice(-4)) : null) || null,
       km: (() => { const v = item.vehicle?.mileageInKm ?? item.mileageInKm ?? item.mileage; if (v == null) return null; return typeof v === 'number' ? Math.round(v) : parseInt(String(v).replace(/[^0-9]/g,'')); })(),
       brandstof,
       carrosserie: item.vehicle?.bodyType?.key || item.vehicle?.bodyType || item.bodyType?.key || item.bodyType || '',
