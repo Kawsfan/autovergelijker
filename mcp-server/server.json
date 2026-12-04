@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "nl.carkijker/carkijker-mcp",
+  "description": "Doorzoek het actuele Nederlandse tweedehands-autoaanbod (65.000+ advertenties van 6 platforms, 3x per dag bijgewerkt) met dealscore per advertentie, marktstatistieken per merk en uitleg van de dealscore-methodiek.",
+  "version": "1.0.0",
+  "websiteUrl": "https://carkijker.nl/voor-agents/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.carkijker.nl/"
+    }
+  ]
+}
