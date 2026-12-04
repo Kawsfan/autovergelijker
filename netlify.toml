@@ -18,6 +18,23 @@
     Cache-Control = "public, max-age=1800, stale-while-revalidate=3600"
 
 [[headers]]
+  for = "/marktanalyse/*"
+  [headers.values]
+    # Zelfde update-cadans als /occasions/* hierboven (beide worden
+    # gegenereerd door generate-occasions.js, 3x/dag via de scraper-run) --
+    # viel voorheen onder de globale no-cache-regel, zonder duidelijke reden.
+    Cache-Control = "public, max-age=1800, stale-while-revalidate=3600"
+
+[[headers]]
+  for = "/artikelen/*"
+  [headers.values]
+    # Artikelen veranderen alleen op een expliciet publicatiemoment (merge
+    # van een artikel-PR), niet bij elke scrape-run -- veel lagere
+    # wijzigingsfrequentie dan /occasions/ of /marktanalyse/, dus een langere
+    # cache-tijd kan hier zonder noemenswaardig risico op verouderde content.
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+[[headers]]
   for = "/js/*"
   [headers.values]
     # index.html's inline <script>-blokken staan sinds de index.html-split
