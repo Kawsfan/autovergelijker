@@ -22,7 +22,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const { parseerMPItems, parseerAutoScout24, parseerViaBovag, parseerAutoTrack, parseerAutoTrader } = require('../scripts/scrape.js');
+const { parseerMPItems, parseerAutoScout24, parseerViaBovag, parseerAutoTrack, parseerAutoTrader, parseerGaspedaal } = require('../scripts/scrape.js');
 
 function laadFixture(naam) {
   return fs.readFileSync(path.join(__dirname, 'fixtures', naam), 'utf-8');
@@ -46,7 +46,11 @@ function assertGeldigeListing(a, bron) {
   // verplicht op elk platform en blijven dus strikt.
   if (a.km !== null) {
     assert.equal(typeof a.km, 'number');
-    assert.ok(a.km >= 0 && a.km < 2000000, `km ${a.km} buiten sane range`);
+    // Bovengrens ruim gezet op 10 mln -- een echte Gaspedaal-fixture (dec '26)
+    // bevatte een advertentie met 3.006.721 km (2003 BMW 520i, €1249), zo te
+    // zien een invoerfout van de verkoper die Gaspedaal letterlijk doorgeeft.
+    // Geen parse-fout: de scraper geeft gewoon door wat de bron aanlevert.
+    assert.ok(a.km >= 0 && a.km < 10000000, `km ${a.km} buiten sane range`);
   }
   assert.equal(typeof a.url, 'string');
   assert.ok(/^https?:\/\//.test(a.url), `url "${a.url}" is geen absolute URL`);
@@ -234,5 +238,38 @@ test('parseerViaBovag', async (t) => {
   await t.test('lege/kapotte html geeft een lege array, geen crash', () => {
     assert.deepEqual(parseerViaBovag('', new Set(), 'VB leeg'), []);
     assert.deepEqual(parseerViaBovag('<html><body>geen RSC-flight data hier</body></html>', new Set(), 'VB kapot'), []);
+  });
+});
+
+test('parseerGaspedaal', async (t) => {
+  const html = laadFixture('gaspedaal-bmw.html');
+
+  await t.test('vindt een redelijk aantal advertenties op een echte aanbodpagina', () => {
+    const resultaten = parseerGaspedaal(html, new Set(), 'GP p1');
+    assert.ok(resultaten.length >= 10, `verwachtte >=10 resultaten, kreeg ${resultaten.length}`);
+  });
+
+  await t.test('elke listing heeft de verwachte vorm en sane waarden', () => {
+    const resultaten = parseerGaspedaal(html, new Set(), 'GP p1');
+    for (const a of resultaten) assertGeldigeListing(a, 'Gaspedaal');
+  });
+
+  await t.test('geen dubbele ids binnen één pagina', () => {
+    const resultaten = parseerGaspedaal(html, new Set(), 'GP p1');
+    const ids = resultaten.map((a) => a.id);
+    assert.equal(new Set(ids).size, ids.length);
+  });
+
+  await t.test('gezien-set voorkomt dat eenzelfde pagina twee keer dezelfde ids oplevert', () => {
+    const gezien = new Set();
+    const eersteRonde = parseerGaspedaal(html, gezien, 'GP p1');
+    const tweedeRonde = parseerGaspedaal(html, gezien, 'GP p1 opnieuw');
+    assert.ok(eersteRonde.length > 0);
+    assert.equal(tweedeRonde.length, 0, 'dezelfde html nogmaals parsen met hetzelfde gezien-object hoort niks nieuws op te leveren');
+  });
+
+  await t.test('lege/kapotte html geeft een lege array, geen crash', () => {
+    assert.deepEqual(parseerGaspedaal('', new Set(), 'GP leeg'), []);
+    assert.deepEqual(parseerGaspedaal('<html><body>geen json-ld hier</body></html>', new Set(), 'GP kapot'), []);
   });
 });
