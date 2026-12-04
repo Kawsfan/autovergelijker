@@ -14,6 +14,7 @@ const { berekenMarktdata, stats, voldoetAanFilters, normBrandstof, normCarrosser
 const { checkArtikel } = require('../scripts/artikelen/check-artikel');
 const { naarArtikel, kiesOnderwerp } = require('../scripts/artikelen/genereer-concept');
 const { stempel } = require('../scripts/artikelen/publiceer');
+const { htmlToMarkdown, buildArtikelMarkdown } = require('../generate-artikelen');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -208,4 +209,50 @@ test('prBody: toont de variantwaarschuwing alleen als er signalen zijn', () => {
   assert.match(met, /Mogelijk andere modellen onder één modelnaam/);
   assert.match(met, /Toyota Yaris "cross"\*\*: 10 advertenties, middelste prijs €27\.000 \(\+140%/);
   assert.doesNotMatch(prBody(item, art, check, [], md([])), /Mogelijk andere modellen/);
+});
+
+test('htmlToMarkdown: zet de vaste set tags uit secties[].html om naar markdown', () => {
+  assert.equal(htmlToMarkdown('<p>Gewone tekst.</p>'), 'Gewone tekst.');
+  assert.equal(htmlToMarkdown('<p>Een <strong>vet</strong> en <em>schuin</em> woord.</p>'), 'Een **vet** en *schuin* woord.');
+  assert.equal(htmlToMarkdown('<p>Zie de <a href="/occasions/audi/">Audi occasions</a>.</p>'), 'Zie de [Audi occasions](/occasions/audi/).');
+  assert.equal(htmlToMarkdown('<h3>Kop</h3>'), '### Kop');
+  assert.equal(htmlToMarkdown('<ul><li>Een</li><li>Twee</li></ul>'), '- Een\n- Twee');
+  assert.equal(htmlToMarkdown('<ol><li>Een</li><li>Twee</li></ol>'), '1. Een\n2. Twee');
+  assert.equal(htmlToMarkdown('<p>Twee</p><p>alinea\'s.</p>'), 'Twee\n\nalinea\'s.');
+});
+
+test('buildArtikelMarkdown: volledig artikel bevat geen overgebleven html-tags of -entities', () => {
+  const art = {
+    slug: 'test-artikel', titel: 'Test &eacute;cht artikel', metaDescription: 'x',
+    categorie: 'Kopen', gepubliceerd: '2026-01-01', bijgewerkt: '2026-02-01',
+    auteur: 'Carkijker redactie', leestijdMinuten: 4,
+    intro: 'Een intro met &euro; 1.000.',
+    secties: [{ kop: 'Sectie 1', html: '<p>Tekst met <strong>nadruk</strong> en <a href="/occasions/bmw/">BMW occasions</a>.</p><ul><li>Punt een</li><li>Punt twee</li></ul>' }],
+    faq: [{ vraag: 'Kost dit &euro;100?', antwoord: 'Ja, &eacute;cht.' }],
+    gerelateerd: { label: 'Bekijk aanbod', url: '/occasions/' },
+  };
+  const md = buildArtikelMarkdown(art);
+  assert.doesNotMatch(md, /<[a-z][^>]*>/i, 'geen overgebleven html-tag');
+  assert.doesNotMatch(md, /&\w+;|&#\d+;/, 'geen overgebleven html-entity');
+  assert.match(md, /^# Test écht artikel/);
+  assert.match(md, /Een intro met € 1\.000\./);
+  assert.match(md, /\*\*nadruk\*\*/);
+  assert.match(md, /\[BMW occasions\]\(\/occasions\/bmw\/\)/);
+  assert.match(md, /- Punt een\n- Punt twee/);
+  assert.match(md, /\*\*Kost dit €100\?\*\*/);
+  assert.match(md, /Zie ook: \[Bekijk aanbod\]\(https:\/\/carkijker\.nl\/occasions\/\)/);
+  assert.match(md, /\[HTML-versie van dit artikel\]\(https:\/\/carkijker\.nl\/artikelen\/test-artikel\/\)/);
+});
+
+test('buildArtikelMarkdown: alle echte artikelen in data/artikelen/ geven schone markdown', () => {
+  const dir = path.join(ROOT, 'data', 'artikelen');
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
+  assert.ok(files.length > 0, 'verwacht minstens 1 artikel-bestand');
+  for (const file of files) {
+    const art = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf-8'));
+    const md = buildArtikelMarkdown(art);
+    assert.doesNotMatch(md, /<[a-z][^>]*>/i, `${file}: geen overgebleven html-tag`);
+    assert.doesNotMatch(md, /&\w+;|&#\d+;/, `${file}: geen overgebleven html-entity`);
+    assert.ok(md.startsWith('# '), `${file}: begint met h1`);
+  }
 });

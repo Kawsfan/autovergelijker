@@ -41,6 +41,72 @@ function slugifyKop(kop) {
     .replace(/\s+/g, '-');
 }
 
+// ── MARKDOWN-ALTERNATIEF (/artikelen/<slug>.md) ─────────────────────────────
+// Naast elke HTML-artikelpagina genereren we ook een platte markdown-versie:
+// voor een LLM/AI-agent is dat veel minder tokens dan de HTML (geen nav,
+// geen <style>, geen JSON-LD) voor exact dezelfde inhoud. secties[].html
+// gebruikt in de praktijk maar een klein, vast setje tags (a/strong/em/h3/
+// ul/ol/li/p -- gecontroleerd via alle bestaande artikelen in data/artikelen/),
+// dus een kleine op-maat conversie i.p.v. een externe HTML->MD-library.
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ', eacute: 'é', agrave: 'à', euro: '€', minus: '−', ndash: '–' };
+function decodeEntities(s) {
+  return s.replace(/&(#?\w+);/g, (m, code) => (code in ENTITIES ? ENTITIES[code] : m));
+}
+
+function inlineToMd(html) {
+  return decodeEntities(
+    html
+      .replace(/<a\s+href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, '[$2]($1)')
+      .replace(/<(strong|b)>([\s\S]*?)<\/\1>/g, '**$2**')
+      .replace(/<(em|i)>([\s\S]*?)<\/\1>/g, '*$2*')
+      .replace(/<[^>]+>/g, '')
+  ).trim();
+}
+
+function htmlToMarkdown(html) {
+  const blokken = [...html.matchAll(/<(p|h3|ul|ol)>([\s\S]*?)<\/\1>/g)];
+  return blokken.map(([, tag, inhoud]) => {
+    if (tag === 'p') return inlineToMd(inhoud);
+    if (tag === 'h3') return '### ' + inlineToMd(inhoud);
+    const items = [...inhoud.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => inlineToMd(m[1]));
+    return tag === 'ul'
+      ? items.map(i => '- ' + i).join('\n')
+      : items.map((i, idx) => (idx + 1) + '. ' + i).join('\n');
+  }).join('\n\n');
+}
+
+function buildArtikelMarkdown(art) {
+  const canonicalPath = '/artikelen/' + art.slug + '/';
+  const byline = 'Door ' + art.auteur + ' · Gepubliceerd ' + fmtDatum(art.gepubliceerd) +
+    (art.bijgewerkt !== art.gepubliceerd ? ' · Bijgewerkt ' + fmtDatum(art.bijgewerkt) : '') +
+    ' · ' + art.leestijdMinuten + ' min leestijd';
+
+  const secties = art.secties.map(s => '## ' + s.kop + '\n\n' + htmlToMarkdown(s.html)).join('\n\n');
+
+  const faq = art.faq && art.faq.length
+    ? '## Veelgestelde vragen\n\n' + art.faq.map(f => '**' + decodeEntities(f.vraag) + '**\n\n' + decodeEntities(f.antwoord)).join('\n\n')
+    : '';
+
+  const gerelateerd = art.gerelateerd
+    ? 'Zie ook: ' + (Array.isArray(art.gerelateerd) ? art.gerelateerd : [art.gerelateerd])
+        .map(g => '[' + g.label + '](' + SITE_ORIGIN + g.url + ')').join(', ')
+    : '';
+
+  const geoText = 'Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.';
+
+  return [
+    '# ' + decodeEntities(art.titel),
+    '*' + byline + '*',
+    decodeEntities(art.intro),
+    secties,
+    faq,
+    gerelateerd,
+    '---',
+    geoText,
+    '[HTML-versie van dit artikel](' + SITE_ORIGIN + canonicalPath + ') · [Alle artikelen](' + SITE_ORIGIN + '/artikelen/)',
+  ].filter(Boolean).join('\n\n') + '\n';
+}
+
 const STYLE = `*{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Segoe UI",Arial,sans-serif;background:#f5f5f0;color:#333;line-height:1.6}
 nav{background:rgba(255,255,255,.96);border-bottom:1px solid rgba(0,0,0,.08);padding:0 1.1rem;height:56px;display:flex;align-items:center;gap:.9rem;position:sticky;top:0;z-index:200;box-shadow:0 1px 0 rgba(0,0,0,.04);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.875rem;overflow-x:auto;white-space:nowrap}
@@ -130,6 +196,7 @@ function buildArtikelPage(art) {
     '  <meta name="description" content="' + art.metaDescription + '">\n' +
     '  <meta name="robots" content="index, follow">\n' +
     '  <link rel="canonical" href="' + SITE_ORIGIN + canonicalPath + '">\n' +
+    '  <link rel="alternate" type="text/markdown" title="Markdown-versie" href="' + SITE_ORIGIN + '/artikelen/' + art.slug + '.md">\n' +
     '  <meta property="og:type" content="article">\n' +
     '  <meta property="og:title" content="' + art.titel + '">\n' +
     '  <meta property="og:description" content="' + art.metaDescription + '">\n' +
@@ -209,8 +276,9 @@ function main() {
     const dir = path.join(OUT_DIR, art.slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), buildArtikelPage(art), 'utf-8');
+    fs.writeFileSync(path.join(OUT_DIR, art.slug + '.md'), buildArtikelMarkdown(art), 'utf-8');
     artikelen.push(art);
-    console.log('  [OK] /artikelen/' + art.slug + '/');
+    console.log('  [OK] /artikelen/' + art.slug + '/ (+ .md)');
   }
 
   artikelen.sort((a, b) => new Date(b.bijgewerkt) - new Date(a.bijgewerkt));
@@ -276,4 +344,8 @@ function main() {
   }
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { htmlToMarkdown, buildArtikelMarkdown };
