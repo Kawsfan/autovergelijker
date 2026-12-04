@@ -110,6 +110,8 @@
     padding: 22px 20px;
     margin-bottom: 16px;
   }
+  .card-title .lijn-ic { color: var(--oranje); width: 16px; height: 16px; }
+  .lijn-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
   .card-title {
     font-size: 14px;
     font-weight: 700;
@@ -268,7 +270,7 @@
 <div class="page">
 
   <div class="card">
-    <div class="card-title">Jouw auto</div>
+    <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17h2v-4l-2-5a2 2 0 0 0-1.9-1.3H6.9A2 2 0 0 0 5 8l-2 5v4h2"/><path d="M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Jouw auto</div>
     <div class="form-grid">
       <div class="field">
         <label for="merkSelect">Merk</label>
@@ -320,7 +322,7 @@
   </div>
 
   <div class="card" id="rangeCard" style="display:none;">
-    <div class="card-title">Waar valt jouw auto binnen de groep?</div>
+    <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V8M18 17v-7"/></svg>Waar valt jouw auto binnen de groep?</div>
     <div class="range-bar">
       <div class="range-bar-inruil" id="rangeInruilSegment"></div>
       <div class="range-bar-marker" id="rangeMarker" title="Geschatte marktwaarde"></div>
@@ -333,7 +335,7 @@
   </div>
 
   <div class="card" style="margin-top:8px;">
-    <div class="card-title">Veelgestelde vragen</div>
+    <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Veelgestelde vragen</div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">Hoe wordt mijn inruilwaarde berekend? <span class="faq-icon">+</span></div>
       <div class="faq-a">Carkijker vergelijkt duizenden actuele advertenties van hetzelfde merk en model, en berekent met een regressie op bouwjaar en kilometerstand een geschatte marktwaarde. De indicatieve inruilwaarde is 70 tot 85% van die marktwaarde, ongeveer de marge die dealers gemiddeld rekenen tussen inkoop en verkoop.</div>

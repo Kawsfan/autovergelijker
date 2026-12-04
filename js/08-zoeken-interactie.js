@@ -644,7 +644,7 @@ function sluitMarkt() {
       jSvg.setAttribute('viewBox','0 0 '+jW+' 80');
       jSvg.innerHTML=jC.map(function(c,i){
         var h=jMax?Math.max(4,Math.round(c/jMax*66)):4;
-        return '<rect x="'+(i*(jBw+2))+'" y="'+(74-h)+'" width="'+jBw+'" height="'+h+'" rx="2" fill="#a78bfa" opacity="0.8"/>';
+        return '<rect x="'+(i*(jBw+2))+'" y="'+(74-h)+'" width="'+jBw+'" height="'+h+'" rx="2" fill="#1a1a2e" opacity="0.75"/>';
       }).join('');
       document.getElementById('mJaarLabels').innerHTML=
         '<span>'+jaren[0]+'</span>'+(jaren.length>2?'<span>'+jaren[Math.floor(jaren.length/2)]+'</span>':'')+'<span>'+jaren[jaren.length-1]+'</span>';

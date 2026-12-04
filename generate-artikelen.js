@@ -227,23 +227,62 @@ function buildArtikelPage(art) {
 }
 
 function buildIndexPage(artikelen) {
-  const cards = artikelen.map(a =>
-    '<a class="art-card" href="/artikelen/' + a.slug + '/">' +
-    '<span class="cat-badge">' + a.categorie + '</span>' +
+  // Categorie-tellingen voor de filterbalk, in volgorde van aantal.
+  const telling = {};
+  artikelen.forEach(a => { telling[a.categorie] = (telling[a.categorie] || 0) + 1; });
+  const categorieen = Object.keys(telling).sort((x, y) => telling[y] - telling[x] || x.localeCompare(y));
+  const catSlug = c => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const [uitgelicht, ...rest] = artikelen;
+
+  const filters = '<div class="cat-filter" role="group" aria-label="Filter op categorie">' +
+    '<button type="button" class="actief" data-cat="" aria-pressed="true">Alle <span>' + artikelen.length + '</span></button>' +
+    categorieen.map(c => '<button type="button" data-cat="' + catSlug(c) + '" aria-pressed="false">' + c + ' <span>' + telling[c] + '</span></button>').join('') +
+    '</div>';
+
+  const featured = uitgelicht
+    ? '<a class="art-uitgelicht" href="/artikelen/' + uitgelicht.slug + '/" data-cat="' + catSlug(uitgelicht.categorie) + '">' +
+      '<span class="art-cat">Nieuwste &middot; ' + uitgelicht.categorie + '</span>' +
+      '<h2>' + uitgelicht.titel + '</h2>' +
+      '<p>' + uitgelicht.metaDescription + '</p>' +
+      '<span class="art-meta">' + fmtDatum(uitgelicht.bijgewerkt) + ' &middot; ' + uitgelicht.leestijdMinuten + ' min lezen</span>' +
+      '</a>'
+    : '';
+
+  const rijen = rest.map(a =>
+    '<a class="art-rij" href="/artikelen/' + a.slug + '/" data-cat="' + catSlug(a.categorie) + '">' +
+    '<span class="art-cat">' + a.categorie + '</span>' +
     '<h2>' + a.titel + '</h2>' +
     '<p>' + a.metaDescription + '</p>' +
     '<span class="art-meta">' + fmtDatum(a.bijgewerkt) + ' &middot; ' + a.leestijdMinuten + ' min</span>' +
     '</a>'
   ).join('\n');
 
+  const filterScript = '<script>document.querySelector(".cat-filter").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.dataset.cat;this.querySelectorAll("button").forEach(function(x){var on=x===b;x.classList.toggle("actief",on);x.setAttribute("aria-pressed",on);});document.querySelectorAll("[data-cat].art-rij,[data-cat].art-uitgelicht").forEach(function(a){a.hidden=!!c&&a.dataset.cat!==c;});});<\/script>';
+
   const indexStyle = STYLE + `
-.container{max-width:900px}
-.art-grid{display:grid;gap:1rem;margin-top:1.5rem}
-.art-card{display:block;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);padding:1.3rem 1.5rem;text-decoration:none;color:inherit;transition:box-shadow .15s}
-.art-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1)}
-.art-card h2{font-size:1.15rem;font-weight:700;margin:.5rem 0 .4rem;color:#1a1a2e}
-.art-card p{font-size:.9rem;color:#555;margin-bottom:.6rem}
-.art-meta{font-size:.78rem;color:#999}`;
+.art-kop{background:#1a1a2e;color:#fff;padding:2.6rem 0 2.2rem}
+.art-kop-inner{max-width:900px;margin:0 auto;padding:0 1rem}
+.art-kop h1{color:#fff;font-size:2rem;margin-bottom:.5rem;max-width:640px}
+.art-kop p{color:rgba(255,255,255,.7);font-size:.95rem;max-width:600px}
+.container{max-width:900px;padding-top:1.5rem}
+.cat-filter{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.6rem}
+.cat-filter button{font:inherit;font-size:.82rem;font-weight:600;color:#1a1a2e;background:#fff;border:1px solid #e2e2da;border-radius:8px;padding:.4rem .8rem;cursor:pointer}
+.cat-filter button span{color:#999;font-weight:500;margin-left:.15rem}
+.cat-filter button:hover{border-color:#d14413}
+.cat-filter button.actief{background:#1a1a2e;border-color:#1a1a2e;color:#fff}
+.cat-filter button.actief span{color:rgba(255,255,255,.6)}
+.art-cat{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d14413;margin-bottom:.45rem}
+.art-meta{font-size:.78rem;color:#999}
+.art-uitgelicht{display:block;background:#fff;border:1px solid #e2e2da;border-top:4px solid #d14413;border-radius:4px 4px 12px 12px;padding:1.8rem 1.9rem;text-decoration:none;color:inherit;margin-bottom:1.4rem}
+.art-uitgelicht h2{font-size:1.6rem;line-height:1.25;font-weight:800;color:#1a1a2e;margin-bottom:.6rem;max-width:680px}
+.art-uitgelicht p{font-size:1rem;color:#444;margin-bottom:.8rem;max-width:680px}
+.art-uitgelicht:hover h2,.art-rij:hover h2{color:#d14413}
+.art-lijst{display:grid;grid-template-columns:1fr 1fr;column-gap:2.2rem;border-top:1px solid #e2e2da}
+.art-rij{display:block;padding:1.3rem 0;border-bottom:1px solid #e2e2da;text-decoration:none;color:inherit}
+.art-rij h2{font-size:1.08rem;line-height:1.35;font-weight:700;color:#1a1a2e;margin-bottom:.4rem;transition:color .15s}
+.art-rij p{font-size:.88rem;color:#555;margin-bottom:.5rem}
+[hidden]{display:none!important}
+@media(max-width:700px){.art-lijst{grid-template-columns:1fr}.art-kop h1{font-size:1.5rem}.art-uitgelicht{padding:1.3rem 1.2rem}.art-uitgelicht h2{font-size:1.3rem}}`;
 
   return '<!DOCTYPE html>\n<html lang="nl">\n<head>\n' +
     '  <meta charset="UTF-8">\n' +
@@ -256,12 +295,16 @@ function buildIndexPage(artikelen) {
     '  <style>' + indexStyle + '<\/style>\n' +
     '</head>\n<body>\n' +
     '  <nav><a href="/" class="logo">Car<span>kijker</span></a><a href="/artikelen/">Artikelen</a></nav>\n' +
-    '  <div class="container">\n' +
+    '  <header class="art-kop"><div class="art-kop-inner">\n' +
     '    <h1>Artikelen over tweedehands auto kopen en verkopen</h1>\n' +
-    '    <p class="subtitle" style="color:#666;font-size:.9rem;margin-top:.3rem">Praktische gidsen over auto kopen, verkopen en onderhoud, geschreven door de Carkijker-redactie.</p>\n' +
-    '    <div class="art-grid">' + cards + '</div>\n' +
+    '    <p>' + artikelen.length + ' gidsen, modelvergelijkingen en rijtesten van de Carkijker-redactie, met prijzen uit het Carkijker-aanbod.</p>\n' +
+    '  </div></header>\n' +
+    '  <main class="container">\n' +
+    '    ' + filters + '\n' +
+    '    ' + featured + '\n' +
+    '    <div class="art-lijst">' + rijen + '</div>\n' +
     '    <a href="/" class="back-link">&larr; Terug naar live zoeken</a>\n' +
-    '  </div>\n</body>\n</html>';
+    '  </main>\n  ' + filterScript + '\n</body>\n</html>';
 }
 
 function buildIndexMarkdown(artikelen) {

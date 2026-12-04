@@ -82,6 +82,26 @@ async function _fetchListingsTopMetRetry() {
   throw laatsteFout;
 }
 
+// Kerncijfers in de hero: aantal, mediaanprijs, nieuw vandaag, bijgewerkt.
+// stats komt uit listings-top.json (scraper); ontbreekt dat, dan rekenen we
+// het uit zodra de volledige set binnen is (zie _laadVolledig).
+function _vulHeroCijfers(stats, bijgewerkt) {
+  var zet = function (id, v) { var el = document.getElementById(id); if (el && v != null && v !== '') el.textContent = v; };
+  if (window._totaalAdvertenties) zet('heroCnt', window._totaalAdvertenties.toLocaleString('nl-NL'));
+  if (stats) {
+    if (stats.mediaanPrijs) zet('heroMediaan', '€ ' + stats.mediaanPrijs.toLocaleString('nl-NL'));
+    if (stats.nieuwVandaag != null) zet('heroNieuw', stats.nieuwVandaag.toLocaleString('nl-NL'));
+  }
+  if (bijgewerkt) {
+    var d = new Date(bijgewerkt), nu = new Date();
+    var tijd = d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+    // Vandaag: alleen de tijd. Anders de datum (de tijd zegt dan weinig meer).
+    zet('heroBijgewerkt', d.toDateString() === nu.toDateString()
+      ? tijd
+      : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }));
+  }
+}
+
 async function laadListings() {
   try {
     const data = await _fetchListingsTopMetRetry();
@@ -89,6 +109,8 @@ async function laadListings() {
     // dit getal verandert dus niet als de volledige dataset later op de achtergrond bijladen wordt.
     window._totaalAdvertenties = data.totaal || (data.listings || []).length;
     window._totaalPlatforms = (data.bronnen || []).length;
+    window._bijgewerkt = data.bijgewerkt;
+    _vulHeroCijfers(data.stats, data.bijgewerkt);
     alleResultaten = dedupAutos(data.listings || []);
     window._alleAutos = alleResultaten;
     alleResultaten.forEach(function(a){if(!a.merk||!/^[a-zA-ZÀ-ɏ]/.test(a.merk))a.merk=extraheerMerk(a.titel||"");});
@@ -200,6 +222,7 @@ async function laadListings() {
             // draait vrijwel altijd nog tegen de kleine top-300-subset, en zou dus
             // nieuwe advertenties buiten die subset structureel missen.
             if (typeof controleerZoekagenten === 'function') controleerZoekagenten(false);
+            if (!data.stats) _vulHeroCijfers(CarkijkerCore.marktKerncijfers(alleResultaten, String(window._bijgewerkt || '').slice(0, 10)), window._bijgewerkt);
             // Trending/merk-stats/schema zijn bij het eerste laden berekend op de kleine
             // top-subset (dealScore-gesorteerd, dus niet representatief voor de volledige
             // merkverdeling) — nu de complete dataset binnen is, opnieuw berekenen zodat
@@ -487,7 +510,7 @@ function toonResultaten(lijst) {
     }).catch(function(){});
   }
 
-  const _hc=document.getElementById('heroCnt');if(_hc)_hc.textContent=(window._totaalAdvertenties||window._alleAutos?.length||0).toLocaleString('nl-NL')+'+';
+  const _hc=document.getElementById('heroCnt');if(_hc&&(window._totaalAdvertenties||window._alleAutos?.length))_hc.textContent=(window._totaalAdvertenties||window._alleAutos.length).toLocaleString('nl-NL');
   const _pc=document.getElementById('platformCnt');if(_pc&&window._totaalPlatforms)_pc.textContent=window._totaalPlatforms;
   // Bij geen actieve filters toont dit hetzelfde (mogelijk nog niet volledig
   // bijgeladen) aantal als de badge bovenaan — dubbel en soms verwarrend
@@ -576,7 +599,7 @@ function toonResultaten(lijst) {
         </div>
         <div class="auto-card-footer">
           <span class="auto-bron-tag" style="color:${({'Marktplaats':'#0063D3','Gaspedaal':'#E87722','ViaBovag':'#003082','AutoScout24':'#FF6600','AutoTrack':'#1B5FA8'})[a.bron]||'#9ca3af'}">${a.bron||'—'}</span>
-          ${(a.dealScore!=null&&a.dealScore>0)?'<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur." style="background:'+CarkijkerCore.dealScoreKleur(a.dealScore).bg+';color:'+CarkijkerCore.dealScoreKleur(a.dealScore).fg+'">'+Math.round(a.dealScore)+' score</button>':''}
+          ${(a.dealScore!=null&&a.dealScore>0)?'<button type="button" class="auto-deal-pill ds-meter" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur.">'+CarkijkerCore.dealScoreMeterHtml(a.dealScore)+'</button>':''}
           ${a.verdachtGoedkoop?'<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">Extra check</button>':''}
         </div></div>
     </div>`);
@@ -743,7 +766,7 @@ function openDetail(id) {
           var dsKleur = CarkijkerCore.dealScoreKleur(a.dealScore);
           var dsBg = dsKleur.bg;
           var dsCol = dsKleur.fg;
-          chips += '<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur." style="background:'+dsBg+';color:'+dsCol+'">'+Math.round(a.dealScore)+' score</button>';
+          chips += '<button type="button" class="auto-deal-pill ds-meter" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur.">'+CarkijkerCore.dealScoreMeterHtml(a.dealScore)+'</button>';
         }
         if (a.verdachtGoedkoop) {
           chips += '<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">Extra check</button>';
@@ -760,13 +783,13 @@ function openDetail(id) {
       })()}
       <div class="detail-versie">${[a.brandstof, transLabel(a.transmissie), a.carrosserie].filter(Boolean).join(' · ')}</div>
       <div class="specs-grid">
-        ${a.jaar ? `<div class="spec-item"><div class="spec-val">${a.jaar}</div><div class="spec-lbl">Bouwjaar</div></div>` : ''}
-        ${a.km != null ? `<div class="spec-item"><div class="spec-val">${typeof a.km==='number'?a.km.toLocaleString('nl-NL'):a.km}</div><div class="spec-lbl">Kilometer</div></div>` : ''}
-        ${a.brandstof ? `<div class="spec-item"><div class="spec-val">${a.brandstof}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Fuel type":"Brandstof"}</div></div>` : ''}
-        ${a.transmissie ? `<div class="spec-item"><div class="spec-val">${transLabel(a.transmissie)}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Transmission":"Transmissie"}</div></div>` : ''}
-        <div class="spec-item"><div class="spec-val" style="font-size:12px">${escHtml(a.locatie || 'Nederland')}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Location":"Locatie"}</div></div>
-        ${a.carrosserie ? `<div class="spec-item"><div class="spec-val">${a.carrosserie}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Body type":"Carrosserie"}</div></div>` : ''}
-        ${(()=>{ var soh=/elektr|hybr/i.test(a.brandstof||'')?_parseSoh(a):null; return soh ? `<div class="spec-item"><div class="spec-val">${soh.toLocaleString('nl-NL')}%</div><div class="spec-lbl">Accuconditie</div></div>` : ''; })()}
+        ${a.jaar ? `<div class="spec-item">${CarkijkerCore.icoon('kalender')}<div class="spec-val">${a.jaar}</div><div class="spec-lbl">Bouwjaar</div></div>` : ''}
+        ${a.km != null ? `<div class="spec-item">${CarkijkerCore.icoon('teller')}<div class="spec-val">${typeof a.km==='number'?a.km.toLocaleString('nl-NL'):a.km}</div><div class="spec-lbl">Kilometer</div></div>` : ''}
+        ${a.brandstof ? `<div class="spec-item">${CarkijkerCore.icoon('brandstof')}<div class="spec-val">${a.brandstof}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Fuel type":"Brandstof"}</div></div>` : ''}
+        ${a.transmissie ? `<div class="spec-item">${CarkijkerCore.icoon('versnelling')}<div class="spec-val">${transLabel(a.transmissie)}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Transmission":"Transmissie"}</div></div>` : ''}
+        <div class="spec-item">${CarkijkerCore.icoon('locatie')}<div class="spec-val" style="font-size:12px">${escHtml(a.locatie || 'Nederland')}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Location":"Locatie"}</div></div>
+        ${a.carrosserie ? `<div class="spec-item">${CarkijkerCore.icoon('auto')}<div class="spec-val">${a.carrosserie}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Body type":"Carrosserie"}</div></div>` : ''}
+        ${(()=>{ var soh=/elektr|hybr/i.test(a.brandstof||'')?_parseSoh(a):null; return soh ? `<div class="spec-item">${CarkijkerCore.icoon('accu')}<div class="spec-val">${soh.toLocaleString('nl-NL')}%</div><div class="spec-lbl">Accuconditie</div></div>` : ''; })()}
       </div>
       <div class="detail-tools-links">
         <a href="/tco/${a.brandstof?'?brandstof='+encodeURIComponent(a.brandstof):''}" target="_blank" rel="noopener">Bereken de maandlasten van deze auto &rarr;</a>

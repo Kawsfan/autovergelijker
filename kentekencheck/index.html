@@ -103,6 +103,8 @@
   .page { max-width: 720px; margin: 0 auto; padding: 24px 16px 60px; }
 
   .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 20px; margin-bottom: 14px; }
+  .card-title .lijn-ic { color: var(--oranje); width: 16px; height: 16px; }
+  .lijn-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
   .card-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
 
   .results { background: var(--oranje); border-radius: var(--radius); padding: 22px 20px; color: #fff; margin-bottom: 14px; }
@@ -202,24 +204,24 @@
     <div id="tellerWaarschuwing"></div>
 
     <div class="card">
-      <div class="card-title">APK &amp; keuring</div>
+      <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>APK &amp; keuring</div>
       <div id="apkRijen"></div>
     </div>
 
     <div class="card" id="terugroepCard" style="display:none">
-      <div class="card-title">Terugroepacties (recalls)</div>
+      <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Terugroepacties (recalls)</div>
       <div id="terugroepWaarschuwing"></div>
       <div id="terugroepRijen"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">Eigenaarshistorie</div>
+      <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg>Eigenaarshistorie</div>
       <table class="data-tabel"><tbody id="historieBody"></tbody></table>
       <p id="tenaamstellingNote" class="disclaimer" style="text-align:left;margin-top:10px;display:none"></p>
     </div>
 
     <div class="card" id="specsCard">
-      <div class="card-title">Specificaties</div>
+      <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Specificaties</div>
       <table class="data-tabel"><tbody id="specsBody"></tbody></table>
     </div>
 
@@ -230,7 +232,7 @@
 
   <!-- FAQ -->
   <div class="card" style="margin-top:8px">
-    <div class="card-title">Veelgestelde vragen</div>
+    <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Veelgestelde vragen</div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)"><span>Waar komt deze data vandaan?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="faq-a">Rechtstreeks van de open data van de RDW (Rijksdienst voor het Wegverkeer), live opgevraagd op het moment dat je een kenteken invult. Carkijker slaat zelf geen kentekengegevens op.</div>
