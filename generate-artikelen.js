@@ -252,6 +252,7 @@ function buildIndexPage(artikelen) {
     '  <title>Artikelen over auto kopen, verkopen en onderhoud | Carkijker</title>\n' +
     '  <meta name="description" content="Praktische gidsen over tweedehands auto kopen, verkopen en onderhoud. Checklists en tips van de Carkijker-redactie, gebaseerd op actuele marktdata.">\n' +
     '  <link rel="canonical" href="' + SITE_ORIGIN + '/artikelen/">\n' +
+    '  <link rel="alternate" type="text/markdown" title="Markdown-versie" href="' + SITE_ORIGIN + '/artikelen/index.md">\n' +
     '  <style>' + indexStyle + '<\/style>\n' +
     '</head>\n<body>\n' +
     '  <nav><a href="/" class="logo">Car<span>kijker</span></a><a href="/artikelen/">Artikelen</a></nav>\n' +
@@ -261,6 +262,20 @@ function buildIndexPage(artikelen) {
     '    <div class="art-grid">' + cards + '</div>\n' +
     '    <a href="/" class="back-link">&larr; Terug naar live zoeken</a>\n' +
     '  </div>\n</body>\n</html>';
+}
+
+function buildIndexMarkdown(artikelen) {
+  const lijst = artikelen.map(a =>
+    '- [' + decodeEntities(a.titel) + '](' + SITE_ORIGIN + '/artikelen/' + a.slug + '/): ' +
+    decodeEntities(a.metaDescription) + ' (' + a.categorie + ', bijgewerkt ' + fmtDatum(a.bijgewerkt) + ', ' + a.leestijdMinuten + ' min)'
+  ).join('\n');
+
+  return [
+    '# Artikelen',
+    'Praktische gidsen over auto kopen, verkopen en onderhoud, geschreven door de Carkijker-redactie.',
+    lijst,
+    '[Terug naar live zoeken](' + SITE_ORIGIN + '/)',
+  ].join('\n\n') + '\n';
 }
 
 function main() {
@@ -283,7 +298,8 @@ function main() {
 
   artikelen.sort((a, b) => new Date(b.bijgewerkt) - new Date(a.bijgewerkt));
   fs.writeFileSync(path.join(OUT_DIR, 'index.html'), buildIndexPage(artikelen), 'utf-8');
-  console.log('  [OK] /artikelen/ (index, ' + artikelen.length + ' artikelen)');
+  fs.writeFileSync(path.join(OUT_DIR, 'index.md'), buildIndexMarkdown(artikelen), 'utf-8');
+  console.log('  [OK] /artikelen/ (index, ' + artikelen.length + ' artikelen, + .md)');
 
   // Sitemap bijwerken
   const sitemapPath = path.join(process.cwd(), 'sitemap.xml');
@@ -348,4 +364,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { htmlToMarkdown, buildArtikelMarkdown };
+module.exports = { htmlToMarkdown, buildArtikelMarkdown, buildIndexMarkdown };

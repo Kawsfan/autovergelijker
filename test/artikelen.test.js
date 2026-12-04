@@ -14,7 +14,7 @@ const { berekenMarktdata, stats, voldoetAanFilters, normBrandstof, normCarrosser
 const { checkArtikel } = require('../scripts/artikelen/check-artikel');
 const { naarArtikel, kiesOnderwerp } = require('../scripts/artikelen/genereer-concept');
 const { stempel } = require('../scripts/artikelen/publiceer');
-const { htmlToMarkdown, buildArtikelMarkdown } = require('../generate-artikelen');
+const { htmlToMarkdown, buildArtikelMarkdown, buildIndexMarkdown } = require('../generate-artikelen');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -255,4 +255,17 @@ test('buildArtikelMarkdown: alle echte artikelen in data/artikelen/ geven schone
     assert.doesNotMatch(md, /&\w+;|&#\d+;/, `${file}: geen overgebleven html-entity`);
     assert.ok(md.startsWith('# '), `${file}: begint met h1`);
   }
+});
+
+test('buildIndexMarkdown: lijst van artikelen zonder overgebleven html-tags of -entities', () => {
+  const artikelen = [
+    { slug: 'a', titel: 'Artikel &eacute;en', metaDescription: 'Beschrijving &euro; 1.', categorie: 'Kopen', bijgewerkt: '2026-03-01', leestijdMinuten: 4 },
+    { slug: 'b', titel: 'Artikel twee', metaDescription: 'Beschrijving twee.', categorie: 'Verkopen', bijgewerkt: '2026-02-15', leestijdMinuten: 6 },
+  ];
+  const md = buildIndexMarkdown(artikelen);
+  assert.doesNotMatch(md, /<[a-z][^>]*>/i, 'geen overgebleven html-tag');
+  assert.doesNotMatch(md, /&\w+;|&#\d+;/, 'geen overgebleven html-entity');
+  assert.match(md, /^# Artikelen/);
+  assert.match(md, /- \[Artikel éen\]\(https:\/\/carkijker\.nl\/artikelen\/a\/\): Beschrijving € 1\. \(Kopen, bijgewerkt 1 maart 2026, 4 min\)/);
+  assert.match(md, /- \[Artikel twee\]\(https:\/\/carkijker\.nl\/artikelen\/b\/\)/);
 });
