@@ -580,7 +580,7 @@ function toonResultaten(lijst) {
         <div class="auto-card-footer">
           <span class="auto-bron-tag" style="color:${({'Marktplaats':'#0063D3','Gaspedaal':'#E87722','ViaBovag':'#003082','AutoScout24':'#FF6600','AutoTrack':'#1B5FA8'})[a.bron]||'#9ca3af'}">${a.bron||'—'}</span>
           ${(a.dealScore!=null&&a.dealScore>0)?'<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur." style="background:'+CarkijkerCore.dealScoreKleur(a.dealScore).bg+';color:'+CarkijkerCore.dealScoreKleur(a.dealScore).fg+'">'+Math.round(a.dealScore)+' score</button>':''}
-          ${a.verdachtGoedkoop?'<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Vaak een unieke koopje-vondst, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">⚠ Extra check</button>':''}
+          ${a.verdachtGoedkoop?'<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">⚠ Extra check</button>':''}
         </div></div>
     </div>`);
     // Tier 2: één rustige, gereserveerde advertentieplek na de 8e kaart op
@@ -685,9 +685,9 @@ function genereerSamenvatting(a) {
   if (a.km != null && leeftijd && leeftijd > 0) {
     const kmPJ = Math.round(a.km / leeftijd);
     if (leeftijd <= 3 && a.km < 30000) delen.push('Gezien het lage aantal kilometers en de jonge leeftijd betreft dit een uitstekend onderhouden occasion.');
-    else if (kmPJ < 10000 && leeftijd > 5) delen.push('Het lage jaarkilometrage wijst op een spaarzaam gebruik — een pluspunt voor de staat van het voertuig.');
+    else if (kmPJ < 10000 && leeftijd > 5) delen.push('Het lage jaarkilometrage wijst op weinig gebruik, een pluspunt voor de staat van de auto.');
     else if (a.km > 200000) delen.push('Let op de hoge kilometerstand; een goede APK en onderhoudshistorie zijn aan te raden.');
-    else if (kmPJ >= 25000) delen.push('Het jaarkilometrage ligt met ' + kmPJ.toLocaleString('nl-NL') + ' km/jaar boven gemiddeld voor deze leeftijd — vraag naar onderhoudshistorie en bandenslijtage.');
+    else if (kmPJ >= 25000) delen.push('Het jaarkilometrage ligt met ' + kmPJ.toLocaleString('nl-NL') + ' km/jaar boven gemiddeld voor deze leeftijd. Vraag naar onderhoudshistorie en bandenslijtage.');
   }
   return delen.join(' ');
 }
@@ -749,7 +749,7 @@ function openDetail(id) {
           chips += '<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur." style="background:'+dsBg+';color:'+dsCol+'">'+Math.round(a.dealScore)+' score</button>';
         }
         if (a.verdachtGoedkoop) {
-          chips += '<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Vaak een unieke koopje-vondst, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">⚠ Extra check</button>';
+          chips += '<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">⚠ Extra check</button>';
         }
         if (a.eersteGezien) {
           var _d = Math.round((Date.now()-new Date(a.eersteGezien+'T12:00:00').getTime())/86400000);

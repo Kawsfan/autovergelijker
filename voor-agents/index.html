@@ -189,7 +189,7 @@
 <div class="hero">
   <div class="hero-inner">
     <h1>Voor developers en AI-agents</h1>
-    <p>De occasion-data achter Carkijker is gewoon publiek JSON &mdash; geen login, geen API-key, geen rate-limiting-gedoe. Hieronder staat precies wat je kunt ophalen, hoe de velden heten, en wat de spelregels zijn.</p>
+    <p>De occasion-data achter Carkijker is publieke JSON, zonder login, API-key of rate limit. Hieronder staat precies wat je kunt ophalen, hoe de velden heten, en wat de spelregels zijn.</p>
   </div>
 </div>
 
@@ -197,7 +197,7 @@
 
   <section aria-labelledby="wat-titel">
     <h2 id="wat-titel">Wat staat er klaar om op te halen?</h2>
-    <p>Carkijker aggregeert tweedehands autoaanbod van 6 grote Nederlandse platforms, drie keer per dag automatisch ververst. Alle onderliggende data staat als statisch JSON-bestand op deze site &mdash; dezelfde bestanden die de website zelf gebruikt, geen aparte "API-laag" erbovenop.</p>
+    <p>Carkijker aggregeert tweedehands autoaanbod van 6 grote Nederlandse platforms, drie keer per dag automatisch ververst. Alle onderliggende data staat als statisch JSON-bestand op deze site: dezelfde bestanden die de website zelf gebruikt.</p>
     <div class="stat-strook">
       <div class="stat-tegel"><b>63.000+</b><span>advertenties, dagelijks bijgewerkt</span></div>
       <div class="stat-tegel"><b>3&times;</b><span>per dag een verse update</span></div>
@@ -214,7 +214,7 @@
       <p>JSON-RPC 2.0 over HTTP (Streamable HTTP-transport, geen sessie/auth nodig). Standaard MCP-methodes: <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>.</p>
       <table class="veld-tabel">
         <tr><th>Tool</th><th>Wat</th></tr>
-        <tr><td>search_listings</td><td>Zoek/filter op merk, model, prijs, jaar, km, brandstof, carrosserie, transmissie &mdash; gesorteerd op dealscore</td></tr>
+        <tr><td>search_listings</td><td>Zoek/filter op merk, model, prijs, jaar, km, brandstof, carrosserie, transmissie; gesorteerd op dealscore</td></tr>
         <tr><td>get_market_stats</td><td>Gemiddelde/mediaan prijs, prijsrange en trend per merk, of per merk+model voor een specifiek model</td></tr>
         <tr><td>get_listing_details</td><td>Volledige gegevens van &eacute;&eacute;n advertentie by id: prijshistorie, afschrijving per jaar/km, prijstrend</td></tr>
         <tr><td>get_dealscore_uitleg</td><td>Uitleg van de dealscore-methodiek</td></tr>
@@ -232,11 +232,11 @@ console.log(result.tools);</pre>
 
   <section aria-labelledby="top-titel">
     <h2 id="top-titel">De snelste weg naar de beste deal</h2>
-    <p>Zoek je simpelweg "de beste deal" of "de beste deal binnen een merk/model", dan is dit het bestand dat je nodig hebt: een gewone array van objecten, al gesorteerd op dealscore (hoogste eerst).</p>
+    <p>Zoek je "de beste deal" of "de beste deal binnen een merk/model", dan is dit het bestand dat je nodig hebt: een gewone array van objecten, al gesorteerd op dealscore (hoogste eerst).</p>
     <div class="endpoint-kaart">
       <h3>Top-dealscore selectie</h3>
       <span class="pad">GET /data/listings-top.json</span>
-      <p>Bevat de <strong>300 advertenties met de hoogste dealscore</strong> van het volledige aanbod (dus al voorgesorteerd &mdash; geen eigen sorteerlogica nodig), lichtgewicht gehouden voor een snelle eerste render. Formaat: gewoon een array van objecten onder de sleutel <code>listings</code>, geen bijzondere structuur.</p>
+      <p>Bevat de <strong>300 advertenties met de hoogste dealscore</strong> van het volledige aanbod (al voorgesorteerd, dus geen eigen sorteerlogica nodig), lichtgewicht gehouden voor een snelle eerste render. Formaat: gewoon een array van objecten onder de sleutel <code>listings</code>, geen bijzondere structuur.</p>
       <table class="veld-tabel">
         <tr><th>Veld</th><th>Betekenis</th></tr>
         <tr><td>merk, model, titel</td><td>Merk, model en volledige advertentietitel</td></tr>
@@ -245,7 +245,7 @@ console.log(result.tools);</pre>
         <tr><td>dealScore, dealBasis</td><td>0&ndash;100, hoger = beter geprijsd voor dit merk/model/bouwjaar/km. Zie uitleg hieronder.</td></tr>
         <tr><td>afschrijvingJaar, afschrijvingKm</td><td>Geschatte waardedaling per jaar / per verdubbeling km-stand (indien betrouwbaar te berekenen)</td></tr>
         <tr><td>priceTrend</td><td>"stijgend" / "dalend" / "stabiel" voor dit merk/model op dit moment</td></tr>
-        <tr><td>url</td><td>Link naar de <strong>originele advertentie</strong> bij de bron &mdash; altijd doorlinken hiernaartoe, zie spelregels</td></tr>
+        <tr><td>url</td><td>Link naar de <strong>originele advertentie</strong> bij de bron; altijd hiernaartoe doorlinken, zie spelregels</td></tr>
         <tr><td>bron, locatie, imgSrc</td><td>Herkomstplatform, plaatsnaam, hoofdafbeelding</td></tr>
         <tr><td>bijgewerkt, eersteGezien</td><td>Datums: laatste update en eerste keer gezien door Carkijker</td></tr>
       </table>
@@ -289,7 +289,7 @@ const listings = rows.map(row =>
 
   <section aria-labelledby="dealscore-titel">
     <h2 id="dealscore-titel">Wat betekent dealscore precies?</h2>
-    <p>Kort: 0&ndash;100, waarbij een hogere score betekent dat de vraagprijs relatief laag is <em>vergeleken met andere advertenties van hetzelfde merk, model, bouwjaar en km-stand</em> &mdash; geen absoluut kwaliteitsoordeel over de auto zelf. De volledige rekenmethode (regressie op bouwjaar en km-stand binnen elke merk/modelgroep) staat uitgelegd in <a href="/artikelen/dealscore-uitgelegd/">dit artikel</a>.</p>
+    <p>Kort: 0&ndash;100, waarbij een hogere score betekent dat de vraagprijs relatief laag is <em>vergeleken met andere advertenties van hetzelfde merk, model, bouwjaar en km-stand</em>. Het is geen kwaliteitsoordeel over de auto zelf. De volledige rekenmethode (regressie op bouwjaar en km-stand binnen elke merk/modelgroep) staat uitgelegd in <a href="/artikelen/dealscore-uitgelegd/">dit artikel</a>.</p>
   </section>
 
   <section aria-labelledby="spelregels-titel">

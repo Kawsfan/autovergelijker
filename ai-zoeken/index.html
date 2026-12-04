@@ -228,7 +228,7 @@
 <div class="page" id="hoofdinhoud">
   <div id="leeg" class="leeg-state">
     <span class="ic">&#129302;</span>
-    Stel hierboven je vraag om te beginnen. Elke vraag staat los &mdash; de assistent onthoudt geen eerdere berichten.
+    Stel hierboven je vraag om te beginnen. Elke vraag staat los: de assistent onthoudt geen eerdere berichten.
   </div>
 
   <div id="gesprek"></div>
@@ -329,7 +329,7 @@ function toggleAiVgl(event, id) {
   } else {
     if (_vglAi.length >= 3) { toastAi('Max. 3 auto’s vergelijken'); return; }
     _vglAi.push(id);
-    toastAi(_vglAi.length < 2 ? 'Geselecteerd — selecteer nog 1 auto om te vergelijken' : '✓ Klik op Vergelijk om te bekijken');
+    toastAi(_vglAi.length < 2 ? 'Geselecteerd. Selecteer nog 1 auto om te vergelijken' : '✓ Klik op Vergelijk om te bekijken');
   }
   document.querySelectorAll('[data-vgl="' + id + '"]').forEach(function (b) {
     b.classList.toggle('vgl-actief', _vglAi.indexOf(id) >= 0);

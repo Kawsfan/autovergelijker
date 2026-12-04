@@ -2,7 +2,7 @@
 
 *Door Carkijker redactie · Gepubliceerd 13 september 2026 · 7 min leestijd*
 
-Private lease oogt aantrekkelijk door één vast maandbedrag zonder gedoe, maar een tweedehands auto kopen is over meerdere jaren vrijwel altijd goedkoper, mits je bereid bent het onderhoud en de restwaarde zelf te dragen. Deze vergelijking legt uit wanneer welke keuze verstandiger is.
+Private lease oogt aantrekkelijk door één vast maandbedrag, maar een tweedehands auto kopen is over meerdere jaren vrijwel altijd goedkoper, mits je bereid bent het onderhoud en de restwaarde zelf te dragen. In het rekenvoorbeeld hieronder scheelt dat over 4 jaar bijna €6.000.
 
 ## Wat is private lease precies?
 
@@ -22,15 +22,15 @@ Private lease geeft voorspelbaarheid: geen verrassingen bij een kapotte koppelin
 
 ## Wanneer is private lease toch de betere keuze?
 
-Als je liever geen risico loopt op onverwachte reparatiekosten, een vast maandbudget wilt voor je huishoudboekje, of regelmatig van auto wilt wisselen zonder gedoe met verkopen, kan private lease de rust waard zijn, ook al betaal je daar per saldo voor.
+Als je liever geen risico loopt op onverwachte reparatiekosten, een vast maandbudget wilt voor je huishoudboekje, of regelmatig van auto wilt wisselen zonder zelf te hoeven verkopen, kan private lease de rust waard zijn, ook al betaal je daar per saldo voor.
 
-## Wanneer is tweedehands kopen slimmer?
+## Wanneer is tweedehands kopen voordeliger?
 
 Rijd je een auto graag langer dan de gebruikelijke lease-termijn, wil je niet gebonden zijn aan een jaarkilometrage, of wil je op termijn geld overhouden aan de restwaarde? Dan is een occasion kopen vrijwel altijd voordeliger. Vergelijk actuele occasions per merk en model op [Carkijker](/occasions/) om te zien wat een vergelijkbare auto nu kost.
 
-## Onze conclusie
+## Kosten of gemak: de afweging
 
-Puur financieel wint kopen bijna altijd, zeker over een langere periode dan de leasetermijn. Private lease koop je vooral gemak en voorspelbaarheid mee terug: een afweging die per persoon anders uitpakt.
+Puur financieel wint kopen bijna altijd, zeker over een langere periode dan de leasetermijn. Met private lease betaal je vooral voor gemak en voorspelbaarheid; of dat de meerprijs waard is, verschilt per persoon.
 
 ## Veelgestelde vragen
 

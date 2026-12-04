@@ -77,7 +77,7 @@
     } else {
       if(_vgl.length>=3){toast('Max. 3 auto’s vergelijken');return;}
       _vgl.push(id);
-      toast('✓ Geselecteerd — '+(_vgl.length<2?'selecteer nog 1 auto om te vergelijken':'klik Vergelijk →'));
+      toast('✓ Geselecteerd. '+(_vgl.length<2?'Selecteer nog 1 auto om te vergelijken':'Klik op Vergelijk →'));
     }
     updateVglBar();
     document.querySelectorAll('[data-vgl="'+id+'"]').forEach(function(b){b.classList.toggle('vgl-actief',_vgl.indexOf(id)>=0);});

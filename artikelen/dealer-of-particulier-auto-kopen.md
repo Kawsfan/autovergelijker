@@ -2,7 +2,7 @@
 
 *Door Carkijker redactie · Gepubliceerd 17 september 2026 · 6 min leestijd*
 
-Dezelfde auto kan bij een dealer en bij een particulier te koop staan voor een heel ander bedrag, met een heel ander vangnet als er iets misgaat. Dit is het praktische verschil, zodat je zelf kunt bepalen wat voor jouw situatie zwaarder weegt: prijs of zekerheid.
+Dezelfde auto kan bij een dealer en bij een particulier te koop staan voor een heel ander bedrag, met een heel ander vangnet als er iets misgaat. Bij een dealer heb je de eerste 6 maanden wettelijke bescherming bij gebreken, bij een particulier niet; daar staat meestal een lagere prijs tegenover.
 
 ## Het belangrijkste verschil: wettelijke bescherming
 
@@ -10,7 +10,7 @@ Koop je van een handelaar (dealer, garage, autobedrijf), dan geldt de wettelijke
 
 ## Prijsverschil: waar komt dat vandaan?
 
-Particuliere advertenties zijn gemiddeld goedkoper, simpelweg omdat een particulier geen marge, geen showroomkosten en geen garantieverplichting hoeft door te berekenen. Een dealer rekent voor die meerprijs doorgaans een recente APK, een basiskeuring, en (afhankelijk van de dealer) een vorm van garantie mee. Op Carkijker kun je dit prijsverschil per model direct zien door dealer- en particuliere advertenties naast elkaar te [vergelijken op de zoekmachine](/).
+Particuliere advertenties zijn gemiddeld goedkoper, omdat een particulier geen marge, geen showroomkosten en geen garantieverplichting hoeft door te berekenen. Een dealer rekent voor die meerprijs doorgaans een recente APK, een basiskeuring, en (afhankelijk van de dealer) een vorm van garantie mee. Op Carkijker kun je dit prijsverschil per model direct zien door dealer- en particuliere advertenties naast elkaar te [vergelijken op de zoekmachine](/).
 
 ## BOVAG-garantie: wat houdt dat precies in?
 
