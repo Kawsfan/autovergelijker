@@ -167,7 +167,7 @@
 
 <div class="hero">
   <h1>Gratis kentekencheck</h1>
-  <p>Vul een kenteken in en bekijk direct APK-status, tellerstandoordeel, eigenaarshistorie en specificaties &mdash; op basis van officiële RDW-data.</p>
+  <p>Vul een kenteken in en bekijk direct APK-status, tellerstandoordeel, eigenaarshistorie en specificaties, op basis van officiële RDW-data.</p>
   <form class="kenteken-form" onsubmit="event.preventDefault(); checkKenteken();">
     <input class="kenteken-input" id="kentekenInput" placeholder="00-AA-00" maxlength="8" autocomplete="off" autocapitalize="characters" inputmode="text" aria-label="Kenteken">
     <button class="kenteken-btn" id="checkBtn" type="submit">Check &rarr;</button>
@@ -252,7 +252,7 @@
 
   <p class="disclaimer">
     Gegevens rechtstreeks van <a href="https://opendata.rdw.nl" target="_blank" rel="noopener">RDW Open Data</a>, live opgevraagd bij elke check.<br>
-    Geen taxatie of garantie &mdash; controleer bij twijfel altijd het kentekenbewijs en de onderhoudshistorie zelf.
+    Geen taxatie of garantie. Controleer bij twijfel altijd het kentekenbewijs en de onderhoudshistorie zelf.
   </p>
 
 </div>
@@ -421,7 +421,7 @@ function renderResultaat(v, brandstoffen, kenteken, terugroep) {
   // Tellerstandoordeel-waarschuwing bovenaan, alleen als expliciet "onlogisch"
   var tellerEl = document.getElementById('tellerWaarschuwing');
   if (v.tellerstandoordeel && /onlogisch/i.test(v.tellerstandoordeel)) {
-    tellerEl.innerHTML = '<div class="waarschuwing"><span class="ic">⚠️</span><div class="txt"><b>Tellerstandoordeel: onlogisch</b>Bij de laatste APK-keuring is de kilometerstand als niet-logisch beoordeeld ten opzichte van eerdere metingen. Dit kan duiden op een teruggedraaide of onjuist geregistreerde kilometerstand — extra reden om de km-stand goed te verifiëren vóór aankoop.</div></div>';
+    tellerEl.innerHTML = '<div class="waarschuwing"><span class="ic">⚠️</span><div class="txt"><b>Tellerstandoordeel: onlogisch</b>Bij de laatste APK-keuring is de kilometerstand als niet-logisch beoordeeld ten opzichte van eerdere metingen. Dit kan duiden op een teruggedraaide of onjuist geregistreerde kilometerstand. Controleer de km-stand daarom extra goed vóór aankoop.</div></div>';
   } else {
     tellerEl.innerHTML = '';
   }
@@ -491,7 +491,7 @@ function renderResultaat(v, brandstoffen, kenteken, terugroep) {
   var aantal = Number(v.aantal_keer_tenaamstelling);
   if (aantal >= 4) {
     tenaamstellingNote.style.display = '';
-    tenaamstellingNote.textContent = aantal + ' eigenaren is meer dan gemiddeld — geen probleem op zich, maar wel een goede vraag om aan de verkoper te stellen.';
+    tenaamstellingNote.textContent = aantal + ' eigenaren is meer dan gemiddeld. Op zich geen probleem, maar vraag de verkoper wel waarom de auto zo vaak van eigenaar wisselde.';
   } else {
     tenaamstellingNote.style.display = 'none';
   }

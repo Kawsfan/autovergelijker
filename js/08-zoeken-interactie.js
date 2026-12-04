@@ -454,9 +454,9 @@ function sluitMarkt() {
     var inruilTekst = fmtEuro(r.inruilMin) + ' – ' + fmtEuro(r.inruilMax);
     var html;
     if (bijMax <= 0) {
-      html = '<p>Je indicatieve inruilwaarde (<strong>' + inruilTekst + '</strong>) dekt de vraagprijs van ' + fmtEuro(prijs) + ' ruimschoots — mogelijk houd je zelfs geld over.</p>';
+      html = '<p>Je indicatieve inruilwaarde (<strong>' + inruilTekst + '</strong>) dekt de vraagprijs van ' + fmtEuro(prijs) + ' ruimschoots; mogelijk houd je zelfs geld over.</p>';
     } else if (bijMin <= 0) {
-      html = '<p>Met een inruilwaarde van <strong>' + inruilTekst + '</strong> leg je hooguit ongeveer <strong>' + fmtEuro(bijMax) + '</strong> bij voor deze auto (' + fmtEuro(prijs) + ') — mogelijk zelfs niets.</p>';
+      html = '<p>Met een inruilwaarde van <strong>' + inruilTekst + '</strong> leg je hooguit ongeveer <strong>' + fmtEuro(bijMax) + '</strong> bij voor deze auto (' + fmtEuro(prijs) + '), mogelijk zelfs niets.</p>';
     } else {
       html = '<p>Met een inruilwaarde van <strong>' + inruilTekst + '</strong> leg je ongeveer <strong>' + fmtEuro(bijMin) + ' – ' + fmtEuro(bijMax) + '</strong> bij voor deze auto (' + fmtEuro(prijs) + ').</p>';
     }
@@ -780,8 +780,8 @@ function sluitMarkt() {
   // context te tonen (bv. "€13.125 mediaan" terwijl dat op 4 advertenties rust).
   function _betrouwbaarheidsTekst(n) {
     if (n >= 100) return null;
-    if (n >= 30) return 'Gebaseerd op ' + n + ' advertenties — redelijk betrouwbaar.';
-    return 'Gebaseerd op slechts ' + n + ' advertenties — kleine steekproef, interpreteer met voorzichtigheid.';
+    if (n >= 30) return 'Gebaseerd op ' + n + ' advertenties: redelijk betrouwbaar.';
+    return 'Gebaseerd op slechts ' + n + ' advertenties: kleine steekproef, dus met voorzichtigheid interpreteren.';
   }
 
   // ===== TOOLBAR: volgen + delen =====
@@ -1043,7 +1043,7 @@ function sluitMarkt() {
     uitkomst.innerHTML =
       '<div class="markt-inruil-card"><div class="lbl">Geschatte marktwaarde</div><div class="val">' + fmtEuro(marktwaarde) + '</div></div>' +
       '<div class="markt-inruil-card hoofd"><div class="lbl">Indicatieve inruilwaarde</div><div class="val">' + fmtEuro(inruilMin) + ' – ' + fmtEuro(inruilMax) + '</div></div>';
-    disclaimer.textContent = 'Schatting op basis van ' + n + ' advertenties van ' + merk + ' ' + model + ' (vraagprijs, niet inruil), rekening houdend met km-stand en bouwjaar, los van de jaar/brandstof/transmissie-filters hierboven. Geen officiële taxatie — de werkelijke inruilwaarde hangt af van staat, onderhoudshistorie en dealer.';
+    disclaimer.textContent = 'Schatting op basis van ' + n + ' advertenties van ' + merk + ' ' + model + ' (vraagprijs, niet inruil), rekening houdend met km-stand en bouwjaar, los van de jaar/brandstof/transmissie-filters hierboven. Geen officiële taxatie: de werkelijke inruilwaarde hangt af van staat, onderhoudshistorie en dealer.';
     leeg.style.display = 'none'; uitkomst.style.display = ''; disclaimer.style.display = '';
 
     window._laatsteInruil = { inruilMin: inruilMin, inruilMax: inruilMax };

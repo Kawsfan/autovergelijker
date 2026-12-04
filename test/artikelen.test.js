@@ -97,6 +97,17 @@ test('check-artikel: <h2> in sectie-html en vage kop zijn fouten', () => {
   assert.match(f, /<h1>\/<h2>/);
 });
 
+test('check-artikel: Nederlandse AI-clichés en "Onze conclusie" als kop zijn fouten', () => {
+  const a = geldigArtikel();
+  a.secties[1].html += '<p>Hybride is het beste van twee werelden en toekomstbestendig, zonder gedoe.</p>';
+  a.secties[2] = { kop: 'Onze conclusie', html: a.secties[2].html };
+  const f = checkArtikel(a, { rootDir: ROOT }).fouten.join('\n');
+  assert.match(f, /beste van twee werelden/);
+  assert.match(f, /toekomstbestendig/);
+  assert.match(f, /zonder gedoe/);
+  assert.match(f, /Vage H2/);
+});
+
 test('alle gepubliceerde artikelen halen de check zonder fouten', () => {
   const dir = path.join(ROOT, 'data', 'artikelen');
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) {

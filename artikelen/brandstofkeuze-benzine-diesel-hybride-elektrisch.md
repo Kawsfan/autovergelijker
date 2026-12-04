@@ -2,13 +2,13 @@
 
 *Door Carkijker redactie · Gepubliceerd 13 september 2026 · 8 min leestijd*
 
-De brandstofkeuze bepaalt meer dan de prijs aan de pomp: aanschafprijs, afschrijving, onderhoud, wegenbelasting en milieuzones lopen sterk uiteen tussen benzine, diesel, hybride en elektrisch. Hieronder een eerlijk overzicht per type, plus een rekenvoorbeeld om te bepalen wat in jouw situatie daadwerkelijk voordeliger uitpakt.
+De brandstofkeuze bepaalt meer dan de prijs aan de pomp: aanschafprijs, afschrijving, onderhoud, wegenbelasting en milieuzones lopen sterk uiteen tussen benzine, diesel, hybride en elektrisch. Hieronder per brandstof de kosten en nadelen, met een rekenvoorbeeld voor 15.000 en 25.000 km per jaar.
 
-## Waarom de brandstofkeuze zo belangrijk is bij een occasion
+## Waarom lopende kosten bij een occasion zwaarder wegen
 
 Bij een nieuwe auto weegt de aanschafprijs vaak het zwaarst. Bij een tweedehands auto is dat anders: de auto is al afgeschreven, dus de lopende kosten (brandstof/stroom, wegenbelasting, onderhoud) wegen relatief zwaarder mee in wat je auto je écht kost per jaar. Je jaarkilometrage en rijprofiel bepalen daarbij meer dan je voorkeur alleen.
 
-## Benzine: de veilige middenweg
+## Benzine: voordelig bij weinig kilometers
 
 Benzineauto's zijn goedkoop in aanschaf, breed verkrijgbaar en relatief goedkoop te onderhouden: de techniek is bekend en onderdelen zijn overal verkrijgbaar. Het verbruik ligt hoger dan bij diesel of hybride, maar bij weinig kilometers (onder de 15.000 km per jaar) weegt dat nauwelijks op tegen de lagere aanschafprijs. Denk aan compacte occasions zoals de [Volkswagen Polo](/occasions/volkswagen/polo/) of [Toyota Aygo](/occasions/toyota/aygo/).
 
@@ -16,7 +16,7 @@ Benzineauto's zijn goedkoop in aanschaf, breed verkrijgbaar en relatief goedkoop
 
 Diesel is zuiniger dan benzine en heeft meer trekkracht, wat 'm aantrekkelijk maakt voor wie veel snelweg rijdt of regelmatig een aanhanger trekt. Daar staat een hogere wegenbelasting tegenover, plus duurdere onderhoudsbeurten (roetfilter, DPF-problemen bij korte ritjes) en een dieselinstroomtoeslag (per 4 jaar) als de auto niet aan de laatste Euro-norm voldoet. Diesel loont pas echt vanaf zo'n 20.000–25.000 km per jaar, zoals bij een [Volkswagen Passat](/occasions/volkswagen/passat/) of Skoda Octavia.
 
-## Hybride: het beste van twee werelden (met een prijskaartje)
+## Hybride: zuinig in de stad, duurder in aanschaf
 
 Een hybride combineert een verbrandingsmotor met een elektromotor die remenergie terugwint en bij lage snelheid (in de stad) elektrisch rijdt. Dat scheelt vooral in stadsverkeer flink brandstof, zonder dat je hoeft op te laden. De aanschafprijs ligt hoger dan een vergelijkbare benzineversie, en dat verschil verdien je pas terug bij voldoende kilometers. Populaire tweedehands hybrides zijn de [Toyota Corolla](/occasions/toyota/corolla/), Toyota Prius en [Kia Niro](/occasions/kia/niro/).
 
@@ -28,13 +28,13 @@ Elektrisch rijden is goedkoop per kilometer (zeker met thuis laden) en je betaal
 
 Stel: je rijdt 15.000 km per jaar. Een benzineauto van €1.800 brandstof per jaar tegenover een vergelijkbare hybride die €1.100 kost, scheelt €700 per jaar. Ligt de aanschafprijs van de hybride €3.500 hoger, dan verdien je dat pas na 5 jaar terug. Rij je 25.000 km per jaar, dan is dat break-evenpunt binnen 3 jaar bereikt. Reken dit altijd door voor jouw eigen jaarkilometrage: vergelijkbare occasions naast elkaar leggen doe je snel via de [live vergelijker op Carkijker](/).
 
-## Milieuzones en toekomstbestendigheid
+## Milieuzones
 
-Steeds meer binnensteden hanteren milieuzones waar oudere diesel- en benzineauto's (zonder recente Euro-norm) niet meer welkom zijn. Rij je regelmatig door grote steden, dan is dat een reden om bij een oudere occasion extra goed naar de milieuzone-status te kijken, en een argument vóór hybride of elektrisch als je toekomstbestendig wilt kopen.
+Steeds meer binnensteden hanteren milieuzones waar oudere diesel- en benzineauto's (zonder recente Euro-norm) niet meer welkom zijn. Rij je regelmatig door grote steden, dan is dat een reden om bij een oudere occasion extra goed naar de milieuzone-status te kijken, en een argument vóór hybride of elektrisch als je de auto lang wilt houden.
 
-## Onze conclusie: welke brandstof past bij welk rijprofiel?
+## Welke brandstof past bij welk rijprofiel?
 
-Weinig kilometers en vooral in de stad: benzine of hybride. Veel snelweg-kilometers: diesel of hybride. Vaste, korte woon-werkroute met laadmogelijkheid thuis: elektrisch. Geen eenduidig antwoord dus: wel een duidelijke rekensom die per situatie verschilt.
+Weinig kilometers en vooral in de stad: benzine of hybride. Veel snelweg-kilometers: diesel of hybride. Vaste, korte woon-werkroute met laadmogelijkheid thuis: elektrisch.
 
 ## Veelgestelde vragen
 

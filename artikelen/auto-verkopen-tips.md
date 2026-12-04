@@ -1,12 +1,12 @@
-# Auto verkopen: zo doe je dat slim, snel en veilig
+# Auto verkopen: vraagprijs bepalen, oplichting herkennen en overdracht regelen
 
 *Door Carkijker redactie · Gepubliceerd 13 september 2026 · 7 min leestijd*
 
-Een auto goed verkopen draait om drie dingen: een realistische vraagprijs, een eerlijke en volledige advertentie, en alert blijven op oplichting. Hieronder de complete aanpak, van prijsbepaling tot overdracht.
+Wie een auto verkoopt, heeft een realistische vraagprijs nodig, een eerlijke en volledige advertentie en een scherp oog voor oplichters. De stappen hieronder lopen van prijsbepaling tot overdracht.
 
 ## Bepaal een realistische vraagprijs
 
-De meest gemaakte fout bij het verkopen van een auto: te hoog inzetten "omdat er nog ruimte moet zijn om af te dingen". Dat werkt averechts: kopers filteren op prijs en zien je advertentie dan niet eens. Vergelijk in plaats daarvan actief met vergelijkbare occasions van hetzelfde merk, model, bouwjaar en km-stand, bijvoorbeeld via de [live vergelijker op Carkijker](/) of een specifieke [marktanalyse-pagina](/marktanalyse/volkswagen/golf/) met gemiddelde prijzen per model.
+Veel verkopers zetten te hoog in "omdat er nog ruimte moet zijn om af te dingen". Dat werkt averechts: kopers filteren op prijs en zien je advertentie dan niet eens. Vergelijk in plaats daarvan actief met vergelijkbare occasions van hetzelfde merk, model, bouwjaar en km-stand, bijvoorbeeld via de [live vergelijker op Carkijker](/) of een specifieke [marktanalyse-pagina](/marktanalyse/volkswagen/golf/) met gemiddelde prijzen per model.
 
 ## Maak je auto verkoopklaar
 
@@ -22,7 +22,7 @@ Vermeld merk, model, bouwjaar, km-stand, brandstoftype, transmissie, onderhoudsh
 
 ## Waar plaats je je advertentie?
 
-De grootste platforms (Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG) bereiken samen de meeste potentiële kopers. Elk platform heeft een net iets ander publiek en prijsstructuur, dus loont het om op meerdere tegelijk te adverteren als je snel wilt verkopen.
+De grootste platforms (Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG) bereiken samen de meeste potentiële kopers. Elk platform heeft een net iets ander publiek en prijsstructuur, dus is het zinvol om op meerdere tegelijk te adverteren als je snel wilt verkopen.
 
 ## Blijf alert op oplichting
 

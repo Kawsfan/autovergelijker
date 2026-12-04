@@ -18,7 +18,7 @@ Zoek het kenteken op bij de [RDW voertuiginformatie](https://ovi.rdw.nl) voor de
 
 ## 3. Vraag om de onderhoudshistorie
 
-Een volledig onderhoudsboekje met stempels van een erkend garage bedrijf is goud waard. Ontbreekt het boekje, vraag dan naar facturen. Geen van beide aanwezig? Reken dan op onderhoud dat je zelf op korte termijn moet inplannen (en begroten).
+Een volledig onderhoudsboekje met stempels van een erkend garagebedrijf is het beste bewijs van goed onderhoud. Ontbreekt het boekje, vraag dan naar facturen. Geen van beide aanwezig? Reken dan op onderhoud dat je zelf op korte termijn moet inplannen (en begroten).
 
 ## 4. Doe altijd een proefrit
 

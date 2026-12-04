@@ -2,7 +2,7 @@
 
 *Door Carkijker redactie · Gepubliceerd 17 september 2026 · 6 min leestijd*
 
-Bij elke advertentie op Carkijker staat een dealscore: een getal van 0 tot 100 dat in één oogopslag laat zien of een auto relatief goedkoop of duur geprijsd is. Maar hoe komt dat getal tot stand, en wat mag je er wel en niet uit afleiden? Deze uitleg neemt de rekenmethode stap voor stap door.
+Bij elke advertentie op Carkijker staat een dealscore: een getal van 0 tot 100 dat laat zien of een auto relatief goedkoop of duur geprijsd is. Het getal vergelijkt de vraagprijs met een verwachte prijs op basis van bouwjaar en kilometerstand, binnen hetzelfde merk en model.
 
 ## Wat is de dealscore?
 
@@ -22,7 +22,7 @@ Op de site zie je de dealscore ook terug als gekleurde pil: **groen** vanaf een 
 
 ## Waarom heeft een auto geen score of staat er 'onbekend'?
 
-Voor sommige merk/modelcombinaties staan er simpelweg te weinig vergelijkbare advertenties tegelijk op Carkijker om een betrouwbare verwachte prijs te berekenen, denk aan zeldzame merken of net binnengekomen modellen. In dat geval valt de score terug op een neutrale 50 in plaats van een gok. Dit staat los van de kwaliteit van de auto zelf: het betekent alleen dat er onvoldoende marktdata is om een uitspraak te doen.
+Voor sommige merk/modelcombinaties staan er te weinig vergelijkbare advertenties tegelijk op Carkijker om een betrouwbare verwachte prijs te berekenen, denk aan zeldzame merken of net binnengekomen modellen. In dat geval valt de score terug op een neutrale 50 in plaats van een gok. Dit staat los van de kwaliteit van de auto zelf: het betekent alleen dat er onvoldoende marktdata is om een uitspraak te doen.
 
 ## Waar de dealscore niets over zegt
 

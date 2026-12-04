@@ -27,8 +27,15 @@ const VERBODEN = [
   /\bontdek\w*/i, /\buniek\w*/i, /\brevolution\w*|\brevolutie\w*/i, /\bmust[- ]have\b/i,
   /\bin dit artikel\b/i, /\bop zoek naar\b[^.?!]{0,80}\?/i, /\bwist je dat\b/i, /\bkortom\b/i,
   /\bduik\w* in\b/i, /\bgame[- ]?changer\b/i, /\bnaadloos\b/i,
+  // Nederlandse AI-clichés die bij de unslop-ronde (dec 2026) uit de site zijn
+  // gehaald: ze klinken stellig maar zeggen niets dat je kunt controleren.
+  /\bhet beste van (twee|beide) werelden\b/i, /\btoekomstbestendig\w*/i, /\bzonder (gedoe|poespas)\b/i,
+  /\bin één oogopslag\b/i, /\bgoud waard\b/i, /\bdoor de bomen\b/i, /\bslimste keuze\b/i,
+  /\been eerlijke vergelijking\b/i, /\bmoeiteloos\b/i, /\bzorgeloos\b/i, /\bgeen paniek\b/i,
+  /\ben dat is niet (voor niets|zonder reden)\b/i, /\bde sleutel tot\b/i, /\bin de wereld van\b/i,
+  /\bheb je je ooit afgevraagd\b/i,
 ];
-const VAGE_KOPPEN = /^(meer informatie|overwegingen|algemeen|inleiding|conclusie|tot slot|overig)$/i;
+const VAGE_KOPPEN = /^(meer informatie|overwegingen|algemeen|inleiding|(onze )?conclusie|tot slot|overig)$/i;
 
 function tekst(html) {
   return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim();

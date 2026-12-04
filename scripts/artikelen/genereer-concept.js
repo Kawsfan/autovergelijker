@@ -63,7 +63,9 @@ ${template}
 
 Aanvullende huisregels:
 - Taal: Nederlands, B1, je/jouw. Transparant en betrouwbaar, geen verkooptaal.
-- Gebruik NOOIT: "ontdek", "uniek", "revolutie/revolutionair", "must-have", "in dit artikel", "wist je dat", "kortom", "naadloos", "game changer", en geen vraag-opener als "Op zoek naar ...?".
+- Gebruik NOOIT: "ontdek", "uniek", "revolutie/revolutionair", "must-have", "in dit artikel", "wist je dat", "kortom", "naadloos", "game changer", "het beste van twee werelden", "toekomstbestendig", "zonder gedoe/poespas", "in één oogopslag", "goud waard", "slimste keuze", "een eerlijke vergelijking", "moeiteloos", "zorgeloos", "en dat is niet voor niets", en geen vraag-opener als "Op zoek naar ...?".
+- Geen loze typeringen in koppen ("de veilige middenweg", "de degelijke allrounder", "Onze conclusie"): een kop zegt waar de sectie over gaat of beantwoordt de vraag van de lezer.
+- Geen claim zonder onderbouwing ("de laagste eigendomskosten", "de meest comfortabele in zijn segment"). Kun je het niet met de marktdata of een specifiek technisch feit staven, laat het weg.
 - Gebruik GEEN em-dash (—). Gebruik een dubbele punt, komma of nieuwe zin. Een gewoon koppelteken in samenstellingen en bereiken (10-15%) mag wel.
 - Bedragen als €11.500 (punt als duizendtal-scheiding), kilometers als 98.000 km.
 - Geen persoonlijke ervaringen verzinnen en geen ik-vorm. Dit is een gids van de redactie, geen ervaringsverhaal (template §5 geldt, §4 niet).

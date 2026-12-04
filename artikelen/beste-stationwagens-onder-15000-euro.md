@@ -1,12 +1,12 @@
-# De beste stationwagens onder €15.000: 7 modellen met actuele Carkijker-cijfers
+# Stationwagon onder €15.000: 7 modellen met aanbod en prijzen
 
 *Door Carkijker redactie · Gepubliceerd 29 september 2026 · 7 min leestijd*
 
-Een stationwagon is voor veel gezinnen de slimste keuze tussen een compacte hatchback en een dure SUV: vergelijkbare rijeigenschappen en prijs, maar aanzienlijk meer bagageruimte. Op Carkijker staan tweedehands stationwagons van alle grote Nederlandse platforms bij elkaar, en daaruit is goed te zien welke modellen op dit moment het meeste aanbod en de gunstigste prijzen hebben onder de €15.000. Dit overzicht combineert zeven populaire modellen met live cijfers uit het actuele Carkijker-aanbod: hoeveel exemplaren er nu staan, wat de gemiddelde vraagprijs is, en uit welke bouwjaren je kunt kiezen.
+Een stationwagon rijdt en kost ongeveer hetzelfde als de hatchback waarop hij gebaseerd is, maar heeft veel meer bagageruimte, en is goedkoper dan een SUV. Onder de €15.000 heeft de Ford Focus Wagon het grootste aanbod op Carkijker: 247 advertenties, gemiddeld circa €7.288. Hieronder zeven populaire modellen met aantal advertenties, gemiddelde vraagprijs en bouwjaren.
 
 ## Waarom een stationwagon in plaats van een SUV of hatchback?
 
-Een stationwagon (ook wel 'combi' of 'break' genoemd) deelt onderstel en motor met de hatchback-versie van hetzelfde model, maar heeft een verlengd dak voor extra bagageruimte: vaak 30 tot 50% meer dan de hatchback, en in veel gevallen vergelijkbaar met een compacte SUV. Het voordeel: een stationwagon is doorgaans lichter en aerodynamischer dan een SUV, wat zich vertaalt in lager brandstofverbruik en een gunstigere aanschafprijs bij hetzelfde bouwjaar en dezelfde kilometerstand. Voor wie veel bagageruimte nodig heeft maar niet de meerprijs van een SUV wil betalen, is een stationwagon vaak de beste prijs-praktijkwaarde-verhouding.
+Een stationwagon (ook wel 'combi' of 'break' genoemd) deelt onderstel en motor met de hatchback-versie van hetzelfde model, maar heeft een verlengd dak voor extra bagageruimte: vaak 30 tot 50% meer dan de hatchback, en in veel gevallen vergelijkbaar met een compacte SUV. Het voordeel: een stationwagon is doorgaans lichter en aerodynamischer dan een SUV, wat zich vertaalt in lager brandstofverbruik en een gunstigere aanschafprijs bij hetzelfde bouwjaar en dezelfde kilometerstand. Voor wie veel bagageruimte nodig heeft maar niet de meerprijs van een SUV wil betalen, biedt een stationwagon vaak de meeste ruimte voor het geld.
 
 ## 1. Ford Focus Wagon: de grootste keuze op de tweedehandsmarkt
 
@@ -18,13 +18,13 @@ De [Ford Focus Wagon](/occasions/ford/focus/) is een van de meest verkochte comp
 
 ## 2. Škoda Octavia Combi: de meeste bagageruimte in dit rijtje
 
-De [Škoda Octavia Combi](/occasions/skoda/octavia/) deelt het platform met de Volkswagen Golf, maar heeft een van de grootste kofferbakken in zijn klasse. Dat, in combinatie met een reputatie als degelijke, praktische auto zonder poespas, maakt 'm al jaren populair als gezinsauto.
+De [Škoda Octavia Combi](/occasions/skoda/octavia/) deelt het platform met de Volkswagen Golf, maar heeft een van de grootste kofferbakken in zijn klasse. Dat, in combinatie met een reputatie als degelijke, praktische auto, maakt 'm al jaren populair als gezinsauto.
 
 - **Aanbod onder €15.000 op Carkijker:** 176 advertenties
 - **Gemiddelde vraagprijs:** circa €7.890
 - **Bouwjaren in dit segment:** 2005 t/m 2023
 
-## 3. Opel Astra Sports Tourer: de degelijke allrounder
+## 3. Opel Astra Sports Tourer: groot aanbod in alle bouwjaren
 
 De [Opel Astra Sports Tourer](/occasions/opel/astra/) is een brede middenmoter: ruim voldoende bagageruimte, een comfortabel onderstel en een groot aanbod door alle bouwjaren heen, waardoor er voor bijna elk budget een geschikt exemplaar te vinden is.
 

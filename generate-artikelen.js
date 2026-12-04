@@ -339,7 +339,7 @@ function main() {
     if (llms.includes(introStart) && llms.includes(introEnd) && fs.existsSync(LISTINGS_PATH)) {
       const totaal = JSON.parse(fs.readFileSync(LISTINGS_PATH, 'utf-8')).totaal || 0;
       const afgerond = Math.floor(totaal / 1000) * 1000;
-      const intro = '> Carkijker is een gratis Nederlandse zoekmachine voor auto\'s die het aanbod van 6 grote platforms aggregeert op één plek. Met ' + afgerond.toLocaleString('nl-NL') + '+ actuele advertenties, een unieke deal score en dagelijkse updates.';
+      const intro = '> Carkijker is een gratis Nederlandse zoekmachine voor auto\'s die het aanbod van 6 grote platforms aggregeert op één plek. Met ' + afgerond.toLocaleString('nl-NL') + '+ actuele advertenties, een dealscore per advertentie en meerdere updates per dag.';
       const before = llms.slice(0, llms.indexOf(introStart) + introStart.length);
       const after = llms.slice(llms.indexOf(introEnd));
       llms = before + '\n' + intro + '\n' + after;
