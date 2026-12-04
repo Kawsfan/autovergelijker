@@ -19,6 +19,28 @@ server-side in de Worker.
 | `get_listing_details` | Volledige gegevens van één advertentie by id: prijshistorie, eersteGezien, afschrijving per jaar/km, prijstrend -- velden die `search_listings` bewust weglaat. |
 | `get_dealscore_uitleg` | Uitleg van de dealscore-methodiek. |
 
+## Gebruiksstatistieken (wie gebruikt deze server, hoe vaak)
+
+Elke `initialize`- en `tools/call`-aanroep via het MCP-protocol (POST `/`, dus
+alleen echte AI-agents, niet /ask-bezoekers van de website) logt een regel
+gestructureerde JSON via `console.log()`:
+
+```json
+{"event":"mcp_initialize","ts":"...","protocolVersion":"...","clientNaam":"...","clientVersie":"..."}
+{"event":"mcp_tool_call","ts":"...","tool":"search_listings","ok":true,"merk":"Volkswagen","model":"Golf"}
+```
+
+`clientNaam`/`clientVersie` komen uit de `clientInfo` die de MCP-client zelf
+meestuurt bij `initialize` (bijv. welke agent/tool verbinding maakt).
+`merk`/`model` alleen bij `search_listings`/`get_market_stats`, nooit
+vrije tekst -- geen van deze velden is tot een individuele gebruiker
+herleidbaar.
+
+Bewust via `console.log()` i.p.v. een KV/Analytics Engine-binding: geen extra
+Cloudflare-dashboard-stap of kosten nodig, "Workers Logs" staat al standaard
+aan voor deze Worker. Bekijken/doorzoeken: Cloudflare-dashboard -> Workers &
+Pages -> **carkijker-mcp** -> **Observability** -> **Logs**.
+
 ## AI-zoekassistent voor sitebezoekers (`POST /ask`)
 
 Naast het MCP-protocol hierboven (bedoeld voor AI-agents) heeft deze Worker een

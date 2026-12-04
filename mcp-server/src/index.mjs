@@ -259,6 +259,24 @@ function jsonRpcError(id, code, message) {
   return { jsonrpc: '2.0', id: id, error: { code: code, message: message } };
 }
 
+// Gebruiksstatistieken (welke agents gebruiken deze MCP-server, hoe vaak,
+// voor welke tools): bewust via console.log() i.p.v. een KV/Analytics
+// Engine-binding -- geen extra Cloudflare-dashboard-stap of kosten nodig,
+// "Workers Logs" staat al standaard aan voor deze Worker en is zo in het
+// Cloudflare-dashboard (Workers & Pages -> carkijker-mcp -> Observability ->
+// Logs) terug te vinden/te doorzoeken. Alleen voor het echte MCP-protocol
+// (tools/call via POST /), NIET voor /ask's interne tool-gebruik -- dat is
+// website-bezoekersverkeer, geen agent-adoptie, en zou deze cijfers
+// vertroebelen. Nooit user-vrije-tekst loggen (geen "vraag"-velden), alleen
+// gestructureerde, niet-herleidbare velden.
+function logMcpGebruik(event, details) {
+  try {
+    console.log(JSON.stringify(Object.assign({ event: event, ts: new Date().toISOString() }, details || {})));
+  } catch (e) {
+    // loggen mag de eigenlijke tool-call/request nooit laten falen
+  }
+}
+
 async function handleRpc(body) {
   // Notificaties (geen "id"-veld) krijgen bewust geen JSON-RPC-response --
   // zie MCP Streamable HTTP transport: server antwoordt met 202 zonder body.
@@ -274,6 +292,12 @@ async function handleRpc(body) {
   if (body.method === 'initialize') {
     var gevraagd = body.params && body.params.protocolVersion;
     var versie = PROTOCOL_VERSIONS.indexOf(gevraagd) !== -1 ? gevraagd : PROTOCOL_VERSIONS[0];
+    var clientInfo = body.params && body.params.clientInfo;
+    logMcpGebruik('mcp_initialize', {
+      protocolVersion: versie,
+      clientNaam: (clientInfo && clientInfo.name) || null,
+      clientVersie: (clientInfo && clientInfo.version) || null,
+    });
     return jsonRpcResult(id, {
       protocolVersion: versie,
       capabilities: { tools: {} },
@@ -291,15 +315,26 @@ async function handleRpc(body) {
     var params = body.params || {};
     var naam = params.name;
     if (!naam) return jsonRpcError(id, -32602, 'Invalid params: "name" ontbreekt');
+    var toolArgs = params.arguments || {};
     var uitkomst;
     try {
-      uitkomst = await callTool(naam, params.arguments);
+      uitkomst = await callTool(naam, toolArgs);
     } catch (e) {
+      logMcpGebruik('mcp_tool_call', { tool: naam, ok: false, fout: 'exception' });
       return jsonRpcResult(id, {
         content: [{ type: 'text', text: 'Onverwachte fout bij uitvoeren van tool "' + naam + '".' }],
         isError: true,
       });
     }
+    logMcpGebruik('mcp_tool_call', {
+      tool: naam,
+      ok: !!uitkomst.ok,
+      // Alleen merk/model loggen (nooit vrije tekst) -- geeft inzicht in
+      // welke merken/modellen via agents bevraagd worden, zonder dat dit
+      // tot een individuele gebruiker/sessie herleidbaar is.
+      merk: toolArgs.merk || null,
+      model: toolArgs.model || null,
+    });
     if (!uitkomst.ok && uitkomst.notFound) {
       return jsonRpcError(id, -32602, uitkomst.error);
     }
