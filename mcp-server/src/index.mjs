@@ -69,15 +69,35 @@ var TOOL_DEFS = [
   {
     name: 'get_market_stats',
     description:
-      'Marktstatistieken voor een automerk op basis van het actuele Carkijker-aanbod: aantal ' +
-      'advertenties, gemiddelde/mediaan vraagprijs, prijsrange (p25/p75/min/max) en de prijstrend ' +
-      't.o.v. circa 30 dagen geleden.',
+      'Marktstatistieken op basis van het actuele Carkijker-aanbod: aantal advertenties, ' +
+      'gemiddelde/mediaan vraagprijs, prijsrange (p25/p75/min/max) en de prijstrend t.o.v. circa ' +
+      '30 dagen geleden. Geef alleen "merk" op voor statistieken over het hele merk, of merk + ' +
+      '"model" samen voor een specifiek model (bijv. merk "Volkswagen" + model "Golf"). Een ' +
+      'merk/model-combinatie met minder dan 3 advertenties in het aanbod levert geen resultaat op.',
     inputSchema: {
       type: 'object',
       properties: {
         merk: { type: 'string', description: 'Automerk, bijv. "Volkswagen"' },
+        model: { type: 'string', description: 'Model binnen dat merk, bijv. "Golf" (optioneel; exacte modelnaam, geen deelstring-match)' },
       },
       required: ['merk'],
+    },
+  },
+  {
+    name: 'get_listing_details',
+    description:
+      'Volledige gegevens van één specifieke advertentie by id, inclusief velden die ' +
+      'search_listings weglaat: de volledige prijshistorie (datum + prijs per wijziging), ' +
+      'eersteGezien, afschrijving per jaar/km en de prijstrend ("stijgend"/"dalend"/"stabiel"). ' +
+      'Geef het merk erbij op als je dat weet (sneller en vindt ook advertenties buiten de ' +
+      'huidige top-300 op dealscore); zonder merk wordt alleen in die top-300 gezocht.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string', description: 'Het id-veld van de advertentie, zoals geretourneerd door search_listings' },
+        merk: { type: 'string', description: 'Automerk van de advertentie, bijv. "Volkswagen" (optioneel, zie beschrijving)' },
+      },
+      required: ['id'],
     },
   },
   {
@@ -124,9 +144,22 @@ async function callTool(name, args) {
     if (!args.merk) return { ok: false, error: 'Het veld "merk" is verplicht.' };
     var historie = await fetchJson('/data/markt-history.json');
     if (!historie) return { ok: false, error: 'Kon marktdata niet ophalen, probeer het later opnieuw.' };
-    var stats = tools.marktStatsVoorMerk(historie, args.merk);
-    if (!stats) return { ok: false, error: 'Geen marktdata gevonden voor merk "' + args.merk + '".' };
+    var stats = tools.marktStatsVoorMerk(historie, args.merk, args.model);
+    if (!stats) {
+      var omschrijving = args.model ? ('merk "' + args.merk + '" + model "' + args.model + '"') : ('merk "' + args.merk + '"');
+      return { ok: false, error: 'Geen marktdata gevonden voor ' + omschrijving + '.' };
+    }
     return { ok: true, data: stats };
+  }
+  if (name === 'get_listing_details') {
+    if (!args.id) return { ok: false, error: 'Het veld "id" is verplicht.' };
+    var listingsVoorDetail = await listingsVoorMerk(args.merk);
+    var detail = tools.vindListingById(listingsVoorDetail, args.id);
+    if (!detail) {
+      var hint = args.merk ? '' : ' (zonder "merk" is alleen de top-300 op dealscore doorzocht -- geef het merk erbij op voor een vollediger zoekgebied)';
+      return { ok: false, error: 'Geen advertentie gevonden met id "' + args.id + '"' + hint + '.' };
+    }
+    return { ok: true, data: detail };
   }
   if (name === 'get_dealscore_uitleg') {
     return { ok: true, data: { uitleg: tools.DEALSCORE_UITLEG } };

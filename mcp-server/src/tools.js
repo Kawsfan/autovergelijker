@@ -105,12 +105,23 @@ var DEALSCORE_UITLEG =
   '60 of hoger = relatief goedkoop voor dit type auto, onder de 35 = relatief duur. ' +
   'Volledige rekenmethode: https://carkijker.nl/artikelen/dealscore-uitgelegd/';
 
+// marktSegmentKey: IDENTIEK aan scrape.js's segment-sleutel (waar deze data
+// vandaan komt) en generate-occasions.js's marktSegmentKey() (die dezelfde
+// segmenten.json-data gebruikt voor de prijstrend op /marktanalyse/-pagina's)
+// -- moet letterlijk hetzelfde blijven, anders matcht een opzoeking hier
+// stilletjes nooit meer met de data (zoals scrape.js's eigen sleutel dat tot
+// de /\\s+/-regexfix hierboven deed voor elk merk/model met een spatie erin,
+// bijv. "Tesla Model 3": https://github.com/Kawsfan/autovergelijker/pull/<dit>).
+function marktSegmentKey(merkNaam, modelNaam) {
+  return (String(merkNaam || '') + (modelNaam ? '_' + modelNaam : '')).toLowerCase().replace(/\s+/g, '_');
+}
+
 // dagenTerugVoorTrend: minimaal aantal dagen terug om een trend-referentiepunt
 // te zoeken (marktHistorie heeft niet gegarandeerd precies 1 entry per dag).
-function marktStatsVoorMerk(marktHistorie, merkNaam, dagenTerugVoorTrend) {
+function marktStatsVoorMerk(marktHistorie, merkNaam, modelNaam, dagenTerugVoorTrend) {
   dagenTerugVoorTrend = dagenTerugVoorTrend || 28;
   if (!Array.isArray(marktHistorie) || !marktHistorie.length) return null;
-  var merkKey = String(merkNaam || '').toLowerCase();
+  var merkKey = marktSegmentKey(merkNaam, modelNaam);
   var laatste = marktHistorie[marktHistorie.length - 1];
   var huidig = laatste && laatste.segmenten && laatste.segmenten[merkKey];
   if (!huidig) return null;
@@ -125,6 +136,7 @@ function marktStatsVoorMerk(marktHistorie, merkNaam, dagenTerugVoorTrend) {
 
   return {
     merk: merkNaam,
+    model: modelNaam || null,
     datum: laatste.datum,
     aantalAdvertenties: huidig.n,
     gemiddeldePrijs: huidig.avg,
@@ -134,6 +146,33 @@ function marktStatsVoorMerk(marktHistorie, merkNaam, dagenTerugVoorTrend) {
   };
 }
 
+// volledigeListingDetails: in tegenstelling tot compacteListing() (voor
+// zoekresultaten-lijsten, bewust compact) geeft dit ALLE velden terug die
+// nuttig zijn voor één specifieke advertentie, inclusief prijsHistorie --
+// precies het veld dat compacteListing() weglaat en waar search_listings dus
+// geen antwoord op geeft. Nooit imgs/imgSrc (zelfde "geen beeld-ruis richting
+// agents"-afspraak als compacteListing, zie daar).
+function volledigeListingDetails(a) {
+  return {
+    id: a.id, titel: a.titel, merk: a.merk, model: a.model, prijs: a.prijs, jaar: a.jaar, km: a.km,
+    brandstof: a.brandstof, carrosserie: a.carrosserie, transmissie: a.transmissie, kleur: a.kleur || null,
+    locatie: a.locatie, bron: a.bron, url: a.url, bijgewerkt: a.bijgewerkt, eersteGezien: a.eersteGezien || null,
+    dealScore: typeof a.dealScore === 'number' ? a.dealScore : null,
+    dealBasis: a.dealBasis || null,
+    afschrijvingJaar: typeof a.afschrijvingJaar === 'number' ? a.afschrijvingJaar : null,
+    afschrijvingKm: typeof a.afschrijvingKm === 'number' ? a.afschrijvingKm : null,
+    priceTrend: a.priceTrend || null,
+    verdachtGoedkoop: !!a.verdachtGoedkoop,
+    prijsHistorie: Array.isArray(a.prijsHistorie) ? a.prijsHistorie : [],
+  };
+}
+
+function vindListingById(listings, id) {
+  if (!id || !Array.isArray(listings)) return null;
+  var gevonden = listings.find(function (a) { return a.id === id; });
+  return gevonden ? volledigeListingDetails(gevonden) : null;
+}
+
 module.exports = {
   slugifyMerk: slugifyMerk,
   filterListings: filterListings,
@@ -141,7 +180,10 @@ module.exports = {
   compacteListing: compacteListing,
   zoekListings: zoekListings,
   DEALSCORE_UITLEG: DEALSCORE_UITLEG,
+  marktSegmentKey: marktSegmentKey,
   marktStatsVoorMerk: marktStatsVoorMerk,
+  volledigeListingDetails: volledigeListingDetails,
+  vindListingById: vindListingById,
   MAX_LIMIET: MAX_LIMIET,
   DEFAULT_LIMIET: DEFAULT_LIMIET,
 };
