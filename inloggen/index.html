@@ -47,7 +47,7 @@
   .nav-back:hover { color: var(--oranje); }
 
   .hero {
-    background: linear-gradient(135deg, #1a1a18 0%, #2d2d2a 100%);
+    background: #1a1a18;
     color: white;
     padding: 40px 24px 36px;
     text-align: center;
@@ -87,7 +87,6 @@
   p.msg { font-size: 13.5px; margin-top: 14px; line-height: 1.5; }
   p.msg.ok { color: var(--green); }
   p.msg.fout { color: var(--oranje-dark); }
-  .ingelogd-icoon { font-size: 40px; margin-bottom: 10px; text-align: center; }
   .kleinprint { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.5; }
   .kleinprint a { color: var(--oranje); text-decoration: none; }
 </style>
@@ -150,7 +149,6 @@
     </div>
 
     <div id="stapIngelogd" style="display:none">
-      <div class="ingelogd-icoon">✅</div>
       <p class="uitleg" style="text-align:center">Je bent ingelogd als <strong id="ingelogdEmail"></strong>. Je favorieten en zoekagenten worden gesynchroniseerd.</p>
       <a href="/" style="text-decoration:none"><button class="primair">Ga naar de zoekpagina</button></a>
       <button class="secundair" onclick="uitloggen()">Uitloggen</button>

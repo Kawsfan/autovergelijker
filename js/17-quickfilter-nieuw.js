@@ -15,7 +15,7 @@
   function _addNieuwBtn(){
     if(document.getElementById('nieuwFilterBtn'))return;
     var btn=document.createElement('button');
-    btn.id='nieuwFilterBtn';btn.innerHTML='✨ Nieuw';
+    btn.id='nieuwFilterBtn';btn.innerHTML='Nieuw';
     btn.addEventListener('click',function(){window._toonNieuw=!window._toonNieuw;btn.classList.toggle('aktief',window._toonNieuw);window._pagina=1;window.zoekNu();});
     // Zelfde .quick-btns-vak als Prijsdaling/Top Deals hierboven.
     var qb=document.querySelector('#quickFilterWrap .quick-btns');

@@ -93,7 +93,7 @@
 
   /* HERO */
   .hero {
-    background: linear-gradient(135deg, #1a1a18 0%, #2d2d2a 100%);
+    background: #1a1a18;
     color: white;
     padding: 40px 24px 36px;
     text-align: center;
@@ -123,7 +123,6 @@
     align-items: center;
     gap: 8px;
   }
-  .card-title .icon { font-size: 16px; }
 
   /* TYPE-PICKER (chips i.p.v. kale dropdown) */
   .type-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
@@ -131,8 +130,8 @@
   .type-chip { border: 1.5px solid var(--border); background: #fafaf8; border-radius: 12px; padding: 12px 6px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; font-family: inherit; }
   .type-chip:hover { border-color: var(--oranje); }
   .type-chip.actief { border-color: var(--oranje); background: #fff3ed; }
-  .type-chip .em { font-size: 22px; display: block; margin-bottom: 4px; }
-  .type-chip .lbl { font-size: 10.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .type-chip .vb { display: block; font-size: 10px; color: var(--muted); line-height: 1.3; margin-top: 3px; }
+  .type-chip .lbl { display: block; font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; }
 
   /* FORM GRID */
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -186,7 +185,7 @@
 
   /* RESULTS */
   .results {
-    background: linear-gradient(135deg, var(--oranje) 0%, var(--oranje-dark) 100%);
+    background: var(--oranje);
     border-radius: var(--radius);
     padding: 24px 20px;
     color: white;
@@ -311,25 +310,25 @@
 
   <!-- AUTO TYPE PRESETS -->
   <div class="card">
-    <div class="card-title"><span class="icon">🚗</span> Type auto</div>
+    <div class="card-title">Type auto</div>
     <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Kies een type om de velden hieronder automatisch in te vullen, of vul zelf alles handmatig in.</p>
     <div class="type-grid" id="typeGrid" role="group" aria-label="Type auto">
-      <button type="button" class="type-chip" data-type="stadsauto" onclick="kiesType(this)" title="Bijv. VW Polo, Opel Corsa"><span class="em">🚙</span><span class="lbl">Stadsauto</span></button>
-      <button type="button" class="type-chip" data-type="gezinsauto" onclick="kiesType(this)" title="Bijv. VW Golf, Ford Focus"><span class="em">🚗</span><span class="lbl">Gezinsauto</span></button>
-      <button type="button" class="type-chip" data-type="grote-gezinsauto" onclick="kiesType(this)" title="Bijv. Skoda Octavia, Passat"><span class="em">🚐</span><span class="lbl">Grote gezinsauto</span></button>
-      <button type="button" class="type-chip" data-type="suv-compact" onclick="kiesType(this)" title="Bijv. VW T-Roc, Toyota C-HR"><span class="em">🚘</span><span class="lbl">Compacte SUV</span></button>
-      <button type="button" class="type-chip" data-type="suv-groot" onclick="kiesType(this)" title="Bijv. VW Tiguan, Volvo XC60"><span class="em">🛻</span><span class="lbl">Grote SUV</span></button>
-      <button type="button" class="type-chip" data-type="elektrisch-compact" onclick="kiesType(this)" title="Bijv. VW ID.3, Renault Zoe"><span class="em">🔋</span><span class="lbl">Elektrisch compact</span></button>
-      <button type="button" class="type-chip" data-type="elektrisch-groot" onclick="kiesType(this)" title="Bijv. Tesla Model 3, Kia EV6"><span class="em">⚡</span><span class="lbl">Elektrisch groot</span></button>
-      <button type="button" class="type-chip" data-type="hybride" onclick="kiesType(this)" title="Bijv. Toyota Yaris, Peugeot 208"><span class="em">🔀</span><span class="lbl">Hybride</span></button>
-      <button type="button" class="type-chip" data-type="diesel" onclick="kiesType(this)" title="Bijv. Skoda Superb, BMW 3"><span class="em">⛽</span><span class="lbl">Diesel</span></button>
-      <button type="button" class="type-chip" data-type="bestelwagen" onclick="kiesType(this)" title="Bijv. VW Transporter, Mercedes Sprinter"><span class="em">📦</span><span class="lbl">Bestelwagen</span></button>
+      <button type="button" class="type-chip" data-type="stadsauto" onclick="kiesType(this)" ><span class="lbl">Stadsauto</span><span class="vb">VW Polo, Opel Corsa</span></button>
+      <button type="button" class="type-chip" data-type="gezinsauto" onclick="kiesType(this)" ><span class="lbl">Gezinsauto</span><span class="vb">VW Golf, Ford Focus</span></button>
+      <button type="button" class="type-chip" data-type="grote-gezinsauto" onclick="kiesType(this)" ><span class="lbl">Grote gezinsauto</span><span class="vb">Skoda Octavia, Passat</span></button>
+      <button type="button" class="type-chip" data-type="suv-compact" onclick="kiesType(this)" ><span class="lbl">Compacte SUV</span><span class="vb">VW T-Roc, Toyota C-HR</span></button>
+      <button type="button" class="type-chip" data-type="suv-groot" onclick="kiesType(this)" ><span class="lbl">Grote SUV</span><span class="vb">VW Tiguan, Volvo XC60</span></button>
+      <button type="button" class="type-chip" data-type="elektrisch-compact" onclick="kiesType(this)" ><span class="lbl">Elektrisch compact</span><span class="vb">VW ID.3, Renault Zoe</span></button>
+      <button type="button" class="type-chip" data-type="elektrisch-groot" onclick="kiesType(this)" ><span class="lbl">Elektrisch groot</span><span class="vb">Tesla Model 3, Kia EV6</span></button>
+      <button type="button" class="type-chip" data-type="hybride" onclick="kiesType(this)" ><span class="lbl">Hybride</span><span class="vb">Toyota Yaris, Peugeot 208</span></button>
+      <button type="button" class="type-chip" data-type="diesel" onclick="kiesType(this)" ><span class="lbl">Diesel</span><span class="vb">Skoda Superb, BMW 3</span></button>
+      <button type="button" class="type-chip" data-type="bestelwagen" onclick="kiesType(this)" ><span class="lbl">Bestelwagen</span><span class="vb">VW Transporter, Mercedes Sprinter</span></button>
     </div>
   </div>
 
   <!-- BRANDSTOF -->
   <div class="card">
-    <div class="card-title"><span class="icon">⛽</span> Brandstof</div>
+    <div class="card-title">Brandstof</div>
     <div class="form-grid">
       <div class="field">
         <label for="brandstof">Brandstoftype</label>
@@ -367,7 +366,7 @@
 
   <!-- WEGENBELASTING -->
   <div class="card">
-    <div class="card-title"><span class="icon">🛣️</span> Wegenbelasting (MRB)</div>
+    <div class="card-title">Wegenbelasting (MRB)</div>
     <div class="form-grid">
       <div class="field">
         <label for="gewicht">Massa rijklaar (kg)</label>
@@ -403,7 +402,7 @@
 
   <!-- VERZEKERING -->
   <div class="card">
-    <div class="card-title"><span class="icon">🛡️</span> Verzekering</div>
+    <div class="card-title">Verzekering</div>
     <div class="form-grid">
       <div class="field">
         <label for="verzekeringType">Type verzekering</label>
@@ -460,9 +459,9 @@
           <div class="donut-center"><span class="pct" id="donutPct">0%</span><span class="lbl" id="donutLbl">brandstof</span></div>
         </div>
         <div class="legend">
-          <div class="legend-item"><span class="legend-dot" style="background:#fff"></span><span class="legend-lbl">⛽ Brandstof</span><span class="legend-val" id="resBrandstof">€0</span></div>
-          <div class="legend-item"><span class="legend-dot" style="background:rgba(255,255,255,.55)"></span><span class="legend-lbl">🛣️ Wegenbelasting</span><span class="legend-val" id="resMRB">€0</span></div>
-          <div class="legend-item"><span class="legend-dot" style="background:rgba(255,255,255,.3)"></span><span class="legend-lbl">🛡️ Verzekering</span><span class="legend-val" id="resVerzekering">€0</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#fff"></span><span class="legend-lbl">Brandstof</span><span class="legend-val" id="resBrandstof">€0</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:rgba(255,255,255,.55)"></span><span class="legend-lbl">Wegenbelasting</span><span class="legend-val" id="resMRB">€0</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:rgba(255,255,255,.3)"></span><span class="legend-lbl">Verzekering</span><span class="legend-val" id="resVerzekering">€0</span></div>
         </div>
       </div>
     </div>
@@ -498,8 +497,8 @@
     </div>
   </div>
 
-  <a href="/" class="cta-link">🔍 Zoek occasions op Carkijker →</a>
-  <a href="/inruilwaarde/" class="cta-link secundair">💰 Wat is jouw huidige auto waard? →</a>
+  <a href="/" class="cta-link">Zoek occasions op Carkijker →</a>
+  <a href="/inruilwaarde/" class="cta-link secundair">Wat is jouw huidige auto waard? →</a>
 
   <p class="disclaimer">
     Berekeningen zijn indicatief op basis van opgegeven waarden en een schatting van de MRB-tarieven 2026 (2024/2025-tarieven + 2,9% inflatiecorrectie).<br>
@@ -559,7 +558,7 @@ function berekenMRB() {
   // Info bijwerken
   var infoEl = document.getElementById('mrbInfo');
   if (brandstof === 'elektrisch') {
-    infoEl.textContent = '⚡ Elektrische auto\'s krijgen in 2026-2028 een korting van 30% op de wegenbelasting (dus 70% van het normale tarief). Volledige vrijstelling gold alleen t/m 2024. Geschatte MRB: €' + Math.round(mrb_jaar) + ' per jaar.';
+    infoEl.textContent = 'Elektrische auto\'s krijgen in 2026-2028 een korting van 30% op de wegenbelasting (dus 70% van het normale tarief). Volledige vrijstelling gold alleen t/m 2024. Geschatte MRB: €' + Math.round(mrb_jaar) + ' per jaar.';
     infoEl.style.background = '#f0fdf4';
     infoEl.style.borderColor = '#86efac';
     infoEl.style.color = '#15803d';

@@ -109,9 +109,8 @@ async function laadListings() {
       if(typeof filtersNaarURL==='function')filtersNaarURL();
       document.getElementById('autoGrid').innerHTML = `
         <div class="geen-resultaten">
-          <span class="icon">🔄</span>
           <h2>Nog geen advertenties</h2>
-          <p>De scraper draait dagelijks om 06:00. Kom morgen terug!<br/>
+          <p>De scraper draait om 06:00, 12:00 en 18:00 UTC.<br/>
           Of zoek direct op <a href="https://www.gaspedaal.nl/" target="_blank">Gaspedaal</a>.</p>
         </div>`;
       ((document.getElementById('statusTekst')||{})||{}).textContent = 'Nog geen advertenties beschikbaar';
@@ -251,7 +250,6 @@ async function laadListings() {
     const foutDetail = (err && (err.name || 'Error') + ': ' + (err.message || String(err))) || 'onbekende fout';
     document.getElementById('autoGrid').innerHTML = `
       <div class="geen-resultaten">
-        <span class="icon">⚠️</span>
         <h2>Laden mislukt</h2>
         <p>Vernieuw de pagina om het opnieuw te proberen.</p>
         <p style="margin-top:10px;font-size:11.5px;font-family:monospace;color:var(--subtekst);word-break:break-word;user-select:text">${escHtml(foutDetail)}</p>
@@ -502,7 +500,6 @@ function toonResultaten(lijst) {
   if (!gesorteerd.length) {
     document.getElementById('autoGrid').innerHTML = `
       <div class="geen-resultaten">
-        <span class="icon">🔍</span>
         <h3>${(window.lang||'nl')==='en'?"No results found":"Geen resultaten gevonden"}</h3>
         <p>${(window.lang||'nl')==='en'?"Try adjusting your filters or widening your search.":"Pas je filters aan of verbreed je zoekopdracht."}</p>
         <p style="margin-top:.4rem"><a href="/" onclick="window.location.reload()" style="color:#1a56db;font-size:.875rem">Alle filters wissen &rarr;</a></p>
@@ -580,7 +577,7 @@ function toonResultaten(lijst) {
         <div class="auto-card-footer">
           <span class="auto-bron-tag" style="color:${({'Marktplaats':'#0063D3','Gaspedaal':'#E87722','ViaBovag':'#003082','AutoScout24':'#FF6600','AutoTrack':'#1B5FA8'})[a.bron]||'#9ca3af'}">${a.bron||'—'}</span>
           ${(a.dealScore!=null&&a.dealScore>0)?'<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur." style="background:'+CarkijkerCore.dealScoreKleur(a.dealScore).bg+';color:'+CarkijkerCore.dealScoreKleur(a.dealScore).fg+'">'+Math.round(a.dealScore)+' score</button>':''}
-          ${a.verdachtGoedkoop?'<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">⚠ Extra check</button>':''}
+          ${a.verdachtGoedkoop?'<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">Extra check</button>':''}
         </div></div>
     </div>`);
     // Tier 2: één rustige, gereserveerde advertentieplek na de 8e kaart op
@@ -749,33 +746,33 @@ function openDetail(id) {
           chips += '<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur." style="background:'+dsBg+';color:'+dsCol+'">'+Math.round(a.dealScore)+' score</button>';
         }
         if (a.verdachtGoedkoop) {
-          chips += '<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">⚠ Extra check</button>';
+          chips += '<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">Extra check</button>';
         }
         if (a.eersteGezien) {
           var _d = Math.round((Date.now()-new Date(a.eersteGezien+'T12:00:00').getTime())/86400000);
-          if (_d >= 1 && _d < 14) chips += '<span class="detail-chip tijd recent">🕒 '+_d+' dagen online</span>';
-          else if (_d >= 14) chips += '<span class="detail-chip tijd lang">🕒 2+ weken online</span>';
+          if (_d >= 1 && _d < 14) chips += '<span class="detail-chip tijd recent">'+_d+' dagen online</span>';
+          else if (_d >= 14) chips += '<span class="detail-chip tijd lang">2+ weken online</span>';
         }
         var dl = isDealer(a);
-        if (dl === true) chips += '<span class="detail-chip eigenaar dealer">🏢 Dealer</span>';
-        else if (dl === false) chips += '<span class="detail-chip eigenaar particulier">🙋 Particulier</span>';
+        if (dl === true) chips += '<span class="detail-chip eigenaar dealer">Dealer</span>';
+        else if (dl === false) chips += '<span class="detail-chip eigenaar particulier">Particulier</span>';
         return chips ? '<div class="detail-badges-row">'+chips+'</div>' : '';
       })()}
       <div class="detail-versie">${[a.brandstof, transLabel(a.transmissie), a.carrosserie].filter(Boolean).join(' · ')}</div>
       <div class="specs-grid">
-        ${a.jaar ? `<div class="spec-item"><div class="spec-icon">📅</div><div class="spec-val">${a.jaar}</div><div class="spec-lbl">Bouwjaar</div></div>` : ''}
-        ${a.km != null ? `<div class="spec-item"><div class="spec-icon">🛣️</div><div class="spec-val">${typeof a.km==='number'?a.km.toLocaleString('nl-NL'):a.km}</div><div class="spec-lbl">Kilometer</div></div>` : ''}
-        ${a.brandstof ? `<div class="spec-item"><div class="spec-icon">⛽</div><div class="spec-val">${a.brandstof}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Fuel type":"Brandstof"}</div></div>` : ''}
-        ${a.transmissie ? `<div class="spec-item"><div class="spec-icon">⚙️</div><div class="spec-val">${transLabel(a.transmissie)}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Transmission":"Transmissie"}</div></div>` : ''}
-        <div class="spec-item"><div class="spec-icon">📍</div><div class="spec-val" style="font-size:12px">${escHtml(a.locatie || 'Nederland')}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Location":"Locatie"}</div></div>
-        ${a.carrosserie ? `<div class="spec-item"><div class="spec-icon">🚗</div><div class="spec-val">${a.carrosserie}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Body type":"Carrosserie"}</div></div>` : ''}
-        ${(()=>{ var soh=/elektr|hybr/i.test(a.brandstof||'')?_parseSoh(a):null; return soh ? `<div class="spec-item"><div class="spec-icon">🔋</div><div class="spec-val">${soh.toLocaleString('nl-NL')}%</div><div class="spec-lbl">Accuconditie</div></div>` : ''; })()}
+        ${a.jaar ? `<div class="spec-item"><div class="spec-val">${a.jaar}</div><div class="spec-lbl">Bouwjaar</div></div>` : ''}
+        ${a.km != null ? `<div class="spec-item"><div class="spec-val">${typeof a.km==='number'?a.km.toLocaleString('nl-NL'):a.km}</div><div class="spec-lbl">Kilometer</div></div>` : ''}
+        ${a.brandstof ? `<div class="spec-item"><div class="spec-val">${a.brandstof}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Fuel type":"Brandstof"}</div></div>` : ''}
+        ${a.transmissie ? `<div class="spec-item"><div class="spec-val">${transLabel(a.transmissie)}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Transmission":"Transmissie"}</div></div>` : ''}
+        <div class="spec-item"><div class="spec-val" style="font-size:12px">${escHtml(a.locatie || 'Nederland')}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Location":"Locatie"}</div></div>
+        ${a.carrosserie ? `<div class="spec-item"><div class="spec-val">${a.carrosserie}</div><div class="spec-lbl">${(window.lang||'nl')==='en'?"Body type":"Carrosserie"}</div></div>` : ''}
+        ${(()=>{ var soh=/elektr|hybr/i.test(a.brandstof||'')?_parseSoh(a):null; return soh ? `<div class="spec-item"><div class="spec-val">${soh.toLocaleString('nl-NL')}%</div><div class="spec-lbl">Accuconditie</div></div>` : ''; })()}
       </div>
       <div class="detail-tools-links">
-        <a href="/tco/${a.brandstof?'?brandstof='+encodeURIComponent(a.brandstof):''}" target="_blank" rel="noopener">⛽ Bereken de maandlasten van deze auto &rarr;</a>
-        <a href="/inruilwaarde/" target="_blank" rel="noopener">💰 Wat is mijn huidige auto waard? &rarr;</a>
+        <a href="/tco/${a.brandstof?'?brandstof='+encodeURIComponent(a.brandstof):''}" target="_blank" rel="noopener">Bereken de maandlasten van deze auto &rarr;</a>
+        <a href="/inruilwaarde/" target="_blank" rel="noopener">Wat is mijn huidige auto waard? &rarr;</a>
       </div>
-      ${genereerSamenvatting(a) ? `<div class="ai-samenvatting"><div class="ai-label">✦ Wat opvalt</div><p>${escHtml(genereerSamenvatting(a))}</p></div>` : ''}
+      ${genereerSamenvatting(a) ? `<div class="ai-samenvatting"><div class="ai-label">Wat opvalt</div><p>${escHtml(genereerSamenvatting(a))}</p></div>` : ''}
       ${(()=>{
         // Prijsontwikkeling en afschrijving gaan allebei over waardeontwikkeling
         // -- voorheen twee losse blokken met dezelfde (niet-bestaande)
@@ -799,14 +796,14 @@ function openDetail(id) {
         var afschrHtml = (a.afschrijvingJaar?'<div>Circa <b>€'+a.afschrijvingJaar.toLocaleString('nl-NL')+'</b> per jaar</div>':'')
           + (a.afschrijvingKm?'<div>Circa <b>€'+a.afschrijvingKm.toLocaleString('nl-NL')+'</b> bij een verdubbeling van de km-stand</div>':'');
         if (!chartHtml && !afschrHtml) return '';
-        return '<div style="margin:12px 0;padding:12px 14px;background:var(--grijs);border-left:3px solid #2563eb;border-radius:10px;font-size:13px;color:var(--tekst);line-height:1.6">'
-          + '<div style="font-size:11px;font-weight:700;color:#2563eb;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">📉 Waardeontwikkeling</div>'
+        return '<div style="margin:12px 0;padding:12px 14px;background:var(--grijs);border-radius:8px;font-size:13px;color:var(--tekst);line-height:1.6">'
+          + '<div style="font-size:11px;font-weight:700;color:var(--subtekst);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">Waardeontwikkeling</div>'
           + chartHtml
           + (chartHtml && afschrHtml ? '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--grijs2)">'+afschrHtml+'</div>' : afschrHtml)
           + '</div>';
       })()}
       <div class="markt-inruil detail-inruil">
-        <div class="markt-inruil-title">&#128176; Wat kost deze auto jou na inruil?</div>
+        <div class="markt-inruil-title">Wat kost deze auto jou na inruil?</div>
         <div class="markt-inruil-row-input">
           <select id="dInruilMerk" onchange="updateDetailModellen(this.value)" aria-label="Merk van jouw huidige auto"><option value="">Merk van jouw auto</option></select>
           <select id="dInruilModel" onchange="berekenDetailInruil()" aria-label="Model van jouw huidige auto"><option value="">Model</option></select>
@@ -879,7 +876,7 @@ function galRender() {
     var auto = (window._alleAutos || []).find(function(a) { return a.id === window.huidigDetailId; });
     if (auto && auto.url) {
       mf.style.display = '';
-      mf.innerHTML = '📷 Meer foto’s zien? <a href="'+escHtml(outUrl(auto.url,auto.bron))+'" target="_blank" rel="noopener" data-out data-bron="'+escHtml(auto.bron||'')+'" data-merk="'+escHtml(auto.merk||'')+'" data-prijs="'+(auto.prijs||'')+'" style="color:#e84c15;font-weight:600;text-decoration:none">Bekijk de advertentie →</a>';
+      mf.innerHTML = 'Meer foto’s zien? <a href="'+escHtml(outUrl(auto.url,auto.bron))+'" target="_blank" rel="noopener" data-out data-bron="'+escHtml(auto.bron||'')+'" data-merk="'+escHtml(auto.merk||'')+'" data-prijs="'+(auto.prijs||'')+'" style="color:#e84c15;font-weight:600;text-decoration:none">Bekijk de advertentie →</a>';
     } else {
       mf.style.display = 'none';
     }

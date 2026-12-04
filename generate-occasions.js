@@ -997,13 +997,13 @@ const MARKT_STYLE =
   'nav{background:#fff;border-bottom:1px solid var(--border);padding:0 16px;height:56px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:200;font-size:13px;overflow-x:auto;white-space:nowrap}' +
   '.logo{font-size:22px;font-weight:800;color:var(--oranje);letter-spacing:-.5px;text-decoration:none;flex-shrink:0}.logo span{color:var(--text)}' +
   'nav a.crumb{color:var(--oranje);text-decoration:none}nav a.crumb+a.crumb::before{content:"\\203a";color:#bbb;margin:0 6px}' +
-  '.hero{background:linear-gradient(135deg,#1a1a18 0%,#2d2d2a 100%);color:#fff;padding:36px 20px 32px;text-align:center}' +
+  '.hero{background:#1a1a18;color:#fff;padding:36px 20px 32px;text-align:center}' +
   '.hero h1{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:800;letter-spacing:-.5px;margin-bottom:6px}' +
   '.hero p{color:rgba(255,255,255,.65);font-size:14px;max-width:480px;margin:0 auto}' +
   '.page{max-width:720px;margin:0 auto;padding:20px 16px 48px}' +
   '.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 18px;margin-bottom:14px}' +
   '.card-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:7px}' +
-  '.results{background:linear-gradient(135deg,var(--oranje) 0%,var(--oranje-dark) 100%);border-radius:var(--radius);padding:22px 18px;color:#fff;margin-bottom:14px}' +
+  '.results{background:var(--oranje);border-radius:var(--radius);padding:22px 18px;color:#fff;margin-bottom:14px}' +
   '.results-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;opacity:.75;margin-bottom:14px}' +
   '.results-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}' +
   '.result-item{background:rgba(255,255,255,.15);border-radius:10px;padding:12px 14px;text-decoration:none;color:inherit;display:block}' +
@@ -1136,25 +1136,25 @@ function buildMarktPage(merkSlug, modelSlug, merkName, modelName, filtered, alle
     (medKm ? '<a href="/occasions/' + merkSlug + '/' + modelSlug + '/" class="result-item"><div class="result-label">Mediaan km-stand</div><div class="result-amount">' + Math.round(medKm/1000) + 'k km</div></a>' : '') +
     '</div><span class="schaarste-badge ' + schaarsteCls + '">' + schaarsteLbl + '</span></div>' +
     (trend
-      ? '<div class="card"><div class="card-title"><span class="icon">&#128200;</span> Prijsontwikkeling (laatste ' + trend.nDagen + ' dagen)</div>' +
+      ? '<div class="card"><div class="card-title">Prijsontwikkeling (laatste ' + trend.nDagen + ' dagen)</div>' +
         '<div class="trend-row"><span class="trend-badge ' + richting + '">' + (richting === 'omlaag' ? '&#8600;' : richting === 'omhoog' ? '&#8599;' : '&#8594;') + ' ' + (trend.delta < 0 ? '-' : trend.delta > 0 ? '+' : '') + Math.abs(trend.pct) + '%</span>' +
         '<span class="trend-sub">mediaanprijs ' + trendTekst + ', nu &euro; ' + fmt(trend.huidig) + '</span></div>' +
         bouwPrijsChart(reeks) +
         '<div class="chart-labels"><span>' + fmtDatumKort(reeks[0].datum) + '</span><span>' + fmtDatumKort(reeks[reeks.length-1].datum) + '</span></div>' +
         (betrouw ? '<p style="font-size:11.5px;color:var(--muted);margin-top:10px">' + betrouw + '</p>' : '') +
         '</div>'
-      : '<div class="card"><div class="card-title"><span class="icon">&#128200;</span> Prijsontwikkeling</div><p style="font-size:13px;color:var(--muted)">Nog onvoldoende historische data voor een betrouwbare trend van deze specifieke combinatie. Kom later terug, dit wordt dagelijks bijgewerkt.</p></div>') +
+      : '<div class="card"><div class="card-title">Prijsontwikkeling</div><p style="font-size:13px;color:var(--muted)">Nog onvoldoende historische data voor een betrouwbare trend van deze specifieke combinatie. Kom later terug, dit wordt dagelijks bijgewerkt.</p></div>') +
     (histogram
-      ? '<div class="card"><div class="card-title"><span class="icon">&#128202;</span> Prijsverdeling</div>' + bouwHistogramChart(histogram) + '</div>'
+      ? '<div class="card"><div class="card-title">Prijsverdeling</div>' + bouwHistogramChart(histogram) + '</div>'
       : '') +
     (jaarVerdeling.jaren.length
-      ? '<div class="card"><div class="card-title"><span class="icon">&#128197;</span> Aanbod per bouwjaar</div>' + bouwJaarChart(jaarVerdeling) + '</div>'
+      ? '<div class="card"><div class="card-title">Aanbod per bouwjaar</div>' + bouwJaarChart(jaarVerdeling) + '</div>'
       : '') +
     (afschrijving
-      ? '<div class="card"><div class="card-title"><span class="icon">&#128295;</span> Afschrijving</div><p style="font-size:13.5px;color:var(--muted);line-height:1.6">Op basis van vergelijkbare advertenties (gecorrigeerd voor bouwjaar en kilometerstand) verliest een ' + naam + ' gemiddeld ongeveer <strong style="color:var(--text)">&euro; ' + fmt(afschrijving.afschrijvingJaar) + ' per jaar</strong> en <strong style="color:var(--text)">&euro; ' + fmt(afschrijving.afschrijvingKm) + '</strong> bij een verdubbeling van de kilometerstand.</p></div>'
+      ? '<div class="card"><div class="card-title">Afschrijving</div><p style="font-size:13.5px;color:var(--muted);line-height:1.6">Op basis van vergelijkbare advertenties (gecorrigeerd voor bouwjaar en kilometerstand) verliest een ' + naam + ' gemiddeld ongeveer <strong style="color:var(--text)">&euro; ' + fmt(afschrijving.afschrijvingJaar) + ' per jaar</strong> en <strong style="color:var(--text)">&euro; ' + fmt(afschrijving.afschrijvingKm) + '</strong> bij een verdubbeling van de kilometerstand.</p></div>'
       : '') +
     (topDeals.length
-      ? '<div class="card"><div class="card-title"><span class="icon">&#127942;</span> Opvallende deals</div><table class="data-tabel"><thead><tr><th>Advertentie</th><th>Prijs</th><th>T.o.v. mediaan</th></tr></thead><tbody>' +
+      ? '<div class="card"><div class="card-title">Opvallende deals</div><table class="data-tabel"><thead><tr><th>Advertentie</th><th>Prijs</th><th>T.o.v. mediaan</th></tr></thead><tbody>' +
         topDeals.map(function(d){
           const a = d.advertentie;
           const titelKort = escHtml((a.titel||naam).slice(0,40)+((a.titel||'').length>40?'…':''));
@@ -1164,7 +1164,7 @@ function buildMarktPage(merkSlug, modelSlug, merkName, modelName, filtered, alle
         '<div class="info-box">Selectie op basis van prijs, kilometerstand en bouwjaar t.o.v. vergelijkbare advertenties. Altijd zelf de advertentie en verkoper controleren.</div></div>'
       : '') +
     (vergelijkbaar && vergelijkbaar.vergelijkbaar.length
-      ? '<div class="card"><div class="card-title"><span class="icon">&#9878;&#65039;</span> Vergelijkbare modellen</div><table class="data-tabel"><thead><tr><th></th><th>' + escHtml(naam) + '</th>' +
+      ? '<div class="card"><div class="card-title">Vergelijkbare modellen</div><table class="data-tabel"><thead><tr><th></th><th>' + escHtml(naam) + '</th>' +
         vergelijkbaar.vergelijkbaar.map(function(s){ return '<th>' + escHtml(s.merk+' '+s.model) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         '<tr><td>Mediaan prijs</td><td>&euro; ' + fmt(vergelijkbaar.basis.mediaan) + '</td>' +
         vergelijkbaar.vergelijkbaar.map(function(s){ return '<td'+(s.mediaan<vergelijkbaar.basis.mediaan?' class="beter"':'')+'>&euro; '+fmt(s.mediaan)+'</td>'; }).join('') + '</tr>' +
@@ -1175,15 +1175,15 @@ function buildMarktPage(merkSlug, modelSlug, merkName, modelName, filtered, alle
         '</tbody></table><div class="info-box">Gekozen op basis van de dichtstbijzijnde mediaanprijs -- handig om te bepalen wélk model je gaat zoeken.</div></div>'
       : '') +
     (regionaleTop
-      ? '<div class="card"><div class="card-title"><span class="icon">&#128205;</span> Aanbod per regio</div><table class="data-tabel"><thead><tr><th>Plaats</th><th>Advertenties</th><th>Mediaanprijs</th></tr></thead><tbody>' +
+      ? '<div class="card"><div class="card-title">Aanbod per regio</div><table class="data-tabel"><thead><tr><th>Plaats</th><th>Advertenties</th><th>Mediaanprijs</th></tr></thead><tbody>' +
         regionaleTop.steden.map(function(s){ return '<tr><td>'+escHtml(s.locatie)+'</td><td>'+s.n+'</td><td>&euro; '+fmt(s.mediaan)+'</td></tr>'; }).join('') +
         '</tbody></table><div class="info-box">Landelijke mediaanprijs: &euro; ' + fmt(regionaleTop.landelijkMediaan) + ' (' + regionaleTop.landelijkN + ' advertenties).</div></div>'
       : '') +
     (faqItems.length
-      ? '<div class="card"><div class="card-title"><span class="icon">&#10067;</span> Veelgestelde vragen</div>' + faqItems.map(function(f){ return '<div class="faq-item"><div class="faq-q">' + f.q + '</div><div class="faq-a">' + f.a + '</div></div>'; }).join('') + '</div>'
+      ? '<div class="card"><div class="card-title">Veelgestelde vragen</div>' + faqItems.map(function(f){ return '<div class="faq-item"><div class="faq-q">' + f.q + '</div><div class="faq-a">' + f.a + '</div></div>'; }).join('') + '</div>'
       : '') +
     '<a href="/occasions/' + merkSlug + '/' + modelSlug + '/" class="cta-link">Bekijk alle ' + naam + '-occasions &rarr;</a>' +
-    '<a href="/inruilwaarde/" class="cta-link secundair">&#128176; Wat is jouw huidige auto waard? &rarr;</a>' +
+    '<a href="/inruilwaarde/" class="cta-link secundair">Wat is jouw huidige auto waard? &rarr;</a>' +
     '</div></body></html>';
 }
 
@@ -1213,10 +1213,10 @@ function buildMarktIndexPage(listings) {
     '<nav><a href="/" class="logo">Car<span>kijker</span></a><a href="/occasions/" class="crumb">Occasions</a><a href="/marktanalyse/" class="crumb">Marktanalyse</a></nav>' +
     '<div class="hero"><h1>Marktanalyse: tweedehands auto\'s per merk</h1><p>Prijzen, aanbod en trends op basis van ' + listings.length + ' actuele advertenties, dagelijks bijgewerkt</p></div>' +
     '<div class="page">' +
-    '<div class="card"><div class="card-title"><span class="icon">&#128200;</span> Meeste aanbod</div><div class="tile-grid">' +
+    '<div class="card"><div class="card-title">Meeste aanbod</div><div class="tile-grid">' +
     ranglijst.topVolume.map(function(m){ return rijMerk(m, m.n+' adv.'); }).join('') +
     '</div></div>' +
-    '<div class="card"><div class="card-title"><span class="icon">&#128176;</span> Goedkoopste merken (mediaanprijs, min. 20 advertenties)</div><div class="tile-grid">' +
+    '<div class="card"><div class="card-title">Goedkoopste merken (mediaanprijs, min. 20 advertenties)</div><div class="tile-grid">' +
     ranglijst.topGoedkoop.map(function(m){ return rijMerk(m, '&euro; '+fmt(m.mediaan)); }).join('') +
     '</div></div>' +
     '<p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px">Kies hierboven een merk voor het volledige aanbod, of bekijk de marktanalyse van een specifiek model via de merk- en modelpagina\'s.</p>' +

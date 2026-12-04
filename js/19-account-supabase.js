@@ -88,7 +88,7 @@
     if (!_pushOndersteund()) { btn.style.display = 'none'; return; }
     btn.style.display = '';
     if (sub !== undefined) { _huidigeSub = sub; }
-    btn.textContent = _huidigeSub ? '🔕 Pushmeldingen uitschakelen' : '🔔 Pushmeldingen inschakelen';
+    btn.textContent = _huidigeSub ? 'Pushmeldingen uitschakelen' : 'Pushmeldingen inschakelen';
   }
   var _huidigeSub = null;
   function _pushHuidigAbonnement(){

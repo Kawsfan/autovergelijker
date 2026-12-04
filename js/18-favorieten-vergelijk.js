@@ -24,7 +24,7 @@
       b.classList.toggle('fav-actief',!had);
       b.textContent=!had?'♥':'♡';
     });
-    toast(had?'🗑️ Verwijderd uit favorieten':'❤️ Opgeslagen als favoriet');
+    toast(had?'Verwijderd uit favorieten':'Opgeslagen als favoriet');
     var c=document.getElementById('navFavCount');
     if(c){c.textContent=_favs.size||'';c.style.display=_favs.size?'inline':'none';}
   };
@@ -38,7 +38,7 @@
     var ids=[..._favs];
     if(teller)teller.textContent=ids.length?ids.length+' auto'+(ids.length!==1?"'s":''):'';
     if(!ids.length){
-      lijst.innerHTML='<div style="text-align:center;padding:48px 20px;color:#9ca3af"><div style="font-size:48px;margin-bottom:16px">💔</div><p style="font-size:15px;line-height:1.6">Nog geen favorieten opgeslagen.<br>Klik het ♡ icoontje op een auto-kaart.</p></div>';
+      lijst.innerHTML='<div style="text-align:center;padding:48px 20px;color:#9ca3af"><p style="font-size:15px;line-height:1.6">Nog geen favorieten opgeslagen.<br>Klik op het hartje op een auto-kaart.</p></div>';
     } else {
       var autos=window._alleAutos||[];
       lijst.innerHTML=ids.map(function(id){
@@ -77,7 +77,7 @@
     } else {
       if(_vgl.length>=3){toast('Max. 3 auto’s vergelijken');return;}
       _vgl.push(id);
-      toast('✓ Geselecteerd. '+(_vgl.length<2?'Selecteer nog 1 auto om te vergelijken':'Klik op Vergelijk →'));
+      toast('Geselecteerd. '+(_vgl.length<2?'Selecteer nog 1 auto om te vergelijken':'Klik op Vergelijk →'));
     }
     updateVglBar();
     document.querySelectorAll('[data-vgl="'+id+'"]').forEach(function(b){b.classList.toggle('vgl-actief',_vgl.indexOf(id)>=0);});
@@ -158,7 +158,7 @@
     btn.className='info-btn';
     btn.onclick=openFavPanel;
     btn.style.cssText='display:flex;align-items:center;gap:5px;';
-    btn.innerHTML='❤️<span class="nav-txt"> Favorieten</span> <span id="navFavCount" style="background:#e84c15;color:white;border-radius:10px;padding:1px 6px;font-size:11px;font-weight:700;display:none"></span>';
+    btn.innerHTML='<svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="nav-txt"> Favorieten</span> <span id="navFavCount" style="background:#e84c15;color:white;border-radius:10px;padding:1px 6px;font-size:11px;font-weight:700;display:none"></span>';
     // Vóór het accountknopje invoegen (Zoekagent, Favorieten, Account, Tools,
     // Meer) i.p.v. achteraan aanplakken -- anders belandt 'ie ná de nieuwe
     // Tools/Meer-dropdowns, buiten de bedoelde volgorde uit de mockup.

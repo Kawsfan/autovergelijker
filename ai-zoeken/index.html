@@ -67,7 +67,7 @@
   nav a:not(.logo) { font-size: 13.5px; color: var(--muted); text-decoration: none; }
   nav a+a::before { content: "\203a"; color: #bbb; margin: 0 6px; }
 
-  .hero { background: linear-gradient(135deg, #1a1a18 0%, #2d2d2a 100%); color: #fff; padding: 36px 20px 28px; text-align: center; }
+  .hero { background: #1a1a18; color: #fff; padding: 36px 20px 28px; text-align: center; }
   .hero h1 { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 800; letter-spacing: -.5px; margin-bottom: 8px; }
   .hero p { color: rgba(255,255,255,.65); font-size: 14px; max-width: 480px; margin: 0 auto 20px; }
 
@@ -86,7 +86,6 @@
   .page { max-width: 720px; margin: 0 auto; padding: 24px 16px 50px; }
 
   .leeg-state { text-align: center; padding: 40px 16px; color: var(--muted); font-size: 14px; }
-  .leeg-state .ic { font-size: 30px; margin-bottom: 10px; display: block; }
 
   .beurt { margin-bottom: 18px; }
   .vraag-bubbel { background: var(--text); color: #fff; border-radius: 14px 14px 14px 4px; padding: 11px 15px; font-size: 14px; max-width: 85%; margin-bottom: 8px; }
@@ -114,7 +113,7 @@
     display: flex; align-items: center; justify-content: center;
   }
   .rk-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .rk-foto-leeg { font-size: 22px; color: var(--muted); }
+  .rk-foto-leeg { font-size: 11px; color: var(--muted); }
   .rk-body { flex: 1 1 auto; min-width: 0; }
   .rk-titel { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rk-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
@@ -227,7 +226,6 @@
 
 <div class="page" id="hoofdinhoud">
   <div id="leeg" class="leeg-state">
-    <span class="ic">&#129302;</span>
     Stel hierboven je vraag om te beginnen. Elke vraag staat los: de assistent onthoudt geen eerdere berichten.
   </div>
 
@@ -317,7 +315,7 @@ function toggleAiFav(event, id) {
     b.classList.toggle('fav-actief', !had);
     b.innerHTML = !had ? '&hearts;' : '&#9825;';
   });
-  toastAi(!had ? '❤️ Opgeslagen als favoriet' : '🗑️ Verwijderd uit favorieten');
+  toastAi(!had ? 'Opgeslagen als favoriet' : 'Verwijderd uit favorieten');
 }
 
 function toggleAiVgl(event, id) {
@@ -408,8 +406,8 @@ function renderResultaatKaart(a) {
     ? '<div class="rk-score ' + scoreKlasse(a.dealScore) + '">Dealscore ' + Math.round(a.dealScore) + '</div>'
     : '';
   var fotoHtml = a.imgSrc
-    ? '<img src="' + escHtml(a.imgSrc) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var c=this.closest(\'.rk-foto\');c.innerHTML=\'&#128663;\';c.classList.add(\'rk-foto-leeg\')">'
-    : '<span class="rk-foto-leeg">&#128663;</span>';
+    ? '<img src="' + escHtml(a.imgSrc) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var c=this.closest(\'.rk-foto\');c.innerHTML=\'Geen foto\';c.classList.add(\'rk-foto-leeg\')">'
+    : '<span class="rk-foto-leeg">Geen foto</span>';
   var bronKleur = BRON_KLEUR[a.bron] || '#9ca3af';
   // Zelfde signaal/badge als "⚠ Extra check" op de hoofdsite (js/04-core.js):
   // een statistische prijsuitschieter, los van dealscore -- dealscore zelf
