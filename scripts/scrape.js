@@ -2030,4 +2030,20 @@ async function main() {
   console.log(`ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Opgeslagen naar ${outPath}`);
 }
 
-main().catch(e => { console.error('ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Fout:', e); process.exit(1); });
+// require.main-guard: zonder dit zou elke require('./scrape.js') (bijv. vanuit
+// een testbestand) meteen main() starten -- echte netwerkcalls naar alle 6
+// bronnen, writes naar data/. De parseer*-functies hieronder zijn wel gewoon
+// puur (html-string in, listings-array uit) en dus los daarvan te testen --
+// zie test/scrape.test.js.
+if (require.main === module) {
+  main().catch(e => { console.error('ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Fout:', e); process.exit(1); });
+}
+
+module.exports = {
+  parseerMPItems,
+  parseerGaspedaal,
+  parseerViaBovag,
+  parseerAutoTrack,
+  parseerAutoScout24,
+  parseerAutoTrader,
+};
