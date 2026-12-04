@@ -297,6 +297,42 @@ function updateHomepageMerkenLinks(merkCounts) {
   console.log('  index.html: statische merken-links bijgewerkt (' + top.length + ' merken)');
 }
 
+// ── "Occasions per merk" in llms.txt ──
+// Stond voorheen hardcoded (zelfde 10 merken sinds de allereerste versie van
+// llms.txt) en representeerde na verloop van tijd niet meer de daadwerkelijk
+// grootste merken op aantal advertenties -- gevonden tijdens een GEO-review:
+// Suzuki/Mitsubishi/Tesla/Jeep stonden er nog in i.p.v. de echte top-10
+// (Volvo/Toyota/Renault/Kia ontbraken, terwijl die meer advertenties hebben).
+// Nu elke run herschreven met de werkelijke top 10 op merkCounts, net als
+// updateHomepageMerkenLinks() hierboven -- zodat deze sectie niet opnieuw op
+// die manier kan verouderen.
+function updateLlmsTxtMerken(merkCounts) {
+  const llmsPath = path.join(process.cwd(), 'llms.txt');
+  if (!fs.existsSync(llmsPath)) return;
+  let txt = fs.readFileSync(llmsPath, 'utf-8');
+  const startMarker = '<!-- MERKEN:START -->';
+  const endMarker = '<!-- MERKEN:END -->';
+  const startIdx = txt.indexOf(startMarker);
+  const endIdx = txt.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1) { console.warn('  llms.txt: MERKEN-markers niet gevonden, overgeslagen'); return; }
+
+  const top10 = Object.entries(merkCounts)
+    .sort(function(a, b) { return b[1] - a[1]; })
+    .slice(0, 10);
+  if (!top10.length) return;
+
+  const regels = top10.map(function(e) {
+    const slug = slugifyMerk(e[0]);
+    return '- [' + slugToDisplay(slug) + ' occasions](https://carkijker.nl/occasions/' + slug + '/)';
+  });
+  regels.push('- [Overzicht alle merken](https://carkijker.nl/occasions/): volledige lijst van occasions per merk en model');
+
+  const nieuweSectie = startMarker + '\n## Occasions per merk\n\n' + regels.join('\n') + '\n\n' + endMarker;
+  txt = txt.slice(0, startIdx) + nieuweSectie + txt.slice(endIdx + endMarker.length);
+  fs.writeFileSync(llmsPath, txt, 'utf-8');
+  console.log('  llms.txt: "Occasions per merk" bijgewerkt (top ' + top10.length + ')');
+}
+
 // ── Statische "Occasions per stad"-links op de homepage ──
 // Zelfde reden als updateHomepageMerkenLinks hierboven (niet-JS-crawlers
 // moeten ook de steden-pagina's kunnen vinden), maar STEDEN is een vaste,
@@ -1269,6 +1305,7 @@ function main() {
   updateHomepageMerkenLinks(merkCounts);
   updateHomepageStedenLinks(STEDEN);
   updateHomepageStats(listings.length);
+  updateLlmsTxtMerken(merkCounts);
 
   // Merk/model-URLs verzamelen voor de sitemap (encodeURIComponent i.v.m.
   // merknamen met een spatie, zoals "alfa romeo" of "aston martin").
