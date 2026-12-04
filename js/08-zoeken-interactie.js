@@ -16,7 +16,7 @@ function geolocate(){
   navigator.geolocation.getCurrentPosition(function(pos){
     window._locCoord=[pos.coords.latitude,pos.coords.longitude];
     var inp=document.getElementById("locInput");
-    if(inp)inp.value="\uD83D\uDCCD Mijn locatie";
+    if(inp)inp.value="Mijn locatie";
     var rad=document.getElementById("radiusSelect");
     if(rad&&!rad.value)rad.value="50";
     zoekNu();
@@ -126,7 +126,7 @@ function renderAgentList(){
   var el=document.getElementById('agentList');
   var list=_agenten();
   if(!list.length){
-    el.innerHTML='<div class="agent-leeg"><span class="ic">🔔</span>'+((window.lang||'nl')==='en'?"No saved alerts yet.":"Nog geen zoekagenten opgeslagen.")+'</div>';
+    el.innerHTML='<div class="agent-leeg">'+((window.lang||'nl')==='en'?"No saved alerts yet.":"Nog geen zoekagenten opgeslagen.")+'</div>';
     return;
   }
   el.innerHTML=list.map(function(a,i){
@@ -136,8 +136,8 @@ function renderAgentList(){
     return '<div class="agent-card">'+
       '<div class="agent-card-top"><div class="agent-titel">'+escHtml(a.label||_agentLabel(a))+'</div>'+
       '<div class="agent-acties">'+
-      '<button class="agent-actie-btn" title="Bewerken" onclick="bewerkAgent('+i+')">✏️</button>'+
-      '<button class="agent-actie-btn" title="Verwijderen" onclick="verwijderAgent('+i+')">🗑️</button>'+
+      '<button class="agent-actie-btn" title="Bewerken" onclick="bewerkAgent('+i+')">Bewerk</button>'+
+      '<button class="agent-actie-btn" title="Verwijderen" onclick="verwijderAgent('+i+')">Verwijder</button>'+
       '</div></div>'+
       chipsHtml+
       '<div class="agent-meta"><span>Opgeslagen op '+escHtml(a.opgeslagenOp||'')+'</span>'+nieuwBadge+'</div>'+
@@ -184,7 +184,7 @@ function bewerkAgent(i){
   if(naamEl)naamEl.textContent=a.label||_agentLabel(a);
   if(banner)banner.style.display='block';
   var opslaanBtn=document.getElementById('agentOpslaanBtn');
-  if(opslaanBtn)opslaanBtn.innerHTML='💾 Wijzigingen opslaan';
+  if(opslaanBtn)opslaanBtn.innerHTML='Wijzigingen opslaan';
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function annuleerAgentBewerken(){
@@ -192,7 +192,7 @@ function annuleerAgentBewerken(){
   var banner=document.getElementById('agentBewerkBanner');
   if(banner)banner.style.display='none';
   var opslaanBtn=document.getElementById('agentOpslaanBtn');
-  if(opslaanBtn)opslaanBtn.innerHTML='💾 Huidige filters opslaan';
+  if(opslaanBtn)opslaanBtn.innerHTML='Huidige filters opslaan';
 }
 function slaZoekagentOp(){
   var f=_leesHuidigeFilters();
@@ -227,7 +227,7 @@ function _bijwerkAgentNavBadge(){
   var btn=document.getElementById('agentNavBtn');
   if(!btn)return;
   var totaal=_agenten().reduce(function(s,a){return s+(a.nieuwOngezien||0);},0);
-  btn.innerHTML=totaal>0?('&#128276;('+totaal+')<span class="nav-txt"> Zoekagent</span>'):'&#128276;<span class="nav-txt"> Zoekagent</span>';
+  btn.innerHTML=totaal>0?('<svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>('+totaal+')<span class="nav-txt"> Zoekagent</span>'):'<svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="nav-txt"> Zoekagent</span>';
 }
 // Meteen bij laden al een eventueel vanuit een vorige sessie opgebouwde
 // "nieuwOngezien"-badge tonen, zonder te wachten op de 3s-vertraagde eerste
@@ -317,7 +317,7 @@ function berekenTrending(){
   var sorted=Object.keys(teller).sort(function(a,b){return teller[b]-teller[a];}).slice(0,6);
   if(!sorted.length)return;
   var el=document.getElementById("trendingRij");if(!el)return;
-  var html='<span class="trend-label">&#128293; Trending:</span>';
+  var html='<span class="trend-label">Populair:</span>';
   sorted.forEach(function(key){
     var n=teller[key];
     html+='<button class="trend-pill" data-trend="'+key.replace(/"/g,"&quot;")+'">'+key+' <small style="opacity:.6">('+n+')</small></button>';
@@ -794,11 +794,11 @@ function sluitMarkt() {
     if (btn) {
       var lijst = _agenten();
       var gevolgd = lijst.some(function(a){ return a.merk===merk && a.q===model; });
-      btn.textContent = gevolgd ? '✓ Wordt gevolgd' : '🔔 Volg dit model';
+      btn.textContent = gevolgd ? 'Wordt gevolgd' : 'Volg dit model';
       btn.disabled = gevolgd;
     }
     var deelBtn = document.getElementById('mDeelBtn');
-    if (deelBtn) deelBtn.textContent = '🔗 Kopieer link naar deze analyse';
+    if (deelBtn) deelBtn.textContent = 'Kopieer link naar deze analyse';
   }
   function _volgModelVanuitMarkt() {
     var merk = document.getElementById('mMerk').value, model = document.getElementById('mModel').value;
@@ -814,9 +814,9 @@ function sluitMarkt() {
     if (!merk || !model) return;
     var url = location.origin + '/?markt=' + encodeURIComponent(merk) + '&model=' + encodeURIComponent(model);
     var btn = document.getElementById('mDeelBtn');
-    var toon = function(msg){ if (btn) { var origineel = '🔗 Kopieer link naar deze analyse'; btn.textContent = msg; setTimeout(function(){ btn.textContent = origineel; }, 2000); } };
+    var toon = function(msg){ if (btn) { var origineel = 'Kopieer link naar deze analyse'; btn.textContent = msg; setTimeout(function(){ btn.textContent = origineel; }, 2000); } };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function(){ toon('✓ Link gekopieerd!'); }).catch(function(){ toon(url); });
+      navigator.clipboard.writeText(url).then(function(){ toon('Link gekopieerd'); }).catch(function(){ toon(url); });
     } else {
       toon(url);
     }

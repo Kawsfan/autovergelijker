@@ -25,7 +25,7 @@
     if(existing)return;
     var btn=document.createElement("button");
     btn.id="prijsdalingBtn";
-    btn.innerHTML="&#128201; Prijsdaling";
+    btn.innerHTML="Prijsdaling";
     btn.addEventListener("click",function(){
       window._toonPrijsDaling=!window._toonPrijsDaling;
       btn.classList.toggle("aktief",window._toonPrijsDaling);

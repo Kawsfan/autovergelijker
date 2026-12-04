@@ -84,7 +84,7 @@
   nav a:not(.logo) { font-size: 13.5px; color: var(--muted); text-decoration: none; }
   nav a+a::before { content: "\203a"; color: #bbb; margin: 0 6px; }
 
-  .hero { background: linear-gradient(135deg, #1a1a18 0%, #2d2d2a 100%); color: #fff; padding: 36px 20px 32px; text-align: center; }
+  .hero { background: #1a1a18; color: #fff; padding: 36px 20px 32px; text-align: center; }
   .hero h1 { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 800; letter-spacing: -.5px; margin-bottom: 8px; }
   .hero p { color: rgba(255,255,255,.65); font-size: 14px; max-width: 480px; margin: 0 auto 22px; }
 
@@ -105,7 +105,7 @@
   .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 20px; margin-bottom: 14px; }
   .card-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
 
-  .results { background: linear-gradient(135deg, var(--oranje) 0%, var(--oranje-dark) 100%); border-radius: var(--radius); padding: 22px 20px; color: #fff; margin-bottom: 14px; }
+  .results { background: var(--oranje); border-radius: var(--radius); padding: 22px 20px; color: #fff; margin-bottom: 14px; }
   .results-titel { font-size: 19px; font-weight: 800; margin-bottom: 3px; }
   .results-sub { font-size: 13px; opacity: .8; margin-bottom: 16px; }
   .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
@@ -115,7 +115,6 @@
   .result-amount { font-size: 1rem; font-weight: 800; line-height: 1.15; }
 
   .waarschuwing { display: flex; align-items: flex-start; gap: 10px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
-  .waarschuwing .ic { font-size: 18px; flex-shrink: 0; }
   .waarschuwing .txt { font-size: 12.5px; color: #991b1b; line-height: 1.55; }
   .waarschuwing .txt b { display: block; font-size: 13px; margin-bottom: 2px; }
 
@@ -144,7 +143,6 @@
   .cta-link.secundair:hover { background: var(--border); }
 
   .leeg-state { text-align: center; padding: 30px 16px; color: var(--muted); font-size: 14px; }
-  .leeg-state .ic { font-size: 30px; margin-bottom: 10px; display: block; }
 
   .faq-item { border-top: 1px solid var(--border); padding: 16px 0; }
   .faq-item:last-child { border-bottom: 1px solid var(--border); }
@@ -178,7 +176,6 @@
 <div class="page">
 
   <div id="leeg" class="leeg-state">
-    <span class="ic">🔍</span>
     Vul hierboven een kenteken in om te beginnen.
   </div>
 
@@ -187,12 +184,10 @@
   </div>
 
   <div id="nietGevonden" class="leeg-state" style="display:none">
-    <span class="ic">🤷</span>
     Geen gegevens gevonden voor dit kenteken. Controleer of je 'm goed hebt overgetypt.
   </div>
 
   <div id="foutState" class="leeg-state" style="display:none">
-    <span class="ic">⚠️</span>
     De RDW-gegevens konden nu niet worden opgehaald. Probeer het over een moment nog eens.
   </div>
 
@@ -207,29 +202,29 @@
     <div id="tellerWaarschuwing"></div>
 
     <div class="card">
-      <div class="card-title">🔧 APK &amp; keuring</div>
+      <div class="card-title">APK &amp; keuring</div>
       <div id="apkRijen"></div>
     </div>
 
     <div class="card" id="terugroepCard" style="display:none">
-      <div class="card-title">🔔 Terugroepacties (recalls)</div>
+      <div class="card-title">Terugroepacties (recalls)</div>
       <div id="terugroepWaarschuwing"></div>
       <div id="terugroepRijen"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">📋 Eigenaarshistorie</div>
+      <div class="card-title">Eigenaarshistorie</div>
       <table class="data-tabel"><tbody id="historieBody"></tbody></table>
       <p id="tenaamstellingNote" class="disclaimer" style="text-align:left;margin-top:10px;display:none"></p>
     </div>
 
     <div class="card" id="specsCard">
-      <div class="card-title">📐 Specificaties</div>
+      <div class="card-title">Specificaties</div>
       <table class="data-tabel"><tbody id="specsBody"></tbody></table>
     </div>
 
     <a href="#" id="ctaOccasions" class="cta-link">Bekijk vergelijkbare occasions &rarr;</a>
-    <a href="#" id="ctaTco" class="cta-link secundair">⛽ Bereken de autokosten van deze auto &rarr;</a>
+    <a href="#" id="ctaTco" class="cta-link secundair">Bereken de autokosten van deze auto &rarr;</a>
 
   </div>
 
@@ -421,7 +416,7 @@ function renderResultaat(v, brandstoffen, kenteken, terugroep) {
   // Tellerstandoordeel-waarschuwing bovenaan, alleen als expliciet "onlogisch"
   var tellerEl = document.getElementById('tellerWaarschuwing');
   if (v.tellerstandoordeel && /onlogisch/i.test(v.tellerstandoordeel)) {
-    tellerEl.innerHTML = '<div class="waarschuwing"><span class="ic">⚠️</span><div class="txt"><b>Tellerstandoordeel: onlogisch</b>Bij de laatste APK-keuring is de kilometerstand als niet-logisch beoordeeld ten opzichte van eerdere metingen. Dit kan duiden op een teruggedraaide of onjuist geregistreerde kilometerstand. Controleer de km-stand daarom extra goed vóór aankoop.</div></div>';
+    tellerEl.innerHTML = '<div class="waarschuwing"><div class="txt"><b>Tellerstandoordeel: onlogisch</b>Bij de laatste APK-keuring is de kilometerstand als niet-logisch beoordeeld ten opzichte van eerdere metingen. Dit kan duiden op een teruggedraaide of onjuist geregistreerde kilometerstand. Controleer de km-stand daarom extra goed vóór aankoop.</div></div>';
   } else {
     tellerEl.innerHTML = '';
   }
@@ -456,7 +451,7 @@ function renderResultaat(v, brandstoffen, kenteken, terugroep) {
   if (terugroep && terugroep.gelukt) {
     terugroepCard.style.display = '';
     if (terugroep.openstaand.length) {
-      document.getElementById('terugroepWaarschuwing').innerHTML = '<div class="waarschuwing"><span class="ic">🔔</span><div class="txt"><b>' + terugroep.openstaand.length + ' openstaande terugroepactie' + (terugroep.openstaand.length === 1 ? '' : 's') + '</b>De fabrikant heeft bij de RDW gemeld dat dit kenteken nog niet is hersteld. Vraag de verkoper of dit al is opgelost, of check het kenteken zelf nog eens op <a href="https://www.rdw.nl" target="_blank" rel="noopener" style="color:#991b1b;text-decoration:underline">rdw.nl</a> vlak voor aankoop.</div></div>';
+      document.getElementById('terugroepWaarschuwing').innerHTML = '<div class="waarschuwing"><div class="txt"><b>' + terugroep.openstaand.length + ' openstaande terugroepactie' + (terugroep.openstaand.length === 1 ? '' : 's') + '</b>De fabrikant heeft bij de RDW gemeld dat dit kenteken nog niet is hersteld. Vraag de verkoper of dit al is opgelost, of check het kenteken zelf nog eens op <a href="https://www.rdw.nl" target="_blank" rel="noopener" style="color:#991b1b;text-decoration:underline">rdw.nl</a> vlak voor aankoop.</div></div>';
       document.getElementById('terugroepRijen').innerHTML = terugroep.openstaand.map(function (actie) {
         return '<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)"><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px">Referentie ' + escHtmlTerugroep(String(actie.referentiecode_rdw || '')) + '</div>' + renderDetailsTerugroep(actie) + '</div>';
       }).join('');

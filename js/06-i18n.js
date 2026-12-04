@@ -7,9 +7,9 @@ var TRANS = {
     lbl: ["Merk","Model","Bouwjaar","Prijs","Brandstof","Km.stand","Transmissie","Carrosserie"],
     sort: {"prijs-asc":"Prijs ↑","prijs-desc":"Prijs ↓","jaar-desc":"Nieuwste","km-asc":"Minste km"},
     btn_wis: "\u2715 Wis alles", btn_zoek: "Zoeken", btn_terug: "\u2190 Terug",
-    hero_cta: "🔍 Zoek jouw auto",
-    afstand_lbl: "📍 Afstand",
-    loc_btn: "📌 Mijn locatie",
+    hero_cta: "Zoek jouw auto",
+    afstand_lbl: "Afstand",
+    loc_btn: "Mijn locatie",
     alle_afstanden: "Alle afstanden",
     gratis: "Gratis",
     alles: "Alles",
@@ -24,8 +24,8 @@ var TRANS = {
     spec_loc: "Locatie",
     agent_desc: "Sla je zoekcriteria op en ontvang een melding als er nieuwe auto's verschijnen.",
     agent_geen: "Geen zoekagenten opgeslagen.",
-    agent_opslaan: "💾 Huidige filters opslaan",
-    agent_check: "🔍 Nu controleren",
+    agent_opslaan: "Huidige filters opslaan",
+    agent_check: "Nu controleren",
     fav_btn: "Favorieten",
     bekijk_adv: "Bekijk advertentie op",
     vgl_sel: "auto's geselecteerd",
@@ -43,9 +43,9 @@ var TRANS = {
     lbl: ["Make","Model","Year","Price","Fuel","Mileage","Transmission","Body type"],
     sort: {"prijs-asc":"Price \u2191","prijs-desc":"Price \u2193","jaar-desc":"Newest first","km-asc":"Lowest mileage"},
     btn_wis: "\u2715 Clear all", btn_zoek: "Search", btn_terug: "\u2190 Back",
-    hero_cta: "🔍 Find your car",
-    afstand_lbl: "📍 Distance",
-    loc_btn: "📌 My location",
+    hero_cta: "Find your car",
+    afstand_lbl: "Distance",
+    loc_btn: "My location",
     alle_afstanden: "All distances",
     gratis: "Free",
     alles: "All",
@@ -60,8 +60,8 @@ var TRANS = {
     spec_loc: "Location",
     agent_desc: "Save your search and get notified when new cars appear.",
     agent_geen: "No saved alerts.",
-    agent_opslaan: "💾 Save current filters",
-    agent_check: "🔍 Check now",
+    agent_opslaan: "Save current filters",
+    agent_check: "Check now",
     fav_btn: "Favourites",
     bekijk_adv: "View listing on",
     vgl_sel: "cars selected",
@@ -114,11 +114,11 @@ function setLang(l) {
 
   // Map / Kaart button
   var _bk = document.getElementById('btnKaart');
-  if (_bk) _bk.innerHTML = en ? '🗺 Map' : '🗺 Kaart';
+  if (_bk) _bk.innerHTML = en ? 'Map' : 'Kaart';
 
   // Price drops button
   var _pb = document.getElementById('prijsdalingBtn');
-  if (_pb) { if (!_pb.dataset.nl) _pb.dataset.nl = _pb.innerHTML; _pb.innerHTML = en ? '📉 Price drops' : _pb.dataset.nl; }
+  if (_pb) { if (!_pb.dataset.nl) _pb.dataset.nl = _pb.innerHTML; _pb.innerHTML = en ? 'Price drops' : _pb.dataset.nl; }
 
   // Close buttons
   document.querySelectorAll('#sheetCloseBtn, #vergelijkSluit, #agentSluit, #marktSluit').forEach(function(sc) {

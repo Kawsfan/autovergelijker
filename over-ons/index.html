@@ -94,7 +94,7 @@
   nav a+a::before { content: " › "; color: #aaa; margin: 0 .3rem; }
 
   .hero {
-    background: linear-gradient(135deg, var(--donker) 0%, #16213e 60%, #0f3460 100%);
+    background: var(--donker);
     color: white; padding: 48px 24px 40px; text-align: center;
   }
   .hero-inner { max-width: 640px; margin: 0 auto; }
@@ -118,19 +118,11 @@
     background: var(--kaart); border: 1px solid var(--grijs2); border-radius: 14px;
     padding: 24px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.05);
   }
-  .uniek-card .icoon { font-size: 22px; margin-bottom: 14px; display: block; }
   .uniek-card h3 { font-size: 15px; font-weight: 700; color: var(--donker); line-height: 1.25; margin-bottom: 10px; }
   .uniek-card p { font-size: 13.5px; color: var(--subtekst); margin: 0; line-height: 1.55; }
 
-  .werkt-lijst { list-style: none; margin-top: 20px; display: grid; gap: 16px; }
-  .werkt-lijst li {
-    background: var(--kaart); border: 1px solid var(--grijs2); border-radius: 12px;
-    padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start;
-  }
-  .werkt-ic {
-    flex-shrink: 0; width: 34px; height: 34px; border-radius: 9px; background: #fff3ee;
-    display: flex; align-items: center; justify-content: center; font-size: 16px;
-  }
+  .werkt-lijst { list-style: none; margin-top: 20px; border-top: 1px solid var(--grijs2); }
+  .werkt-lijst li { padding: 16px 0; border-bottom: 1px solid var(--grijs2); }
   .werkt-lijst strong { color: var(--donker); display: block; line-height: 1.3; margin-bottom: 8px; }
   .werkt-lijst p { font-size: 14.5px; color: var(--tekst); margin: 0; }
 
@@ -142,11 +134,10 @@
   .contact-btn {
     display: inline-flex; align-items: center; gap: 8px;
     background: var(--oranje); color: white; text-decoration: none;
-    padding: 13px 26px; border-radius: 50px; font-size: 15px; font-weight: 700;
-    letter-spacing: 0.2px; transition: transform .15s, box-shadow .15s;
-    box-shadow: 0 4px 16px rgba(209,68,19,.35);
+    padding: 12px 22px; border-radius: 8px; font-size: 15px; font-weight: 700;
+    transition: background .15s;
   }
-  .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(209,68,19,.45); }
+  .contact-btn:hover { background: var(--oranje-hover, #b83a10); }
 
   footer {
     background: var(--donker); color: rgba(255,255,255,.7);
@@ -182,17 +173,14 @@
     <h2 id="uniek-titel">Kenmerken</h2>
     <div class="uniek-grid">
       <div class="uniek-card">
-        <span class="icoon">📊</span>
         <h3>Eén dealscore per auto</h3>
         <p>De advertenties van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader worden meerdere keren per dag bijgewerkt. Elke auto krijgt een dealscore die de vraagprijs vergelijkt met auto's van hetzelfde merk, model, bouwjaar en kilometerstand.</p>
       </div>
       <div class="uniek-card">
-        <span class="icoon">⚖️</span>
         <h3>Geen financieel belang</h3>
         <p>Carkijker is geen autodealer en verkoopt zelf niets. We linken je rechtstreeks door naar de originele advertentie. De aankoop doe je altijd bij de verkoper zelf.</p>
       </div>
       <div class="uniek-card">
-        <span class="icoon">🔍</span>
         <h3>Prijs naast de markt</h3>
         <p>Je ziet waar en voor hoeveel een auto te koop staat, en hoe de vraagprijs zich verhoudt tot vergelijkbare occasions. Hoe de dealscore berekend wordt, lees je in <a href="/artikelen/dealscore-uitgelegd/">dealscore uitgelegd</a>.</p>
       </div>
@@ -204,44 +192,38 @@
     <p>Je zoekt zelf in het aanbod met filters op merk, model, prijs, kilometerstand, brandstof en transmissie. Daarnaast zijn er deze tools:</p>
     <ul class="werkt-lijst">
       <li>
-        <span class="werkt-ic">♥</span>
         <div>
-          <strong>Favorieten opslaan.</strong>
+          <strong>Favorieten opslaan</strong>
           <p>Zie je een auto die je in de gaten wilt houden? Klik op het hartje op de kaart. Dat werkt meteen, zonder account. Wil je je favorieten ook op een ander apparaat terugzien, dan kun je optioneel een gratis Carkijker-account aanmaken om ze te synchroniseren.</p>
         </div>
       </li>
       <li>
-        <span class="werkt-ic">⊕</span>
         <div>
-          <strong>Auto's vergelijken.</strong>
+          <strong>Auto's vergelijken</strong>
           <p>Twijfel je tussen een paar auto's? Klik op het ⊕-icoon bij minimaal 2 (en maximaal 3) advertenties en je ziet direct naast elkaar in hoeverre de specificaties overeenkomen of verschillen.</p>
         </div>
       </li>
       <li>
-        <span class="werkt-ic">📈</span>
         <div>
-          <strong>Marktanalyse.</strong>
+          <strong>Marktanalyse</strong>
           <p>Per merk en model zie je de prijsverdeling van alle vergelijkbare occasions op Carkijker, de actuele prijstrend en hoe de prijs in jouw regio zich verhoudt tot de rest van Nederland.</p>
         </div>
       </li>
       <li>
-        <span class="werkt-ic">🏆</span>
         <div>
-          <strong>Top Deals.</strong>
+          <strong>Top Deals</strong>
           <p>Wil je meteen alleen de scherpst geprijsde advertenties zien? Zet het filter "Top Deals" aan op de zoekpagina en je aanbod wordt automatisch gesorteerd op de beste dealscores.</p>
         </div>
       </li>
       <li>
-        <span class="werkt-ic">⛽</span>
         <div>
-          <strong>TCO-tool.</strong>
+          <strong>TCO-tool</strong>
           <p>Met onze <a href="/tco/">total cost of ownership-calculator</a> zie je in een paar klikken ongeveer hoeveel je per maand kwijt bent aan brandstof, wegenbelasting en verzekering voor je huidige of toekomstige auto.</p>
         </div>
       </li>
       <li>
-        <span class="werkt-ic">📰</span>
         <div>
-          <strong>Koopgidsen en autotests.</strong>
+          <strong>Koopgidsen en autotests</strong>
           <p>In onze <a href="/artikelen/">artikelen</a> lees je praktische checklists en onafhankelijke rijtesten, gebaseerd op dezelfde actuele marktdata die je ook op Carkijker zelf terugziet.</p>
         </div>
       </li>
@@ -253,7 +235,7 @@
     <p>Vragen, ideeën voor verbeteringen of interesse in samenwerking? Mail ons.</p>
     <div class="contact-kaart">
       <p>Elk bericht wordt persoonlijk beantwoord.</p>
-      <a class="contact-btn" href="mailto:info@carkijker.nl">✉️ info@carkijker.nl</a>
+      <a class="contact-btn" href="mailto:info@carkijker.nl">info@carkijker.nl</a>
     </div>
   </section>
 

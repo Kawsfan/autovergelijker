@@ -14,7 +14,7 @@
   function _addTDBtn(){
     if(document.getElementById('topDealsBtn'))return;
     var btn=document.createElement('button');
-    btn.id='topDealsBtn';btn.innerHTML='🏆 Top Deals';
+    btn.id='topDealsBtn';btn.innerHTML='Top Deals';
     btn.addEventListener('click',function(){window._toonTopDeals=!window._toonTopDeals;btn.classList.toggle('aktief',window._toonTopDeals);window._pagina=1;window.zoekNu();});
     // Zelfde .quick-btns-vak als Prijsdaling (zie _quickFilterWrap hierboven) --
     // val terug op de oude losse-knop-plaatsing als die functie om wat voor

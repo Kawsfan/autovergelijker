@@ -152,7 +152,7 @@
 
     /* HERO (alleen titel) */
     .hero {
-      background: linear-gradient(135deg, var(--donker) 0%, #16213e 60%, #0f3460 100%);
+      background: var(--donker);
       color: white; padding: 44px 24px 36px; text-align: center;
     }
     .hero-inner { max-width: 680px; margin: 0 auto; }
@@ -161,17 +161,11 @@
     .hero-cta {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--oranje,#f60); color: white; border: none;
-      padding: 15px 32px; border-radius: 50px; font-size: 16px; font-weight: 700;
-      cursor: pointer; margin-bottom: 28px; letter-spacing: 0.2px;
-      box-shadow: 0 4px 20px rgba(255,102,0,0.4); transition: transform .15s;
+      padding: 13px 28px; border-radius: 8px; font-size: 16px; font-weight: 700;
+      cursor: pointer; margin-bottom: 18px; transition: background .15s;
     }
-    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,102,0,0.5); }
-    .hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .hero-badge {
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 50px; padding: 7px 16px; font-size: 13px; font-weight: 600; color: white;
-    }
-    .hero-badge strong { color: var(--oranje,#f60); }
+    .hero-cta:hover { background: var(--oranje-hover, #b83a10); }
+    .hero .hero-meta { font-size: 13px; opacity: .65; margin: 0; }
 
     /* FILTER KAART */
     .filter-kaart {
@@ -191,7 +185,7 @@
     }
     .zoek-input-wrap .zoek-icon {
       position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-      color: var(--subtekst); font-size: 16px; pointer-events: none;
+      color: var(--subtekst); display: flex; pointer-events: none;
     }
     .zoek-input-wrap input {
       width: 100%; padding: 11px 14px 11px 40px;
@@ -515,11 +509,10 @@
 
     .specs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 24px; }
     .spec-item { background: var(--grijs); border-radius: 8px; padding: 12px; text-align: center; }
-    .spec-item .spec-icon { font-size: 20px; margin-bottom: 4px; }
     .spec-item .spec-val { font-size: 14px; font-weight: 700; color: var(--donker); }
     .spec-item .spec-lbl { font-size: 11px; color: var(--subtekst); margin-top: 2px; }
-    .ai-samenvatting { background: linear-gradient(135deg, #f0f4ff 0%, #f7f0ff 100%); border-radius: 12px; padding: 16px 18px; margin: 16px 0; border-left: 3px solid #6c63ff; }
-    .ai-samenvatting .ai-label { font-size: 11px; font-weight: 700; color: #6c63ff; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .ai-samenvatting { background: var(--grijs); border-radius: 8px; padding: 14px 16px; margin: 16px 0; }
+    .ai-samenvatting .ai-label { font-size: 11px; font-weight: 700; color: var(--subtekst); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
     .ai-samenvatting p { font-size: 14px; line-height: 1.6; color: var(--tekst); margin: 0; }
 
     .cta-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
@@ -533,7 +526,6 @@
 
     /* FOUT / LEEG */
     .geen-resultaten { text-align: center; padding: 60px 20px; color: var(--subtekst); grid-column: 1/-1; }
-    .geen-resultaten .icon { font-size: 40px; display: block; margin-bottom: 12px; }
     .geen-resultaten h2, .geen-resultaten h3 { font-size: 18px; font-weight: 700; color: var(--donker); margin-bottom: 8px; }
     .geen-resultaten p { font-size: 14px; line-height: 1.6; }
     .geen-resultaten a { color: var(--mp-oranje); font-weight: 600; }
@@ -607,7 +599,7 @@
 .nav-dd-panel.open { display: block; }
 .nav-dd-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: var(--tekst); text-decoration: none; background: none; border: none; cursor: pointer; font-family: inherit; text-align: left; }
 .nav-dd-item:hover { background: var(--achtergrond); }
-.nav-dd-item .ic { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+.nav-ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; vertical-align: -3px; }
 .nav-dd-item small { display: block; font-size: 11px; font-weight: 400; color: var(--subtekst); margin-top: 1px; }
 .nav-dd-divider { height: 1px; background: var(--rand); margin: 6px 4px; }
 .nav-dd-lang { display: flex; gap: 4px; padding: 6px 8px 8px; }
@@ -665,14 +657,14 @@
   .vgl-row-diff .vgl-lbl-td { background:rgba(249,115,22,.04); }
     #marktOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;overflow-y:auto;padding:24px 16px}
   .markt-modal{background:var(--kaart);border-radius:16px;max-width:880px;margin:0 auto;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-  .markt-topbar{background:linear-gradient(135deg,#1a1a18 0%,#2d2d2a 100%);color:#fff;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 24px 20px;gap:12px}
+  .markt-topbar{background:#1a1a18;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 24px 20px;gap:12px}
   .markt-topbar h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px}
   .markt-sub{color:rgba(255,255,255,.6);font-size:12.5px;margin-top:4px}
   .sluit-btn{background:rgba(255,255,255,.12);border:none;color:#fff;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;flex-shrink:0}
   .sluit-btn:hover{background:rgba(255,255,255,.2)}
   .markt-filters{display:flex;gap:10px;flex-wrap:wrap;padding:16px 24px;background:var(--achtergrond);border-bottom:1px solid var(--rand)}
   .markt-filters select{flex:1;min-width:120px;padding:9px 10px;border-radius:9px;border:1px solid var(--rand);background:var(--kaart);color:var(--tekst);font-size:13px}
-  .markt-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:18px 24px 14px;padding:22px 20px;background:linear-gradient(135deg,var(--oranje) 0%,var(--oranje-hover) 100%);border-radius:var(--radius)}
+  .markt-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:18px 24px 14px;padding:22px 20px;background:var(--oranje);border-radius:var(--radius)}
   .markt-stat{background:rgba(255,255,255,.15);border-radius:10px;padding:12px;text-align:center}
   .markt-stat-val{font-size:17px;font-weight:800;color:#fff}
   .markt-stat-lbl{font-size:11px;color:rgba(255,255,255,.8);margin-top:3px}
@@ -727,7 +719,7 @@
   .markt-inruil-card{flex:1;min-width:150px;background:var(--achtergrond);border-radius:10px;padding:12px 14px}
   .markt-inruil-card .lbl{font-size:11px;color:var(--subtekst)}
   .markt-inruil-card .val{font-size:1.05rem;font-weight:800;color:var(--tekst)}
-  .markt-inruil-card.hoofd{background:linear-gradient(135deg,var(--oranje) 0%,var(--oranje-hover) 100%)}
+  .markt-inruil-card.hoofd{background:var(--oranje)}
   .markt-inruil-card.hoofd .lbl{color:rgba(255,255,255,.8)}
   .markt-inruil-card.hoofd .val{color:#fff;font-size:1.2rem}
   .markt-inruil-disclaimer{font-size:11.5px;color:var(--subtekst);margin-top:12px;line-height:1.5}
@@ -740,7 +732,7 @@
   /* ── Zoekagent-modal (zelfde kaarttaal als de Markt-modal) ── */
   #agentOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:3000;overflow-y:auto;padding:24px 16px}
   .agent-modal{background:var(--kaart);border-radius:16px;max-width:560px;margin:0 auto;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-  .agent-topbar{background:linear-gradient(135deg,#1a1a18 0%,#2d2d2a 100%);color:#fff;padding:22px 24px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .agent-topbar{background:#1a1a18;color:#fff;padding:22px 24px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
   .agent-topbar h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px}
   .agent-topbar p{color:rgba(255,255,255,.65);font-size:12.5px;margin-top:5px;max-width:380px}
   .agent-body{padding:18px 24px 24px}
@@ -749,14 +741,14 @@
   .agent-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
   .agent-titel{font-size:14.5px;font-weight:700;color:var(--tekst)}
   .agent-acties{display:flex;gap:4px;flex-shrink:0}
-  .agent-actie-btn{background:var(--kaart);border:1px solid var(--rand);border-radius:7px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;padding:0}
+  .agent-actie-btn{background:var(--kaart);border:1px solid var(--rand);border-radius:7px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;font-weight:600;color:var(--tekst);padding:0 10px;font-family:inherit}
   .agent-actie-btn:hover{border-color:var(--oranje)}
   .agent-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
   .agent-chip{display:inline-block;background:var(--kaart);border:1px solid var(--rand);border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:600;color:var(--tekst)}
   .agent-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--subtekst)}
   .agent-nieuw-badge{background:var(--oranje);color:#fff;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap}
   .agent-leeg{text-align:center;padding:30px 16px;color:var(--subtekst);font-size:13.5px}
-  .agent-leeg .ic{font-size:28px;display:block;margin-bottom:8px}
+  
   .agent-cta-rij{display:flex;gap:8px;flex-wrap:wrap}
   .agent-btn{flex:1;min-width:160px;padding:12px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;border:none;text-align:center;font-family:inherit}
   .agent-btn.primair{background:var(--tekst);color:#fff}
@@ -778,7 +770,7 @@
 .loc-btn:hover { border-color:var(--oranje); background:#fff8f5; }
 .afstand-rij #radiusSelect { height:38px; border:1.5px solid #ddd; border-radius:8px; padding:0 10px; font-size:.9rem; background:#fff; cursor:pointer; }
 .soh-badge{background:#e8f5e9;color:#2e7d32;border-radius:4px;padding:2px 6px;font-size:.8rem;font-weight:600;margin-left:2px;}
-#trendingRij{display:flex;align-items:center;gap:8px;padding:2px 0 14px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;}#trendingRij::-webkit-scrollbar{display:none;}.trend-label{font-size:11px;font-weight:700;color:var(--oranje);text-transform:uppercase;letter-spacing:.06em;flex-shrink:0;white-space:nowrap;margin-right:4px;}.trend-pill{display:inline-block;padding:5px 13px;background:#f5f5f0;border:1.5px solid #e2e2da;border-radius:20px;font-size:13px;font-weight:500;color:var(--tekst);cursor:pointer;transition:background .18s,border-color .18s,color .18s;flex-shrink:0;white-space:nowrap;font-family:inherit;line-height:1.4;vertical-align:middle;}.trend-pill:hover{background:var(--oranje);border-color:var(--oranje);color:#fff;}.trend-pill.actief{background:var(--oranje);border-color:var(--oranje);color:#fff;font-weight:600;}.trend-pill small{font-size:11px;opacity:.65;}.trend-pill:hover small,.trend-pill.actief small{opacity:.85;}#mobileFilterBtn{display:none;width:100%;padding:10px 14px;background:#f5f5f0;border:1.5px solid #e2e2da;border-radius:10px;font-size:14px;font-weight:600;color:var(--tekst);cursor:pointer;align-items:center;justify-content:space-between;font-family:inherit;margin-bottom:6px;transition:background .15s;}#mobileFilterBtn:hover{background:#e8e6e0;}#mobileFilterCount{background:var(--oranje);color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;display:none;}#mobileFilterCount.actief{display:inline-block;}@media(max-width:640px){.hero{padding:8px 14px;}nav{padding:0 10px;}.filter-kaart{padding:10px 14px 6px;}#mobileFilterBtn{display:flex;}#filterRowsWrap{display:none;}#filterRowsWrap.open{display:block;}.filter-rij{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}.filter-rij>*{min-width:0;}.filter-range,.filter-toggle{flex:none;min-width:0;}.filter-toggle{grid-column:1/-1;}.filter-item select,.filter-range select{font-size:13px;}.toggle-btns{gap:2px;}.toggle-btns button{font-size:13px;padding:8px 6px;}.vinden-btn{width:100%;position:sticky;bottom:10px;border-radius:14px;box-shadow:0 4px 20px rgba(232,76,21,.4);font-size:16px;padding:14px;margin-top:10px;}#trendingRij{padding:2px 14px 10px;gap:6px;}.trend-pill{font-size:12px;padding:4px 10px;}.auto-grid{grid-template-columns:1fr;gap:10px;padding:10px 12px;}.resultaten-header{padding:10px 14px;flex-wrap:wrap;gap:6px;}}@media(min-width:420px) and (max-width:640px){.auto-grid{grid-template-columns:1fr 1fr;}}
+#trendingRij{display:flex;align-items:center;gap:8px;padding:2px 0 14px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;}#trendingRij::-webkit-scrollbar{display:none;}.trend-label{font-size:11px;font-weight:700;color:var(--oranje);text-transform:uppercase;letter-spacing:.06em;flex-shrink:0;white-space:nowrap;margin-right:4px;}.trend-pill{display:inline-block;padding:5px 13px;background:#f5f5f0;border:1.5px solid #e2e2da;border-radius:20px;font-size:13px;font-weight:500;color:var(--tekst);cursor:pointer;transition:background .18s,border-color .18s,color .18s;flex-shrink:0;white-space:nowrap;font-family:inherit;line-height:1.4;vertical-align:middle;}.trend-pill:hover{background:var(--oranje);border-color:var(--oranje);color:#fff;}.trend-pill.actief{background:var(--oranje);border-color:var(--oranje);color:#fff;font-weight:600;}.trend-pill small{font-size:11px;opacity:.65;}.trend-pill:hover small,.trend-pill.actief small{opacity:.85;}#mobileFilterBtn{display:none;width:100%;padding:10px 14px;background:#f5f5f0;border:1.5px solid #e2e2da;border-radius:10px;font-size:14px;font-weight:600;color:var(--tekst);cursor:pointer;align-items:center;justify-content:space-between;font-family:inherit;margin-bottom:6px;transition:background .15s;}#mobileFilterBtn:hover{background:#e8e6e0;}#mobileFilterCount{background:var(--oranje);color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;display:none;}#mobileFilterCount.actief{display:inline-block;}@media(max-width:640px){.hero{padding:8px 14px;}nav{padding:0 10px;}.filter-kaart{padding:10px 14px 6px;}#mobileFilterBtn{display:flex;}#filterRowsWrap{display:none;}#filterRowsWrap.open{display:block;}.filter-rij{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}.filter-rij>*{min-width:0;}.filter-range,.filter-toggle{flex:none;min-width:0;}.filter-toggle{grid-column:1/-1;}.filter-item select,.filter-range select{font-size:13px;}.toggle-btns{gap:2px;}.toggle-btns button{font-size:13px;padding:8px 6px;}.vinden-btn{width:100%;position:sticky;bottom:10px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:16px;padding:14px;margin-top:10px;}#trendingRij{padding:2px 14px 10px;gap:6px;}.trend-pill{font-size:12px;padding:4px 10px;}.auto-grid{grid-template-columns:1fr;gap:10px;padding:10px 12px;}.resultaten-header{padding:10px 14px;flex-wrap:wrap;gap:6px;}}@media(min-width:420px) and (max-width:640px){.auto-grid{grid-template-columns:1fr 1fr;}}
 /* === Bottom sheet === */
 #sheetBackdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:490;}
 #sheetBackdrop.aktief{display:block;}
@@ -885,7 +877,7 @@
    Nu in een .filter-quick-vak met eigen label, zelfde hoogte/stijl (35px,
    7px radius, var(--grijs2)-rand) als de dropdowns, voor visuele consistentie. */
 /* min-width 340px = ruim genoeg voor alle drie de knoppen op hun natuurlijke
-   (content-based) breedte (gemeten: 112px + 107px + 91px (latere ✨ Nieuw-knop)
+   (content-based) breedte (gemeten: 112px + 107px + 91px (latere Nieuw-knop)
    + 2x8px gap = 326px) -- zonder die marge duwde de standaard
    flex-min-content-regel (een flex-item krimpt normaal niet onder zijn eigen
    tekstbreedte) de knoppenrij letterlijk over de rand van dit vak heen, de
@@ -986,35 +978,34 @@
 <nav>
   <div class="logo" onclick="resetFilters()">Car<span>kijker</span></div>
   <div class="nav-acties">
-    <button class="info-btn" id="agentNavBtn" onclick="openAgent()">&#128276;<span class="nav-txt"> Zoekagent</span></button>
-    <button class="info-btn" id="accountNavBtn" onclick="gtag('event','account_modal_open');document.getElementById('accountModal').style.display='flex';if(typeof accountPushStatusVerversen==='function')accountPushStatusVerversen()" style="display:none">&#128100;<span class="nav-txt" id="accountNavTxt"> Inloggen</span></button>
+    <button class="info-btn" id="agentNavBtn" onclick="openAgent()"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="nav-txt"> Zoekagent</span></button>
+    <button class="info-btn" id="accountNavBtn" onclick="gtag('event','account_modal_open');document.getElementById('accountModal').style.display='flex';if(typeof accountPushStatusVerversen==='function')accountPushStatusVerversen()" style="display:none"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="nav-txt" id="accountNavTxt"> Inloggen</span></button>
     <div class="nav-dd">
-      <button class="info-btn nav-dd-trigger" id="toolsNavBtn" onclick="toggleNavDd(event,'toolsDd')" aria-haspopup="true" aria-expanded="false">&#128202;<span class="nav-txt"> Tools</span><span class="nav-dd-chev">&#9662;</span></button>
+      <button class="info-btn nav-dd-trigger" id="toolsNavBtn" onclick="toggleNavDd(event,'toolsDd')" aria-haspopup="true" aria-expanded="false"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V8M18 17v-7"/></svg><span class="nav-txt"> Tools</span><span class="nav-dd-chev">&#9662;</span></button>
       <div class="nav-dd-panel" id="toolsDd">
-        <button class="nav-dd-item" onclick="closeAllNavDd();openMarkt()"><span class="ic">&#128202;</span><span>Marktanalyse<small>Prijzen en trends per model</small></span></button>
-        <a class="nav-dd-item" href="/tco/"><span class="ic">&#9981;</span><span>Autokosten<small>Wat kost een auto per maand</small></span></a>
-        <a class="nav-dd-item" href="/kentekencheck/"><span class="ic">&#128269;</span><span>Kentekencheck<small>APK, tellerstand en meer</small></span></a>
-        <a class="nav-dd-item" href="/inruilwaarde/"><span class="ic">&#128176;</span><span>Inruilwaarde<small>Wat is jouw auto waard</small></span></a>
-        <a class="nav-dd-item" href="/ai-zoeken/"><span class="ic">&#129302;</span><span>AI-zoekassistent<small>Zoek in gewone taal</small></span></a>
+        <button class="nav-dd-item" onclick="closeAllNavDd();openMarkt()"><span>Marktanalyse<small>Prijzen en trends per model</small></span></button>
+        <a class="nav-dd-item" href="/tco/"><span>Autokosten<small>Wat kost een auto per maand</small></span></a>
+        <a class="nav-dd-item" href="/kentekencheck/"><span>Kentekencheck<small>APK, tellerstand en meer</small></span></a>
+        <a class="nav-dd-item" href="/inruilwaarde/"><span>Inruilwaarde<small>Wat is jouw auto waard</small></span></a>
+        <a class="nav-dd-item" href="/ai-zoeken/"><span>AI-zoekassistent<small>Zoek in gewone taal</small></span></a>
       </div>
     </div>
     <div class="nav-dd">
       <button class="info-btn nav-dd-trigger" id="meerNavBtn" onclick="toggleNavDd(event,'meerDd')" aria-haspopup="true" aria-expanded="false">&#9776;<span class="nav-txt"> Meer</span></button>
       <div class="nav-dd-panel nav-dd-panel-r" id="meerDd">
-        <a class="nav-dd-item" href="/artikelen/"><span class="ic">&#128240;</span><span>Artikelen</span></a>
-        <a class="nav-dd-item" href="/over-ons/"><span class="ic">&#8505;&#65039;</span><span>Over ons</span></a>
+        <a class="nav-dd-item" href="/artikelen/"><span>Artikelen</span></a>
+        <a class="nav-dd-item" href="/over-ons/"><span>Over ons</span></a>
         <div class="nav-dd-divider"></div>
         <div class="nav-dd-lang">
           <button class="lang-btn actief" data-lang="nl" onclick="setLang('nl')">Nederlands</button>
           <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
         </div>
-        <div class="nav-dd-live">🟢 Live data</div>
       </div>
     </div>
   </div>
 </nav>
 
-<div id="agentBewerkBanner">✏️ Je past "<b id="agentBewerkNaam"></b>" aan. Stel de filters hieronder in en open dan opnieuw de Zoekagent om op te slaan.<a onclick="annuleerAgentBewerken()">Annuleren</a></div>
+<div id="agentBewerkBanner">Je past "<b id="agentBewerkNaam"></b>" aan. Stel de filters hieronder in en open dan opnieuw de Zoekagent om op te slaan.<a onclick="annuleerAgentBewerken()">Annuleren</a></div>
 
 <main id="hoofdinhoud">
 <div class="hero">
@@ -1022,13 +1013,9 @@
     <h1>Tweedehands auto's van 6 platforms,<br>in één zoekopdracht</h1>
     <p>Dagelijks gescraped van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader. Geen account, geen kosten.</p>
     <button class="hero-cta" onclick="const el=document.getElementById('zoekInput');if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'})}">
-      🔍 Zoek jouw auto
+      Zoek jouw auto
     </button>
-    <div class="hero-badges">
-      <span class="hero-badge">🚗 <strong id="heroCnt">60.000+</strong> occasions</span>
-      <span class="hero-badge">📡 <strong id="platformCnt">6</strong> platforms</span>
-      <span class="hero-badge">✅ Gratis</span>
-    </div>
+    <p class="hero-meta"><span id="heroCnt">60.000+</span> occasions</p>
   </div>
 </div>
 
@@ -1043,12 +1030,12 @@
     <!-- Tekstzoek -->
     <div class="zoek-rij">
       <div class="zoek-input-wrap">
-        <span class="zoek-icon">🔍</span>
+        <span class="zoek-icon"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
         <input type="text" id="zoekInput" list="zoekSuggestiesData" placeholder="Zoek op trefwoord, merk, model of plaats" aria-label="Zoek op trefwoord, merk, model of plaats" oninput="_dZoek()" autocomplete="off" /><datalist id="zoekSuggestiesData"></datalist>
       </div>
     </div>
 
-    <button id="mobileFilterBtn" onclick="toggleMobileFilters()" class="mobile-filter-toggle"><span>⚙️ Filters</span><span id="mobileFilterCount"></span></button>
+    <button id="mobileFilterBtn" onclick="toggleMobileFilters()" class="mobile-filter-toggle"><span>Filters</span><span id="mobileFilterCount"></span></button>
     <div id="filterRowsWrap">
     <!-- Rij 1: Merk | Model | Bouwjaar | Prijs -->
     <div class="filter-rij">
@@ -1216,10 +1203,10 @@
       
     <div class="filter-rij">
       <div class="filter-groep" style="width:100%">
-        <label data-i18n="lbl_afstand">📍 Afstand</label>
+        <label data-i18n="lbl_afstand">Afstand</label>
         <div class="afstand-rij">
           <input id="locInput" type="text" placeholder="Stad of postcode..." aria-label="Stad of postcode" autocomplete="off" oninput="_geoLoc(this.value,_herhaalZoekMetAfstand)" />
-          <button class="loc-btn" onclick="geolocate()" title="Gebruik mijn locatie">📌 Mijn locatie</button>
+          <button class="loc-btn" onclick="geolocate()" title="Gebruik mijn locatie">Mijn locatie</button>
           <select id="radiusSelect" onchange="zoekNu()" aria-label="Afstand">
             <option value="">Alle afstanden</option>
             <option value="10">≤ 10 km</option>
@@ -1243,7 +1230,7 @@
 <div id="sheetBackdrop" onclick="closeSheet()"></div>
 <div id="mobileStickyBar">
   <div id="mobileStickySearch">
-    <span style="opacity:.45;flex-shrink:0;font-size:15px">&#128269;</span>
+    <span style="opacity:.45;flex-shrink:0;display:flex"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
     <input id="stickyZoekInput" type="search" autocomplete="off" placeholder="Zoek op merk, model of trefwoord" aria-label="Zoek op merk, model of trefwoord" oninput="_syncStickyZoek(this.value)" onfocus="this.select()" />
   </div>
   <button id="mobileOpenFilterBtn" onclick="openSheet()">Filters <span id="mobileOpenBadge"></span></button>
@@ -1257,15 +1244,15 @@
     </div>
     <div>
             <div class="view-toggle">
-        <button class="view-btn actief" id="btnLijst" onclick="setView('lijst')" title="Lijstweergave">☰ Lijst</button>
-        <button class="view-btn" id="btnKaart" onclick="setView('kaart')" title="Kaartweergave">🗺 Kaart</button>
+        <button class="view-btn actief" id="btnLijst" onclick="setView('lijst')" title="Lijstweergave">Lijst</button>
+        <button class="view-btn" id="btnKaart" onclick="setView('kaart')" title="Kaartweergave">Kaart</button>
       </div>
       <select id="sortering" onchange="herSorteer()" aria-label="Sorteren op">
         <option value="prijs-asc">Prijs ↑</option>
         <option value="prijs-desc">Prijs ↓</option>
         <option value="jaar-desc">Nieuwste</option>
         <option value="km-asc">Minste km</option>
-              <option value="deal-score" selected>Beste deal 🏆</option>
+              <option value="deal-score" selected>Beste deal</option>
         <option value="pkm-asc">Laagste €/km</option>
       </select>
     </div>
@@ -1361,7 +1348,7 @@
   <div class="agent-modal">
     <div class="agent-topbar">
       <div>
-        <h2>&#128276; Zoekagent</h2>
+        <h2>Zoekagent</h2>
         <p>Sla je zoekcriteria op en ontvang een melding zodra er nieuwe auto's verschijnen die eraan voldoen.</p>
       </div>
       <button class="sluit-btn" onclick="sluitAgent()">&#10005; Sluiten</button>
@@ -1369,11 +1356,11 @@
     <div class="agent-body">
       <div id="agentList" class="agent-lijst"></div>
       <div class="agent-cta-rij">
-        <button class="agent-btn primair" id="agentOpslaanBtn" onclick="slaZoekagentOp()">&#128190; Huidige filters opslaan</button>
-        <button class="agent-btn secundair" onclick="controleerZoekagenten(true)">&#128269; Nu controleren</button>
+        <button class="agent-btn primair" id="agentOpslaanBtn" onclick="slaZoekagentOp()">Huidige filters opslaan</button>
+        <button class="agent-btn secundair" onclick="controleerZoekagenten(true)">Nu controleren</button>
       </div>
       <p id="agentMsg" class="agent-msg"></p>
-      <div class="agent-notitie">&#128161; Wil je ook een melding per e-mail of push-notificatie? Beheer dat via je <a href="#" onclick="document.getElementById('agentOverlay').style.display='none';document.getElementById('accountModal').style.display='flex';return false">account</a>.</div>
+      <div class="agent-notitie">Wil je ook een melding per e-mail of push-notificatie? Beheer dat via je <a href="#" onclick="document.getElementById('agentOverlay').style.display='none';document.getElementById('accountModal').style.display='flex';return false">account</a>.</div>
     </div>
   </div>
 </div>
@@ -1386,7 +1373,7 @@
 <div id="accountModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:3000;align-items:center;justify-content:center">
 <div style="background:var(--kaart);border-radius:14px;padding:28px;max-width:420px;width:90%;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.3)">
 <button onclick="document.getElementById('accountModal').style.display='none'" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--tekst)">&#x2715;</button>
-<h2 style="margin:0 0 6px;font-size:1.3rem">&#128100; Account</h2>
+<h2 style="margin:0 0 6px;font-size:1.3rem">Account</h2>
 
 <div id="accountLogin">
   <p style="margin:0 0 16px;color:var(--subtekst);font-size:.9rem">Log in om je favorieten en zoekagenten op elk apparaat te bewaren.</p>
@@ -1423,7 +1410,7 @@
 <div id="accountIngelogd" style="display:none">
   <p style="margin:0 0 6px;font-size:.9rem">Ingelogd als <strong id="accountEmailWeergave"></strong></p>
   <p style="margin:0 0 16px;color:var(--subtekst);font-size:.85rem">Je favorieten en zoekagenten worden gesynchroniseerd.</p>
-  <button id="accountPushBtn" class="btn" onclick="accountPushToggle()" style="width:100%;margin-bottom:10px">🔔 Pushmeldingen inschakelen</button>
+  <button id="accountPushBtn" class="btn" onclick="accountPushToggle()" style="width:100%;margin-bottom:10px">Pushmeldingen inschakelen</button>
   <button class="btn" onclick="accountUitloggen()" style="width:100%">Uitloggen</button>
 </div>
 <p id="accountMsg" style="margin:12px 0 0;font-size:.85rem;color:var(--accent)"></p>
@@ -1432,14 +1419,14 @@
 
 <div id="vglModal" onclick="if(event.target===this){this.style.display='none';document.body.style.overflow='';}"></div>
 
-<div id="vglBar" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#1a73e8;color:#fff;padding:14px 24px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -2px 10px rgba(0,0,0,.25);"><span style="font-size:1rem;font-weight:500;"><b id="vglCount">0</b> <span id="vglSelTxt">auto's geselecteerd</span></span><div style="display:flex;gap:8px;"><button onclick="openVergelijk()" style="background:#fff;color:#1a73e8;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-weight:700;">⚖️ Vergelijk</button><button onclick="_vgl=[];updateVglBar();document.querySelectorAll('.vgl-btn').forEach(function(b){b.classList.remove('vgl-actief');})" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);padding:8px 14px;border-radius:6px;cursor:pointer;">✕ Wis</button></div></div>
+<div id="vglBar" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#1a73e8;color:#fff;padding:14px 24px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -2px 10px rgba(0,0,0,.25);"><span style="font-size:1rem;font-weight:500;"><b id="vglCount">0</b> <span id="vglSelTxt">auto's geselecteerd</span></span><div style="display:flex;gap:8px;"><button onclick="openVergelijk()" style="background:#fff;color:#1a73e8;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-weight:700;">Vergelijk</button><button onclick="_vgl=[];updateVglBar();document.querySelectorAll('.vgl-btn').forEach(function(b){b.classList.remove('vgl-actief');})" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);padding:8px 14px;border-radius:6px;cursor:pointer;">✕ Wis</button></div></div>
 <script src="/js/09-merk-stats.js"></script>
 
 <div id="marktOverlay" onclick="if(event.target===this)sluitMarkt()">
   <div class="markt-modal">
     <div class="markt-topbar">
       <div>
-        <h2>&#128202; Marktanalyse</h2>
+        <h2>Marktanalyse</h2>
         <div class="markt-sub" id="mTopbarSub">Vind de actuele marktprijs voor elk merk en model</div>
       </div>
       <button class="sluit-btn" onclick="sluitMarkt()">&#10005; Sluiten</button>
@@ -1470,11 +1457,11 @@
       </select>
     </div>
     <div id="mToolbar" class="markt-toolbar" style="display:none">
-      <button id="mVolgBtn" class="markt-toolbar-btn" onclick="_volgModelVanuitMarkt()">&#128276; Volg dit model</button>
-      <button id="mDeelBtn" class="markt-toolbar-btn" onclick="_deelMarktLink()">&#128279; Kopieer link naar deze analyse</button>
+      <button id="mVolgBtn" class="markt-toolbar-btn" onclick="_volgModelVanuitMarkt()">Volg dit model</button>
+      <button id="mDeelBtn" class="markt-toolbar-btn" onclick="_deelMarktLink()">Kopieer link naar deze analyse</button>
     </div>
     <div id="mVglSectie" class="markt-vgl" style="display:none">
-      <button id="mVglToggle" class="markt-vgl-toggle" onclick="_toggleModelVergelijk()">&#9878;&#65039; Vergelijk met een ander model</button>
+      <button id="mVglToggle" class="markt-vgl-toggle" onclick="_toggleModelVergelijk()">Vergelijk met een ander model</button>
       <div id="mVglBody" style="display:none">
         <div class="markt-inruil-row-input" style="margin-top:10px">
           <select id="mVglMerk" onchange="_updateVglModellen(this.value)" aria-label="Merk om mee te vergelijken"><option value="">Merk om mee te vergelijken</option></select>
@@ -1484,7 +1471,7 @@
       </div>
     </div>
     <div class="markt-inruil">
-      <div class="markt-inruil-title">&#128176; Wat is mijn auto waard?</div>
+      <div class="markt-inruil-title">Wat is mijn auto waard?</div>
       <p style="margin:0 0 10px;font-size:12.5px"><a href="/inruilwaarde/" target="_blank" style="color:var(--oranje)">Liever een losse pagina om te delen of te bookmarken? Open de zelfstandige inruilwaarde-tool &rarr;</a></p>
       <div class="markt-inruil-row-input">
         <label for="mInruilKm">Jouw km-stand</label>
@@ -1531,13 +1518,13 @@
         <p id="mHistOutlierNote" class="markt-outlier-note" style="display:none"></p>
       </div>
       <div id="mTrendSectie" class="markt-section" style="display:none">
-        <div class="markt-section-title">&#128200; Prijstrend<span class="markt-info-ic" title="Dagelijkse mediaan-vraagprijs van dit merk+model, sinds het begin van de bijgehouden historie.">i</span></div>
+        <div class="markt-section-title">Prijstrend<span class="markt-info-ic" title="Dagelijkse mediaan-vraagprijs van dit merk+model, sinds het begin van de bijgehouden historie.">i</span></div>
         <div class="markt-svg-wrap" id="mTrendInhoud"></div>
         <div id="mTrendPrognose"></div>
         <p id="mTrendBetrouwbaarheid" class="markt-betrouwbaarheid"></p>
       </div>
       <div id="mRegioSectie" class="markt-section" style="display:none">
-        <div class="markt-section-title">&#128205; Prijs in jouw regio<span class="markt-info-ic" title="Vergelijkt de mediaanprijs binnen de gekozen straal van je locatie met de landelijke mediaan, voor hetzelfde merk+model.">i</span></div>
+        <div class="markt-section-title">Prijs in jouw regio<span class="markt-info-ic" title="Vergelijkt de mediaanprijs binnen de gekozen straal van je locatie met de landelijke mediaan, voor hetzelfde merk+model.">i</span></div>
         <div class="markt-svg-wrap" id="mRegioInhoud"></div>
       </div>
       <div class="markt-section">
@@ -1583,7 +1570,7 @@
 <div id="favPanel" style="display:none;position:fixed;top:0;right:0;height:100vh;width:min(400px,100vw);background:white;z-index:450;overflow-y:auto;box-shadow:-4px 0 24px rgba(0,0,0,.18);transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)">
   <div style="padding:16px 20px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;gap:12px;position:sticky;top:0;background:white;z-index:5">
     <button onclick="sluitFavPanel()" style="background:none;border:1px solid #e8e8e3;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:13px;font-family:inherit">← Terug</button>
-    <span style="font-size:15px;font-weight:700;color:#1a1a2e">❤️ Favorieten</span>
+    <span style="font-size:15px;font-weight:700;color:#1a1a2e">Favorieten</span>
     <span id="favTeller" style="background:#e84c15;color:white;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:auto"></span>
   </div>
   <div id="favLijst" style="padding:16px"></div>
@@ -1591,7 +1578,7 @@
 
 <!-- ═══ VERGELIJK BAR ═══ -->
 <div id="vglBar2" style="display:none;position:fixed;bottom:0;left:0;right:0;background:white;border-top:2px solid #e84c15;padding:12px 20px;z-index:350;box-shadow:0 -4px 20px rgba(0,0,0,.12);align-items:center;gap:10px;flex-wrap:wrap">
-  <span style="font-size:13px;font-weight:700;color:#1a1a2e;white-space:nowrap">⚖️ Vergelijken</span>
+  <span style="font-size:13px;font-weight:700;color:#1a1a2e;white-space:nowrap">Vergelijken</span>
   <div id="vglSlots2" style="display:flex;gap:8px;flex:1;flex-wrap:wrap;min-width:0"></div>
   <button id="vglGaBtn" onclick="openVglModal()" style="background:#e84c15;color:white;border:none;padding:10px 22px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit">Vergelijk →</button>
   <button onclick="resetVgl2()" style="background:none;border:1px solid #e8e8e3;padding:10px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit">Wis alles</button>
@@ -1601,7 +1588,7 @@
 <div id="vglModal2" onclick="if(event.target===this)sluitVglModal2()" style="display:none;position:fixed;inset:0;z-index:500;overflow-y:auto;background:rgba(0,0,0,.55);padding:24px 16px">
   <div style="background:white;max-width:960px;margin:0 auto;border-radius:16px;overflow:hidden">
     <div style="padding:16px 24px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:white;z-index:5">
-      <span style="font-size:17px;font-weight:700;color:#1a1a2e">⚖️ Vergelijking</span>
+      <span style="font-size:17px;font-weight:700;color:#1a1a2e">Vergelijking</span>
       <button onclick="sluitVglModal2()" style="background:none;border:1px solid #e8e8e3;border-radius:8px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit">× Sluiten</button>
     </div>
     <div id="vglTabel2" style="padding:24px;overflow-x:auto"></div>
