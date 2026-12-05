@@ -1,0 +1,20 @@
+# Permanente doorverwijzingen (Netlify en Cloudflare Workers lezen dit bestand allebei).
+# Modelpagina's van twee woorden kregen in december 2026 hun volledige slug:
+# /occasions/tesla/model/ bundelde voorheen Model 3, Y, S en X op één pagina.
+
+/occasions/tesla/model/  /occasions/tesla/  301
+/marktanalyse/tesla/model/  /occasions/tesla/  301
+/occasions/land-rover/range/  /occasions/land-rover/range-rover/  301
+/marktanalyse/land-rover/range/  /marktanalyse/land-rover/range-rover/  301
+/occasions/hyundai/santa/  /occasions/hyundai/santa-fe/  301
+/marktanalyse/hyundai/santa/  /marktanalyse/hyundai/santa-fe/  301
+/occasions/jeep/grand/  /occasions/jeep/grand-cherokee/  301
+/marktanalyse/jeep/grand/  /marktanalyse/jeep/grand-cherokee/  301
+/occasions/mg/marvel/  /occasions/mg/marvel-r/  301
+/marktanalyse/mg/marvel/  /marktanalyse/mg/marvel-r/  301
+/occasions/mitsubishi/eclipse/  /occasions/mitsubishi/eclipse-cross/  301
+/marktanalyse/mitsubishi/eclipse/  /marktanalyse/mitsubishi/eclipse-cross/  301
+/occasions/mitsubishi/space/  /occasions/mitsubishi/space-star/  301
+/marktanalyse/mitsubishi/space/  /marktanalyse/mitsubishi/space-star/  301
+/occasions/citroen/c5/  /occasions/citroen/c5-aircross/  301
+/marktanalyse/citroen/c5/  /marktanalyse/citroen/c5-aircross/  301
