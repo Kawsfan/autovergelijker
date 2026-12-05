@@ -28,7 +28,7 @@
     },
     {
       "kop": "Volledig elektrisch: laag in gebruik, hoger in aanschaf",
-      "html": "<p>Elektrisch rijden is goedkoop per kilometer (zeker met thuis laden) en je betaalt vaak geen of een verlaagde wegenbelasting, afhankelijk van de regeling die op dat moment geldt. Daar staat een hogere tweedehands prijs tegenover, en de accustatus is een extra aandachtspunt: vraag altijd naar het State of Health (SoH)-percentage van de accu. Denk aan modellen als <a href=\"/occasions/tesla/\">Tesla Model 3</a> of de <a href=\"/occasions/peugeot/e-208/\">Peugeot e-208</a>.</p>"
+      "html": "<p>Elektrisch rijden is goedkoop per kilometer (zeker met thuis laden) en je betaalt vaak geen of een verlaagde wegenbelasting, afhankelijk van de regeling die op dat moment geldt. Daar staat een hogere tweedehands prijs tegenover, en de accustatus is een extra aandachtspunt: vraag altijd naar het State of Health (SoH)-percentage van de accu. Denk aan modellen als <a href=\"/occasions/tesla/model-3/\">Tesla Model 3</a> of de <a href=\"/occasions/peugeot/e-208/\">Peugeot e-208</a>.</p>"
     },
     {
       "kop": "Rekenvoorbeeld: wanneer is hybride of elektrisch voordeliger?",
@@ -50,7 +50,7 @@
   ],
   "gerelateerd": [
     { "label": "Bekijk Toyota Corolla (hybride) occasions", "url": "/occasions/toyota/corolla/" },
-    { "label": "Bekijk Tesla occasions", "url": "/occasions/tesla/" },
+    { "label": "Bekijk Tesla Model 3 occasions", "url": "/occasions/tesla/model-3/" },
     { "label": "Bekijk alle occasions per merk", "url": "/occasions/" }
   ]
 }
