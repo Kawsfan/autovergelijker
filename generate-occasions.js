@@ -258,6 +258,17 @@ function renderAutoCard(a, fallbackTitel) {
     '</div></a>';
 }
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+function schrapKalePrefixen(mc, prefixen) {
+  prefixen.forEach(function(p){
+    const samen = Object.keys(mc).filter(function(k){ return k.indexOf(p + '-') === 0; }).reduce(function(s, k){ return s + mc[k]; }, 0);
+    if ((mc[p] || 0) < samen * 0.1) delete mc[p];
+  });
+}
+// Modelnaam -> URL-segment: kleine letters, zonder accenten, alles behalve
+// letters/cijfers wordt een streepje ("Model 3" -> "model-3").
+function slugifyModel(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
 function slugToDisplay(slug) { return MERKEN_DISPLAY[slug.toLowerCase()] || cap(slug); }
 
 // ── Statische "Occasions per merk"-links op de homepage ──
@@ -403,9 +414,9 @@ function getStats(filtered) {
   };
 }
 
-function buildPage({ merkSlug, modelSlug, filtered, listings }) {
+function buildPage({ merkSlug, modelSlug, modelNaam, filtered, listings }) {
   const merkName  = merkSlug  ? slugToDisplay(merkSlug)  : 'Alle merken';
-  const modelName = modelSlug ? cap(modelSlug) : null;
+  const modelName = modelSlug ? (modelNaam || cap(modelSlug)) : null;
   const { gemPrijs, medPrijs, medKm, goedkoop } = getStats(filtered);
   const canonicalPath = merkSlug
     ? (modelSlug ? '/occasions/' + merkSlug + '/' + modelSlug + '/' : '/occasions/' + merkSlug + '/')
@@ -504,13 +515,20 @@ function buildPage({ merkSlug, modelSlug, filtered, listings }) {
   }
   let modelLinks = '';
   if (merkSlug && !modelSlug) {
-    const mc = {};
+    const mc = {}, namen = {}, prefixen = new Set();
     filtered.forEach(function(a){
       const words = (a.titel||'').toLowerCase().split(' ');
-      if (words.length>1){const m=words[1];if(m&&m.length>1&&!/^\d+$/.test(m))mc[m]=(mc[m]||0)+1;}
+      if (words.length>1){const m=words[1];if(m&&m.length>1&&!/^\d+$/.test(m)){
+        // Zelfde regel als bij het aanmaken van de modelpagina's (zie main()):
+        // modellen van twee woorden krijgen hun volledige slug.
+        const ms = a.model ? slugifyModel(a.model) : '';
+        if (ms && ms.indexOf(m + '-') === 0) { mc[ms]=(mc[ms]||0)+1; namen[ms]=a.model; prefixen.add(m); }
+        else mc[m]=(mc[m]||0)+1;
+      }}
     });
+    schrapKalePrefixen(mc, prefixen);
     modelLinks = Object.entries(mc).filter(function(e){return e[1]>=MIN_MODEL_COUNT;}).sort(function(a,b){return b[1]-a[1];}).slice(0,MAX_MODELS)
-      .map(function(e){return '<a href="/occasions/'+merkSlug+'/'+e[0]+'/" class="model-link">'+cap(e[0])+' <span>('+e[1]+')</span></a>';}).join('');
+      .map(function(e){return '<a href="/occasions/'+merkSlug+'/'+e[0]+'/" class="model-link">'+escHtml(namen[e[0]]||cap(e[0]))+' <span>('+e[1]+')</span></a>';}).join('');
   }
 
   const cards = filtered.slice(0,24).map(function(a){ return renderAutoCard(a, merkName); }).join('');
@@ -1290,6 +1308,8 @@ function main() {
     validMarktDirs[merkSlug] = new Set();
 
     const mc = {};
+    const samengesteld = {}; // slug -> modelnaam zoals de scraper die herkent
+    const prefixen = new Set();
     // Sla de volledige merknaam over, ook als die uit meerdere woorden bestaat
     // (bv. "alfa romeo", "land rover", "aston martin", "lynk & co") -- anders wordt
     // het tweede woord van de merknaam zélf (bv. "romeo", "rover", "martin") ten
@@ -1319,16 +1339,38 @@ function main() {
         // strippen vóór de puur-numerieke check, anders glipt zo'n aanduiding
         // er als "model" doorheen terwijl het gewoon een getal is.
         const m = (w[idx]||'').replace(/[#?]/g,'').replace(/,+$/,'');
-        if (m && m.length>1 && !/^\d+$/.test(m)) mc[m]=(mc[m]||0)+1;
+        if (m && m.length>1 && !/^\d+$/.test(m)) {
+          // Modellen van twee woorden ("Model 3", "Range Rover", "Santa Fe"):
+          // het eerste titelwoord alleen is dan te grof en gooit bv. Tesla
+          // Model 3, Y, S en X op één pagina /tesla/model/. Begint het door de
+          // scraper herkende model (a.model) met dit woord, dan telt het
+          // volledige model als slug.
+          const ms = a.model ? slugifyModel(a.model) : '';
+          if (ms && ms.indexOf(m + '-') === 0) {
+            samengesteld[ms] = a.model; prefixen.add(m); a._modelSlug = ms;
+            mc[ms]=(mc[ms]||0)+1;
+          } else {
+            mc[m]=(mc[m]||0)+1;
+          }
+        }
       }
     });
+    // Het losse prefixwoord ("model") alleen schrappen als er nauwelijks
+    // advertenties overblijven (minder dan 10% van de samengestelde modellen):
+    // bij Tesla vormen de paar titels zonder herkend model anders een
+    // restpagina /tesla/model/. Bij "C3" naast "C3 Aircross" of "Mustang"
+    // naast "Mustang Mach-E" is het losse model een eigen auto en blijft het.
+    schrapKalePrefixen(mc, prefixen);
     Object.entries(mc).filter(function(e){return e[1]>=MIN_MODEL_COUNT;}).sort(function(a,b){return b[1]-a[1];}).slice(0,MAX_MODELS).forEach(function(me){
       const modelSlug=me[0];
-      const mf=filtered.filter(function(a){return (a.titel||'').toLowerCase().includes(modelSlug);});
+      const mf=samengesteld[modelSlug]
+        ? filtered.filter(function(a){return a._modelSlug===modelSlug;})
+        : filtered.filter(function(a){return (a.titel||'').toLowerCase().includes(modelSlug);});
+      const modelNaam=samengesteld[modelSlug]||null;
       if(mf.length<MIN_MODEL_COUNT) return;
       const mDir=path.join(merkDir,modelSlug);
       fs.mkdirSync(mDir,{recursive:true});
-      fs.writeFileSync(path.join(mDir,'index.html'),buildPage({merkSlug:merkSlug,modelSlug:modelSlug,filtered:mf,listings:listings}),'utf-8');
+      fs.writeFileSync(path.join(mDir,'index.html'),buildPage({merkSlug:merkSlug,modelSlug:modelSlug,modelNaam:modelNaam,filtered:mf,listings:listings}),'utf-8');
       pageCount++; console.log('    [OK] /occasions/'+merkSlug+'/'+modelSlug+'/ ('+mf.length+')');
       validModelDirs[merkSlug].add(modelSlug);
 
@@ -1336,7 +1378,7 @@ function main() {
       // combinatie -- zie toelichting bij buildMarktPage() hierboven.
       const marktModelDir = path.join(MARKT_DIR, merkSlug, modelSlug);
       fs.mkdirSync(marktModelDir, { recursive: true });
-      fs.writeFileSync(path.join(marktModelDir, 'index.html'), buildMarktPage(merkSlug, modelSlug, slugToDisplay(merkSlug), cap(modelSlug), mf, alleModelStats), 'utf-8');
+      fs.writeFileSync(path.join(marktModelDir, 'index.html'), buildMarktPage(merkSlug, modelSlug, slugToDisplay(merkSlug), modelNaam || cap(modelSlug), mf, alleModelStats), 'utf-8');
       pageCount++; console.log('      [OK] /marktanalyse/'+merkSlug+'/'+modelSlug+'/');
       validMarktDirs[merkSlug].add(modelSlug);
     });

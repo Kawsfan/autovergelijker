@@ -22,7 +22,7 @@ Een hybride combineert een verbrandingsmotor met een elektromotor die remenergie
 
 ## Volledig elektrisch: laag in gebruik, hoger in aanschaf
 
-Elektrisch rijden is goedkoop per kilometer (zeker met thuis laden) en je betaalt vaak geen of een verlaagde wegenbelasting, afhankelijk van de regeling die op dat moment geldt. Daar staat een hogere tweedehands prijs tegenover, en de accustatus is een extra aandachtspunt: vraag altijd naar het State of Health (SoH)-percentage van de accu. Denk aan modellen als [Tesla Model 3](/occasions/tesla/model/) of de [Peugeot e-208](/occasions/peugeot/e-208/).
+Elektrisch rijden is goedkoop per kilometer (zeker met thuis laden) en je betaalt vaak geen of een verlaagde wegenbelasting, afhankelijk van de regeling die op dat moment geldt. Daar staat een hogere tweedehands prijs tegenover, en de accustatus is een extra aandachtspunt: vraag altijd naar het State of Health (SoH)-percentage van de accu. Denk aan modellen als [Tesla Model 3](/occasions/tesla/model-3/) of de [Peugeot e-208](/occasions/peugeot/e-208/).
 
 ## Rekenvoorbeeld: wanneer is hybride of elektrisch voordeliger?
 
@@ -50,7 +50,7 @@ Vraag de verkoper om het State of Health (SoH)-percentage, meetbaar via het boor
 
 Alleen bij hoge jaarkilometrages (20.000+ km). Bij minder kilometers wegen de hogere wegenbelasting en onderhoudskosten niet op tegen de brandstofbesparing ten opzichte van benzine of hybride.
 
-Zie ook: [Bekijk Toyota Corolla (hybride) occasions](https://carkijker.nl/occasions/toyota/corolla/), [Bekijk Tesla Model occasions](https://carkijker.nl/occasions/tesla/model/), [Bekijk alle occasions per merk](https://carkijker.nl/occasions/)
+Zie ook: [Bekijk Toyota Corolla (hybride) occasions](https://carkijker.nl/occasions/toyota/corolla/), [Bekijk Tesla Model 3 occasions](https://carkijker.nl/occasions/tesla/model-3/), [Bekijk alle occasions per merk](https://carkijker.nl/occasions/)
 
 ---
 
