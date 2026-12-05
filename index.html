@@ -347,9 +347,13 @@
     /* Fallback-illustratie (klei-render per carrosserietype) over het icoon heen;
        het icoon blijft eronder staan als de illustratie niet laadt. */
     .auto-foto-illu { position: relative; }
-    .auto-foto-illu .illu-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #f0f0eb; }
-    .auto-foto-illu .illu-label { display: none; position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.88); color: var(--subtekst); font-size: 11px; line-height: 1.4; letter-spacing: .01em; }
+    .auto-foto-illu .illu-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #f0f0eb; filter: saturate(.6) brightness(1.05) contrast(.92); }
+    .auto-foto-illu .illu-label { display: none; position: absolute; left: 8px; bottom: 8px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.7); color: var(--subtekst); font-size: 10px; line-height: 1.4; letter-spacing: .02em; }
     .auto-foto-illu.heeft-illu .illu-label { display: block; }
+    /* Lichte knoppen op een illustratie: de donkere cirkels zijn bedoeld voor echte foto's. */
+    .auto-foto:has(.heeft-illu) .fav-btn, .auto-foto:has(.heeft-illu) .vgl-btn { background: rgba(255,255,255,.75); color: #6b6b66; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .auto-foto:has(.heeft-illu) .vgl-btn:hover, .auto-foto:has(.heeft-illu) .vgl-btn.vgl-actief { background: #2563eb; color: #fff; }
+    .auto-foto:has(.heeft-illu) .fav-btn.fav-actief { color: #ef4444; }
     .auto-card:hover .auto-foto img { transform: scale(1.05); }
 
     .merk-stat-card{background:var(--kaart);border-radius:10px;padding:.9rem 1rem;border:1px solid #e5e7eb;}

@@ -459,7 +459,7 @@ function _fotoLeegHtml(klasse){
   var kl = (CarkijkerCore.FALLBACK_KLASSEN.indexOf(klasse) >= 0) ? klasse : 'sedan';
   return '<div class="auto-foto-leeg auto-foto-illu"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l1.6-4.8A2 2 0 0 1 6.5 7h11a2 2 0 0 1 1.9 1.2L21 13"/><path d="M3 13h18v3.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V16H6.5v.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V13Z"/><circle cx="7" cy="16" r="1.2"/><circle cx="17" cy="16" r="1.2"/></svg><span>Geen foto beschikbaar</span>'
     + '<img class="illu-img" src="/img/fallback/' + kl + '.webp" alt="" width="800" height="446" loading="lazy" onerror="this.parentNode.classList.remove(\'heeft-illu\');this.remove()" onload="this.parentNode.classList.add(\'heeft-illu\')">'
-    + '<span class="illu-label">Illustratie · geen foto van deze auto</span></div>';
+    + '<span class="illu-label" title="Geen foto van deze auto; illustratie van het carrosserietype">Illustratie</span></div>';
 }
 // Mini-sparkline op de kaart in het overzicht: dezelfde onderliggende data
 // (a.prijsHistorie + huidige prijs) als de volle prijsverloop-grafiek in de

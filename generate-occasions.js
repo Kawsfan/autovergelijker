@@ -88,7 +88,7 @@ function fotoLeegHtml(klasse) {
   const kl = ['hatchback', 'suv', 'station', 'sedan'].includes(klasse) ? klasse : 'sedan';
   return '<div class="auto-foto-leeg auto-foto-illu">' + FOTO_ICOON_HTML +
     '<img class="illu-img" src="/img/fallback/' + kl + '.webp" alt="" width="800" height="446" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add(\'heeft-illu\')">' +
-    '<span class="illu-label">Illustratie · geen foto van deze auto</span></div>';
+    '<span class="illu-label" title="Geen foto van deze auto; illustratie van het carrosserietype">Illustratie</span></div>';
 }
 const FOTO_FOUT_SCRIPT = '<script>' + fotoLeegHtml.toString() + 'const FOTO_ICOON_HTML=' + JSON.stringify(FOTO_ICOON_HTML) + ';function _fotoFout(img){img.insertAdjacentHTML("afterend",fotoLeegHtml(img.parentNode.dataset.kl));img.remove();}<\/script>';
 // Dealscore-tooltip (.auto-deal-pill, zie renderAutoCard) opent standaard alleen
@@ -141,7 +141,7 @@ const OCC_STYLE =
   '.auto-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.11)}' +
   '.auto-foto{position:relative;aspect-ratio:16/9;background:#f0f0eb;overflow:hidden}' +
   '.auto-foto img{width:100%;height:100%;object-fit:cover}' +
-  '.auto-foto-leeg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;background:#f0f0eb}.auto-foto-leeg span{font-size:11.5px}.auto-foto-illu{position:relative}.auto-foto-illu .illu-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f0f0eb}.auto-foto-illu .illu-label{display:none;position:absolute;left:10px;bottom:10px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.88);color:#666;font-size:11px;line-height:1.4}.auto-foto-illu.heeft-illu .illu-label{display:block}' +
+  '.auto-foto-leeg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;background:#f0f0eb}.auto-foto-leeg span{font-size:11.5px}.auto-foto-illu{position:relative}.auto-foto-illu .illu-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f0f0eb;filter:saturate(.6) brightness(1.05) contrast(.92)}.auto-foto-illu .illu-label{display:none;position:absolute;left:8px;bottom:8px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.7);color:#666;font-size:10px;line-height:1.4;letter-spacing:.02em}.auto-foto-illu.heeft-illu .illu-label{display:block}' +
   // Dealer/particulier is op deze landingspagina's nuttiger dan de bron
   // (welke site) -- vandaar op de prominente plek (rechtsboven op de foto).
   // right:10px i.p.v. de homepage se right:42px, want hier zit geen
@@ -869,7 +869,7 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
     '.auto-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.11)}'+
     '.auto-foto{position:relative;aspect-ratio:16/9;background:#f0f0eb;overflow:hidden}'+
     '.auto-foto img{width:100%;height:100%;object-fit:cover}'+
-    '.auto-foto-leeg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;background:#f0f0eb}.auto-foto-leeg span{font-size:11.5px}.auto-foto-illu{position:relative}.auto-foto-illu .illu-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f0f0eb}.auto-foto-illu .illu-label{display:none;position:absolute;left:10px;bottom:10px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.88);color:#666;font-size:11px;line-height:1.4}.auto-foto-illu.heeft-illu .illu-label{display:block}'+
+    '.auto-foto-leeg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;background:#f0f0eb}.auto-foto-leeg span{font-size:11.5px}.auto-foto-illu{position:relative}.auto-foto-illu .illu-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f0f0eb;filter:saturate(.6) brightness(1.05) contrast(.92)}.auto-foto-illu .illu-label{display:none;position:absolute;left:8px;bottom:8px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.7);color:#666;font-size:10px;line-height:1.4;letter-spacing:.02em}.auto-foto-illu.heeft-illu .illu-label{display:block}'+
     '.dealer-badge{position:absolute;top:10px;right:10px;background:#1a56db;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.3px;z-index:2;pointer-events:none}'+
     '.particulier-badge{position:absolute;top:10px;right:10px;background:#16a34a;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.3px;z-index:2;pointer-events:none}'+
     '.auto-info{padding:14px 16px 12px;flex:1;display:flex;flex-direction:column;gap:6px}'+
