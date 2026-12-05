@@ -87,7 +87,7 @@ const FOTO_ICOON_HTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="n
 function fotoLeegHtml(klasse) {
   const kl = ['hatchback', 'suv', 'station', 'sedan'].includes(klasse) ? klasse : 'sedan';
   return '<div class="auto-foto-leeg auto-foto-illu">' + FOTO_ICOON_HTML +
-    '<img class="illu-img" src="/img/fallback/' + kl + '.webp" alt="" width="640" height="480" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add(\'heeft-illu\')">' +
+    '<img class="illu-img" src="/img/fallback/' + kl + '.webp" alt="" width="800" height="446" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add(\'heeft-illu\')">' +
     '<span class="illu-label">Illustratie · geen foto van deze auto</span></div>';
 }
 const FOTO_FOUT_SCRIPT = '<script>' + fotoLeegHtml.toString() + 'const FOTO_ICOON_HTML=' + JSON.stringify(FOTO_ICOON_HTML) + ';function _fotoFout(img){img.insertAdjacentHTML("afterend",fotoLeegHtml(img.parentNode.dataset.kl));img.remove();}<\/script>';
