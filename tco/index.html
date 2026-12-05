@@ -112,6 +112,8 @@
     padding: 22px 20px;
     margin-bottom: 16px;
   }
+  .card-title .lijn-ic { color: var(--oranje); width: 16px; height: 16px; }
+  .lijn-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
   .card-title {
     font-size: 14px;
     font-weight: 700;
@@ -310,7 +312,7 @@
 
   <!-- AUTO TYPE PRESETS -->
   <div class="card">
-    <div class="card-title">Type auto</div>
+    <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17h2v-4l-2-5a2 2 0 0 0-1.9-1.3H6.9A2 2 0 0 0 5 8l-2 5v4h2"/><path d="M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Type auto</div>
     <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Kies een type om de velden hieronder automatisch in te vullen, of vul zelf alles handmatig in.</p>
     <div class="type-grid" id="typeGrid" role="group" aria-label="Type auto">
       <button type="button" class="type-chip" data-type="stadsauto" onclick="kiesType(this)" ><span class="lbl">Stadsauto</span><span class="vb">VW Polo, Opel Corsa</span></button>
@@ -328,7 +330,7 @@
 
   <!-- BRANDSTOF -->
   <div class="card">
-    <div class="card-title">Brandstof</div>
+    <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/></svg>Brandstof</div>
     <div class="form-grid">
       <div class="field">
         <label for="brandstof">Brandstoftype</label>
@@ -366,7 +368,7 @@
 
   <!-- WEGENBELASTING -->
   <div class="card">
-    <div class="card-title">Wegenbelasting (MRB)</div>
+    <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 8 4M20 20 16 4M12 6v2M12 11v2M12 16v2"/></svg>Wegenbelasting (MRB)</div>
     <div class="form-grid">
       <div class="field">
         <label for="gewicht">Massa rijklaar (kg)</label>
@@ -402,7 +404,7 @@
 
   <!-- VERZEKERING -->
   <div class="card">
-    <div class="card-title">Verzekering</div>
+    <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Verzekering</div>
     <div class="form-grid">
       <div class="field">
         <label for="verzekeringType">Type verzekering</label>
@@ -478,7 +480,7 @@
 
   <!-- FAQ -->
   <div class="card" style="margin-top:8px;">
-    <div class="card-title">Veelgestelde vragen</div>
+    <div class="card-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Veelgestelde vragen</div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)"><span>Wat is TCO?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="faq-a">TCO staat voor Total Cost of Ownership: de totale eigendomskosten van een auto. Deze calculator richt zich op de drie grootste terugkerende kostenposten: brandstof, wegenbelasting en verzekering.</div>

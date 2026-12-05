@@ -165,7 +165,12 @@
       cursor: pointer; margin-bottom: 18px; transition: background .15s;
     }
     .hero-cta:hover { background: var(--oranje-hover, #b83a10); }
-    .hero .hero-meta { font-size: 13px; opacity: .65; margin: 0; }
+    .hero-cijfers { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 620px; margin: 6px auto 0; border-top: 1px solid rgba(255,255,255,.14); }
+    .hero-cijfers div { padding: 14px 8px 0; }
+    .hero-cijfers div + div { border-left: 1px solid rgba(255,255,255,.14); }
+    .hero-cijfers dt { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.55); margin-bottom: 4px; }
+    .hero-cijfers dd { white-space: nowrap; font-size: 20px; font-weight: 800; letter-spacing: -.3px; font-variant-numeric: tabular-nums; }
+    @media (max-width: 640px) { .hero-cijfers { grid-template-columns: 1fr 1fr; } .hero-cijfers div:nth-child(3) { border-left: 0; } .hero-cijfers dd { font-size: 17px; } .hero-cijfers div { padding-top: 10px; } }
 
     /* FILTER KAART */
     .filter-kaart {
@@ -402,6 +407,7 @@
        één regel en liep op smalle (mobiele) kaarten potentieel over de viewportrand heen. */
     .auto-deal-pill::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); right: 0; background: #1a1a2e; color: white; font-size: 11px; font-weight: 500; line-height: 1.45; padding: 8px 10px; border-radius: 6px; white-space: normal; width: 190px; max-width: 60vw; text-align: left; z-index: 20; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.22); opacity: 0; transition: opacity 0.15s; }
     .auto-deal-pill:hover::after, .auto-deal-pill.tip-open::after { opacity: 1; }
+    .ds-meter{display:inline-flex;align-items:center;gap:6px;background:none;padding:0;border-radius:0}.ds-lbl{font-size:10px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.04em}.ds-bar{display:inline-block;width:44px;height:5px;border-radius:3px;background:#e8e8e3;overflow:hidden}.ds-bar>span{display:block;height:100%;border-radius:3px}.ds-num{font-size:13px;font-weight:800;min-width:18px;text-align:right}@media(max-width:640px){.ds-lbl{display:none}}
 
     .auto-meta { display: flex; gap: 14px; font-size: 12px; color: var(--subtekst); margin-bottom: 8px; }
     .auto-meta strong { color: var(--donker); font-weight: 600; }
@@ -599,6 +605,10 @@
 .nav-dd-panel.open { display: block; }
 .nav-dd-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: var(--tekst); text-decoration: none; background: none; border: none; cursor: pointer; font-family: inherit; text-align: left; }
 .nav-dd-item:hover { background: var(--achtergrond); }
+.lijn-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.nav-dd-item .ic { display: flex; width: 30px; height: 30px; border-radius: 8px; background: var(--achtergrond); color: var(--oranje); align-items: center; justify-content: center; flex-shrink: 0; }
+.markt-section-title .lijn-ic { color: var(--oranje); }
+.spec-item .lijn-ic { display: block; width: 18px; height: 18px; margin: 0 auto 6px; color: var(--oranje); }
 .nav-ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; vertical-align: -3px; }
 .nav-dd-item small { display: block; font-size: 11px; font-weight: 400; color: var(--subtekst); margin-top: 1px; }
 .nav-dd-divider { height: 1px; background: var(--rand); margin: 6px 4px; }
@@ -983,11 +993,11 @@
     <div class="nav-dd">
       <button class="info-btn nav-dd-trigger" id="toolsNavBtn" onclick="toggleNavDd(event,'toolsDd')" aria-haspopup="true" aria-expanded="false"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V8M18 17v-7"/></svg><span class="nav-txt"> Tools</span><span class="nav-dd-chev">&#9662;</span></button>
       <div class="nav-dd-panel" id="toolsDd">
-        <button class="nav-dd-item" onclick="closeAllNavDd();openMarkt()"><span>Marktanalyse<small>Prijzen en trends per model</small></span></button>
-        <a class="nav-dd-item" href="/tco/"><span>Autokosten<small>Wat kost een auto per maand</small></span></a>
-        <a class="nav-dd-item" href="/kentekencheck/"><span>Kentekencheck<small>APK, tellerstand en meer</small></span></a>
-        <a class="nav-dd-item" href="/inruilwaarde/"><span>Inruilwaarde<small>Wat is jouw auto waard</small></span></a>
-        <a class="nav-dd-item" href="/ai-zoeken/"><span>AI-zoekassistent<small>Zoek in gewone taal</small></span></a>
+        <button class="nav-dd-item" onclick="closeAllNavDd();openMarkt()"><span class="ic"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V8M18 17v-7"/></svg></span><span>Marktanalyse<small>Prijzen en trends per model</small></span></button>
+        <a class="nav-dd-item" href="/tco/"><span class="ic"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><span>Autokosten<small>Wat kost een auto per maand</small></span></a>
+        <a class="nav-dd-item" href="/kentekencheck/"><span class="ic"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><span>Kentekencheck<small>APK, tellerstand en meer</small></span></a>
+        <a class="nav-dd-item" href="/inruilwaarde/"><span class="ic"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span><span>Inruilwaarde<small>Wat is jouw auto waard</small></span></a>
+        <a class="nav-dd-item" href="/ai-zoeken/"><span class="ic"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>AI-zoekassistent<small>Zoek in gewone taal</small></span></a>
       </div>
     </div>
     <div class="nav-dd">
@@ -1015,7 +1025,12 @@
     <button class="hero-cta" onclick="const el=document.getElementById('zoekInput');if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'})}">
       Zoek jouw auto
     </button>
-    <p class="hero-meta"><span id="heroCnt">60.000+</span> occasions</p>
+    <dl class="hero-cijfers">
+      <div><dt>Occasions</dt><dd id="heroCnt">60.000+</dd></div>
+      <div><dt>Mediaanprijs</dt><dd id="heroMediaan">&ndash;</dd></div>
+      <div><dt>Nieuw vandaag</dt><dd id="heroNieuw">&ndash;</dd></div>
+      <div><dt>Bijgewerkt</dt><dd id="heroBijgewerkt">&ndash;</dd></div>
+    </dl>
   </div>
 </div>
 
@@ -1518,13 +1533,13 @@
         <p id="mHistOutlierNote" class="markt-outlier-note" style="display:none"></p>
       </div>
       <div id="mTrendSectie" class="markt-section" style="display:none">
-        <div class="markt-section-title">Prijstrend<span class="markt-info-ic" title="Dagelijkse mediaan-vraagprijs van dit merk+model, sinds het begin van de bijgehouden historie.">i</span></div>
+        <div class="markt-section-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>Prijstrend<span class="markt-info-ic" title="Dagelijkse mediaan-vraagprijs van dit merk+model, sinds het begin van de bijgehouden historie.">i</span></div>
         <div class="markt-svg-wrap" id="mTrendInhoud"></div>
         <div id="mTrendPrognose"></div>
         <p id="mTrendBetrouwbaarheid" class="markt-betrouwbaarheid"></p>
       </div>
       <div id="mRegioSectie" class="markt-section" style="display:none">
-        <div class="markt-section-title">Prijs in jouw regio<span class="markt-info-ic" title="Vergelijkt de mediaanprijs binnen de gekozen straal van je locatie met de landelijke mediaan, voor hetzelfde merk+model.">i</span></div>
+        <div class="markt-section-title"><svg class="lijn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Prijs in jouw regio<span class="markt-info-ic" title="Vergelijkt de mediaanprijs binnen de gekozen straal van je locatie met de landelijke mediaan, voor hetzelfde merk+model.">i</span></div>
         <div class="markt-svg-wrap" id="mRegioInhoud"></div>
       </div>
       <div class="markt-section">

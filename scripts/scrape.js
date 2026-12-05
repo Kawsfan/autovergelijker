@@ -1853,7 +1853,8 @@ async function main() {
   const TOP_SUBSET_SIZE = 300;
   const _topL = [...(data.listings||[])].sort((a,b)=>(b.dealScore||0)-(a.dealScore||0)).slice(0,TOP_SUBSET_SIZE)
     .map(function(l){ var _c = Object.assign({}, l); delete _c.imgs; return _c; });
-  const _topData = Object.assign({}, data, {listings: _topL, isSubset: true, subsetSize: TOP_SUBSET_SIZE});
+  const _topStats = require('../lib/carkijker-core').marktKerncijfers(data.listings, String(data.bijgewerkt || new Date().toISOString()).slice(0, 10));
+  const _topData = Object.assign({}, data, {listings: _topL, isSubset: true, subsetSize: TOP_SUBSET_SIZE, stats: _topStats});
   const _topPath = path.join(process.cwd(), 'data', 'listings-top.json');
   fs.writeFileSync(_topPath, JSON.stringify(_topData));
   console.log(' listings-top.json: top ' + _topL.length + ' deals geschreven');
