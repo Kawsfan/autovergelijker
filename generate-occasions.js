@@ -6,7 +6,7 @@
 const fs   = require('fs');
 const path = require('path');
 const {
-  isDealer, slugifyMerk, dealScoreKleur, dealScoreMeterHtml, icoon,
+  isDealer, carrosserieKlasse, slugifyMerk, dealScoreKleur, dealScoreMeterHtml, icoon,
   berekenPrijsHistogram, berekenJaarVerdeling, berekenTopDeals,
   berekenMerkenRanglijst, berekenAlleModelStats, vindVergelijkbareModellen, berekenRegionaleTop,
 } = require('./lib/carkijker-core');
@@ -78,10 +78,19 @@ function outUrl(url, bron) {
 // (404, hotlink-blokkade) -- zonder dit toont de browser hier het kale
 // kapot-plaatje-icoon, dezelfde bugklasse als eerder al gefixt voor de
 // dynamische kaarten op de homepage (index.html/_fotoLeegHtml). De
-// no-imgSrc-placeholder (FOTO_LEEG_HTML) gebruikt bewust dezelfde markup,
+// no-imgSrc-placeholder (fotoLeegHtml) gebruikt bewust dezelfde markup,
 // zodat beide gevallen er identiek uitzien.
-const FOTO_LEEG_HTML = '<div class="auto-foto-leeg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.6-4.8A2 2 0 0 1 6.5 7h11a2 2 0 0 1 1.9 1.2L21 13"/><path d="M3 13h18v3.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V16H6.5v.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V13Z"/><circle cx="7" cy="16" r="1.2"/><circle cx="17" cy="16" r="1.2"/></svg><span>Geen foto beschikbaar</span></div>';
-const FOTO_FOUT_SCRIPT = '<script>function _fotoFout(img){img.insertAdjacentHTML("afterend",' + JSON.stringify(FOTO_LEEG_HTML) + ');img.remove();}<\/script>';
+const FOTO_ICOON_HTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.6-4.8A2 2 0 0 1 6.5 7h11a2 2 0 0 1 1.9 1.2L21 13"/><path d="M3 13h18v3.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V16H6.5v.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V13Z"/><circle cx="7" cy="16" r="1.2"/><circle cx="17" cy="16" r="1.2"/></svg><span>Geen foto beschikbaar</span>';
+// Met een klasse (carrosserieKlasse) ligt er een klei-illustratie van dat
+// carrosserietype over het icoon, plus een label dat zegt dat het géén foto
+// van deze auto is. Laadt de illustratie niet, dan blijft het icoon staan.
+function fotoLeegHtml(klasse) {
+  const kl = ['hatchback', 'suv', 'station', 'sedan'].includes(klasse) ? klasse : 'sedan';
+  return '<div class="auto-foto-leeg auto-foto-illu">' + FOTO_ICOON_HTML +
+    '<img class="illu-img" src="/img/fallback/' + kl + '.webp" alt="" width="800" height="446" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add(\'heeft-illu\')">' +
+    '<span class="illu-label">Illustratie · geen foto van deze auto</span></div>';
+}
+const FOTO_FOUT_SCRIPT = '<script>' + fotoLeegHtml.toString() + 'const FOTO_ICOON_HTML=' + JSON.stringify(FOTO_ICOON_HTML) + ';function _fotoFout(img){img.insertAdjacentHTML("afterend",fotoLeegHtml(img.parentNode.dataset.kl));img.remove();}<\/script>';
 // Dealscore-tooltip (.auto-deal-pill, zie renderAutoCard) opent standaard alleen
 // via :hover -- onbereikbaar op een touchscreen. De kaart hier is (anders dan op
 // de homepage) zelf een <a href>-link naar de bron, dus een tik op de pil moet
@@ -132,7 +141,7 @@ const OCC_STYLE =
   '.auto-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.11)}' +
   '.auto-foto{position:relative;aspect-ratio:16/9;background:#f0f0eb;overflow:hidden}' +
   '.auto-foto img{width:100%;height:100%;object-fit:cover}' +
-  '.auto-foto-leeg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;background:#f0f0eb}.auto-foto-leeg span{font-size:11.5px}' +
+  '.auto-foto-leeg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;background:#f0f0eb}.auto-foto-leeg span{font-size:11.5px}.auto-foto-illu{position:relative}.auto-foto-illu .illu-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f0f0eb}.auto-foto-illu .illu-label{display:none;position:absolute;left:10px;bottom:10px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.88);color:#666;font-size:11px;line-height:1.4}.auto-foto-illu.heeft-illu .illu-label{display:block}' +
   // Dealer/particulier is op deze landingspagina's nuttiger dan de bron
   // (welke site) -- vandaar op de prominente plek (rechtsboven op de foto).
   // right:10px i.p.v. de homepage se right:42px, want hier zit geen
@@ -246,8 +255,8 @@ function renderAutoCard(a, fallbackTitel) {
     : '';
   return '<a href="' + escHtml(outUrl(a.url, a.bron)) + '" target="_blank" rel="noopener noreferrer" class="auto-card" itemscope itemtype="https://schema.org/Car"' +
     ' data-out data-bron="' + escHtml(a.bron || '') + '" data-merk="' + escHtml(a.merk || '') + '" data-prijs="' + (a.prijs || '') + '">' +
-    '<div class="auto-foto">' +
-    (a.imgSrc ? '<img src="' + escHtml(a.imgSrc) + '" alt="' + escHtml(titel) + '" loading="lazy" width="280" height="158" onerror="_fotoFout(this)">' : FOTO_LEEG_HTML) +
+    '<div class="auto-foto" data-kl="' + carrosserieKlasse(a) + '">' +
+    (a.imgSrc ? '<img src="' + escHtml(a.imgSrc) + '" alt="' + escHtml(titel) + '" loading="lazy" width="280" height="158" onerror="_fotoFout(this)">' : fotoLeegHtml(carrosserieKlasse(a))) +
     dealerBadge +
     '</div>' +
     '<div class="auto-info">' +
@@ -860,7 +869,7 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
     '.auto-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.11)}'+
     '.auto-foto{position:relative;aspect-ratio:16/9;background:#f0f0eb;overflow:hidden}'+
     '.auto-foto img{width:100%;height:100%;object-fit:cover}'+
-    '.auto-foto-leeg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;background:#f0f0eb}.auto-foto-leeg span{font-size:11.5px}'+
+    '.auto-foto-leeg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;background:#f0f0eb}.auto-foto-leeg span{font-size:11.5px}.auto-foto-illu{position:relative}.auto-foto-illu .illu-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f0f0eb}.auto-foto-illu .illu-label{display:none;position:absolute;left:10px;bottom:10px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.88);color:#666;font-size:11px;line-height:1.4}.auto-foto-illu.heeft-illu .illu-label{display:block}'+
     '.dealer-badge{position:absolute;top:10px;right:10px;background:#1a56db;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.3px;z-index:2;pointer-events:none}'+
     '.particulier-badge{position:absolute;top:10px;right:10px;background:#16a34a;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.3px;z-index:2;pointer-events:none}'+
     '.auto-info{padding:14px 16px 12px;flex:1;display:flex;flex-direction:column;gap:6px}'+

@@ -451,8 +451,15 @@ function transLabel(v) {
 // gebruikt als er helemaal geen imgSrc is, als als fallback wanneer een
 // bestaande imgSrc-url niet laadt (onerror), zodat beide gevallen er
 // hetzelfde en verzorgd uitzien i.p.v. een kapot-plaatje-icoon of lege box.
-function _fotoLeegHtml(){
-  return '<div class="auto-foto-leeg"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.6-4.8A2 2 0 0 1 6.5 7h11a2 2 0 0 1 1.9 1.2L21 13"/><path d="M3 13h18v3.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V16H6.5v.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V13Z"/><circle cx="7" cy="16" r="1.2"/><circle cx="17" cy="16" r="1.2"/></svg><span>Geen foto beschikbaar</span></div>';
+// Met klasse (zie CarkijkerCore.carrosserieKlasse) toont hij een neutrale
+// klei-illustratie van dat carrosserietype i.p.v. een leeg vlak, met een
+// label dat expliciet zegt dat het géén foto van deze auto is. Laadt de
+// illustratie niet, dan verwijdert hij zichzelf en blijft het icoon staan.
+function _fotoLeegHtml(klasse){
+  var kl = (CarkijkerCore.FALLBACK_KLASSEN.indexOf(klasse) >= 0) ? klasse : 'sedan';
+  return '<div class="auto-foto-leeg auto-foto-illu"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l1.6-4.8A2 2 0 0 1 6.5 7h11a2 2 0 0 1 1.9 1.2L21 13"/><path d="M3 13h18v3.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V16H6.5v.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V13Z"/><circle cx="7" cy="16" r="1.2"/><circle cx="17" cy="16" r="1.2"/></svg><span>Geen foto beschikbaar</span>'
+    + '<img class="illu-img" src="/img/fallback/' + kl + '.webp" alt="" width="800" height="446" loading="lazy" onerror="this.parentNode.classList.remove(\'heeft-illu\');this.remove()" onload="this.parentNode.classList.add(\'heeft-illu\')">'
+    + '<span class="illu-label">Illustratie · geen foto van deze auto</span></div>';
 }
 // Mini-sparkline op de kaart in het overzicht: dezelfde onderliggende data
 // (a.prijsHistorie + huidige prijs) als de volle prijsverloop-grafiek in de
@@ -534,7 +541,7 @@ function toonResultaten(lijst) {
     var _slice=gesorteerd.slice((_pg-1)*_pp, _pg*_pp);
     var _cardsHtml = _slice.map((a, _i) => `
     <div class="auto-card" onclick="openDetail('${a.id}')">
-      <div class="auto-foto">
+      <div class="auto-foto" data-kl="${CarkijkerCore.carrosserieKlasse(a)}">
         <button class="fav-btn${_favs.has(a.id)?' fav-actief':''}" data-fav="${a.id}" onclick="toggleFav(event,'${a.id}')" title="Fav">${_favs.has(a.id)?'♥':'♡'}</button>
         <button class="vgl-btn${_vgl.includes(a.id)?' vgl-actief':''}" data-vgl="${a.id}" onclick="toggleVergelijk(event,'${a.id}')" title="Vergelijk">⊕</button>
         ${(()=>{window._vglData[a.id]=a;return '';})()}${(()=>{var _d=isDealer(a);return _d===true?'<span class="dealer-badge">DEALER</span>':_d===false?'<span class="particulier-badge">PRIVÉ</span>':''})()}
@@ -542,7 +549,7 @@ function toonResultaten(lijst) {
           var oud=a.prijsHistorie[a.prijsHistorie.length-1].prijs;
           return '<span class="prijs-daling">↘ was €'+Number(oud).toLocaleString('nl-NL')+'</span>';
         }return '';})()}
-        ${!a.imgSrc ? _fotoLeegHtml() : '<img alt="'+escHtml(a.titel||'')+'" referrerpolicy="no-referrer" loading="'+(_i<6?'eager':'lazy')+'"'+(_i===0?' fetchpriority="high"':'')+' onload="if(!this.naturalWidth){this.closest(\'.auto-foto\').insertAdjacentHTML(\'beforeend\',_fotoLeegHtml());this.remove();}" src="'+((()=>{if(a.imgSrc.startsWith('/data/'))return a.imgSrc;let s=a.imgSrc.startsWith('//')?'https:'+a.imgSrc:a.imgSrc;
+        ${!a.imgSrc ? _fotoLeegHtml(CarkijkerCore.carrosserieKlasse(a)) : '<img alt="'+escHtml(a.titel||'')+'" referrerpolicy="no-referrer" loading="'+(_i<6?'eager':'lazy')+'"'+(_i===0?' fetchpriority="high"':'')+' onload="if(!this.naturalWidth){this.closest(\'.auto-foto\').insertAdjacentHTML(\'beforeend\',_fotoLeegHtml(this.closest(\'.auto-foto\').dataset.kl));this.remove();}" src="'+((()=>{if(a.imgSrc.startsWith('/data/'))return a.imgSrc;let s=a.imgSrc.startsWith('//')?'https:'+a.imgSrc:a.imgSrc;
                   // Host expliciet parsen i.p.v. een kale substring-check op de hele URL --
                   // een Gaspedaal-URL bevat zelf al een geneste "source="-parameter naar een
                   // ander domein, dus een substring-match op "marktplaats.com" zou daar in
@@ -576,7 +583,7 @@ function toonResultaten(lijst) {
                     if(_mp!==s)return _mp;
                     return 'https://images.weserv.nl/'+String.fromCharCode(63)+'url='+s.replace(/^https:[/][/]/,'')+'&w=800&q=82';
                   }
-                  return s.replace(/\/\d+x\d+\.webp$/,'/800x600.webp');})())+'" alt="'+escHtml(a.titel)+'" onerror="this.onerror=null;this.closest(\'.auto-foto\').insertAdjacentHTML(\'beforeend\',_fotoLeegHtml());this.remove();" />'}
+                  return s.replace(/\/\d+x\d+\.webp$/,'/800x600.webp');})())+'" alt="'+escHtml(a.titel)+'" onerror="this.onerror=null;this.closest(\'.auto-foto\').insertAdjacentHTML(\'beforeend\',_fotoLeegHtml(this.closest(\'.auto-foto\').dataset.kl));this.remove();" />'}
         ${/* NIEUW hoort "vandaag voor het eerst gescraped" te betekenen, niet "vandaag
            nogmaals gezien" -- a.bijgewerkt wordt bij ELKE run voor elke nog actieve
            advertentie op vandaag gezet (ook al stond hij er al weken), dus stond dit
