@@ -344,6 +344,12 @@
     .auto-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.32s ease; }
     .auto-foto-leeg { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--subtekst); background: var(--grijs); }
     .auto-foto-leeg span { font-size: 11.5px; }
+    /* Fallback-illustratie (klei-render per carrosserietype) over het icoon heen;
+       het icoon blijft eronder staan als de illustratie niet laadt. */
+    .auto-foto-illu { position: relative; }
+    .auto-foto-illu .illu-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #f0f0eb; }
+    .auto-foto-illu .illu-label { display: none; position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.88); color: var(--subtekst); font-size: 11px; line-height: 1.4; letter-spacing: .01em; }
+    .auto-foto-illu.heeft-illu .illu-label { display: block; }
     .auto-card:hover .auto-foto img { transform: scale(1.05); }
 
     .merk-stat-card{background:var(--kaart);border-radius:10px;padding:.9rem 1rem;border:1px solid #e5e7eb;}
