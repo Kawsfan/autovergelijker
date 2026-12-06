@@ -154,7 +154,7 @@ const OCC_STYLE =
   // Dealscore-pil + tap-toggle tooltip -- zelfde CSS als index.html (.auto-deal-pill).
   '.auto-deal-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;position:relative;cursor:help;border:none;font:inherit}' +
   '.auto-deal-pill::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;background:#1a1a2e;color:#fff;font-size:11px;font-weight:500;line-height:1.45;padding:8px 10px;border-radius:6px;white-space:normal;width:190px;max-width:60vw;text-align:left;z-index:20;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.22);opacity:0;transition:opacity .15s}' +
-  '.auto-deal-pill:hover::after,.auto-deal-pill.tip-open::after{opacity:1}' +
+  '.auto-deal-pill:hover::after,.auto-deal-pill.tip-open::after{opacity:1}.auto-deal-pill{white-space:nowrap;flex-shrink:0}.auto-check-row{margin-top:2px}.auto-check-pill{background:#fef3c7;color:#92400e;font-size:11px}.auto-check-pill::after{left:0;right:auto}' +
   '.ds-meter{display:inline-flex;align-items:center;gap:6px;background:none;padding:0;border-radius:0}.ds-lbl{font-size:10px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.04em}.ds-bar{display:inline-block;width:44px;height:5px;border-radius:3px;background:#e8e8e3;overflow:hidden}.ds-bar>span{display:block;height:100%;border-radius:3px}.ds-num{font-size:13px;font-weight:800;min-width:18px;text-align:right}@media(max-width:640px){.ds-lbl{display:none}}';
 
 const MERKEN_DISPLAY = {
@@ -240,8 +240,10 @@ function renderAutoCard(a, fallbackTitel) {
   // zet verdachtGoedkoop al op het listing-object zelf, dus puur renderwerk
   // hier) -- ook hier belangrijk, want bezoekers vanuit Google komen vaak
   // hier als eerste binnen, niet via de homepage.
+  // Eigen regel boven de footer: als derde item naast bron en dealscore brak
+  // het label op smalle kaarten over twee regels en werd de bron afgekapt.
   const verdachtPill = a.verdachtGoedkoop
-    ? '<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">⚠ Extra check</button>'
+    ? '<div class="auto-check-row"><button type="button" class="auto-deal-pill auto-check-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken.">⚠ Extra check</button></div>'
     : '';
   return '<a href="' + escHtml(outUrl(a.url, a.bron)) + '" target="_blank" rel="noopener noreferrer" class="auto-card" itemscope itemtype="https://schema.org/Car"' +
     ' data-out data-bron="' + escHtml(a.bron || '') + '" data-merk="' + escHtml(a.merk || '') + '" data-prijs="' + (a.prijs || '') + '">' +
@@ -252,7 +254,8 @@ function renderAutoCard(a, fallbackTitel) {
     '<h3 itemprop="name">' + escHtml(titel) + '</h3>' +
     '<div class="auto-prijs-groot" itemprop="offers" itemscope itemtype="https://schema.org/Offer"><span itemprop="price" content="' + (a.prijs || '') + '">' + (a.prijs ? '&euro; ' + fmt(a.prijs) : 'Prijs op aanvraag') + '</span><meta itemprop="priceCurrency" content="EUR">' + prijsOudHtml + '</div>' +
     '<div class="auto-specs-row">' + specs + '</div>' +
-    (a.bron || dealPill || verdachtPill ? '<div class="auto-card-footer"><span class="auto-bron-tag">' + bronLabel + '</span>' + dealPill + verdachtPill + '</div>' : '') +
+    verdachtPill +
+    (a.bron || dealPill ? '<div class="auto-card-footer"><span class="auto-bron-tag">' + bronLabel + '</span>' + dealPill + '</div>' : '') +
     '</div></a>';
 }
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
@@ -624,6 +627,7 @@ const MERK_INTRO = {
       (afschrijving ? ' Op basis van vergelijkbare advertenties (gecorrigeerd voor bouwjaar en kilometerstand) verliest een ' + merkName + (modelName?' '+modelName:'') + ' gemiddeld ongeveer &euro; ' + fmt(afschrijving.afschrijvingJaar) + ' per jaar en &euro; ' + fmt(afschrijving.afschrijvingKm) + ' bij een verdubbeling van de kilometerstand.' : '') +
       '</p>' +
       '<p style="margin-top:.5rem"><a href="/" style="color:#d14413;font-size:.875rem">Bekijk alle '+merkName+' occasions met filters &rarr;</a>' +
+      ((CHINA_HUB_ACTIEF && CHINA_MERK_SLUGS.has(merkSlug)) ? ' &nbsp;&middot;&nbsp; <a href="/occasions/'+CHINA_HUB_SLUG+'/" style="color:#d14413;font-size:.875rem">Vergelijk met andere Chinese EV-merken &rarr;</a>' : '') +
       ' &nbsp;&middot;&nbsp; <a href="'+marktHref+'"'+marktRel+' style="color:#d14413;font-size:.875rem">'+(modelSlug?'Volledige marktanalyse'+(trend?' (prijstrend en afschrijving)':''):'Marktanalyse (prijstrend, regiovergelijking en meer)')+' &rarr;</a></p>' +
       '</section>'
     : '';
@@ -682,6 +686,7 @@ const MERK_INTRO = {
     '  <p class="subtitle">'+filtered.length+' tweedehands '+merkName+(modelName?' '+modelName:'')+' occasions, dagelijks bijgewerkt van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader</p>\n' +
     '  '+statsHtml+'\n' +
     (merkLinks?'  <h2 style="font-size:.95rem;font-weight:700;color:#1a1a2e;margin-bottom:.5rem">Occasions per merk</h2>\n  <div class="model-nav">'+merkLinks+'</div>\n':'') +
+    ((!merkSlug && CHINA_HUB_ACTIEF) ? '  <p style="margin:-.25rem 0 1rem;font-size:.875rem"><a href="/occasions/'+CHINA_HUB_SLUG+'/" style="color:#d14413">Tweedehands Chinese elektrische auto\'s: BYD, MG, Xpeng en meer &rarr;</a></p>\n' : '') +
     (stedenLinks?'  <h2 style="font-size:.95rem;font-weight:700;color:#1a1a2e;margin-bottom:.5rem">Occasions per stad</h2>\n  <div class="model-nav">'+stedenLinks+'</div>\n':'') +
     (modelLinks?'  <div class="model-nav">'+modelLinks+'</div>\n':'') +
     ((!merkSlug) ? '  <section style="background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:1.25rem 1.5rem;margin-bottom:1.25rem">' +'<h2 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;color:#1a1a2e">Tweedehands auto kopen in Nederland</h2>' +'<p style="font-size:.875rem;color:#444;line-height:1.6">Carkijker toont dagelijks bijgewerkte occasions van <strong>Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader</strong> op &eacute;&eacute;n plek. Vergelijk '+listings.length+' tweedehands auto&rsquo;s op prijs, km-stand en merk. Klik op een merk om het volledige aanbod te zien, of ga terug naar de <a href="/" style="color:#d14413">live zoekmachine</a> voor uitgebreide filters.</p>' +'</section>\n' : '') +'  <div class="auto-grid" id="aanbod">'+(cards||'<p class="empty">Geen occasions gevonden voor deze combinatie. Probeer een andere merk- of modelcombinatie, of bekijk het <a href="/occasions/" style="color:#d14413">volledige aanbod</a>.</p>')+'</div>\n' +
@@ -704,6 +709,150 @@ const STEDEN = {
   "arnhem":     { naam: "Arnhem",     regio: "Gelderland",    tekst: "Let bij occasions op de APK-datum en vraag altijd naar het onderhoudsboekje." },
   "haarlem":    { naam: "Haarlem",    regio: "Noord-Holland", tekst: "Rijd je vaak naar Amsterdam, check dan met het kenteken op milieuzones.nl of de auto daar de milieuzone in mag." }
 };
+
+// ── Verzamelpagina Chinese elektrische merken (/occasions/chinese-elektrische-autos/) ──
+// Elk Chinees merk apart heeft te weinig aanbod voor een sterke pagina; samen
+// wel. Tekst: Elena (dec 2026). Garantietermijnen gelden bij nieuwkoop en zijn
+// nagekeken bij ANWB, Autozine, EV Specialisten en xpeng.com (dec 2026); jaarlijks
+// opnieuw controleren. Polestar hoort er bewust niet bij (Zweeds merk).
+const CHINA_HUB_SLUG = 'chinese-elektrische-autos';
+const CHINA_MERKEN = [
+  { merk: 'MG',        garantie: '7 jaar / 150.000 km', achter: 'SAIC' },
+  { merk: 'BYD',       garantie: '8 jaar / 250.000 km', achter: 'BYD, maakt zelf zijn accu\'s' },
+  { merk: 'Lynk & Co', garantie: '8 jaar / 120.000 km', achter: 'Geely' },
+  { merk: 'Zeekr',     garantie: 'navragen bij importeur', achter: 'Geely' },
+  { merk: 'Xpeng',     garantie: '8 jaar / 160.000 km', achter: 'Xpeng, met Emil Frey als partner in NL' },
+  { merk: 'Leapmotor', garantie: '8 jaar / 160.000 km, minimaal 80% capaciteit', achter: 'Leapmotor, in Europa verkocht via Stellantis' },
+  { merk: 'Omoda',     garantie: '8 jaar / 160.000 km', achter: 'Chery' },
+  { merk: 'Jaecoo',    garantie: '8 jaar / 160.000 km', achter: 'Chery' },
+];
+const CHINA_MERK_SLUGS = new Set(CHINA_MERKEN.map(function(m){ return slugifyMerk(m.merk.toLowerCase()); }));
+const CHINA_HUB_MIN = 10; // onder dit totaal geen verzamelpagina
+let CHINA_HUB_ACTIEF = false; // gezet in main(), vóór de merk-/overzichtspagina's linken
+
+function chinaHubListings(listings) {
+  const namen = new Set(CHINA_MERKEN.map(function(m){ return m.merk; }));
+  // Bouwjaar 2018+: MG bestond ook als Brits merk (MGB, MGF, TF), en die klassiekers
+  // horen niet bij Chinese EV's. Advertenties zonder bouwjaar vallen ook af.
+  return listings.filter(function(l){ return namen.has(l.merk) && l.prijs && l.jaar >= 2018; });
+}
+
+function buildChineseEvPage(listings, merkPaginas, marktPaginas) {
+  const alle = chinaHubListings(listings);
+  const mediaan = function(arr){ arr = arr.filter(function(x){ return x != null; }).sort(function(a,b){ return a-b; }); return arr.length ? arr[Math.floor(arr.length/2)] : null; };
+  const perMerk = {};
+  CHINA_MERKEN.forEach(function(m){ perMerk[m.merk] = alle.filter(function(l){ return l.merk === m.merk; }); });
+  const topModellen = function(lijst, n) {
+    const t = {}; lijst.forEach(function(l){ if (l.model) t[l.model] = (t[l.model]||0) + 1; });
+    return Object.entries(t).sort(function(a,b){ return b[1]-a[1]; }).slice(0, n).map(function(e){ return e[0]; });
+  };
+  const opsomming = function(arr){ return arr.length <= 1 ? (arr[0]||'') : arr.slice(0,-1).join(', ') + ' en ' + arr[arr.length-1]; };
+  const nuJaar = new Date().getFullYear();
+  const mg = perMerk['MG'], byd = perMerk['BYD'], leap = perMerk['Leapmotor'];
+  const mgJaar = mediaan(mg.map(function(l){ return l.jaar; })), mgKm = mediaan(mg.map(function(l){ return l.km; }));
+  const bydJaar = mediaan(byd.map(function(l){ return l.jaar; })), bydKm = mediaan(byd.map(function(l){ return l.km; }));
+  const minPrijs = alle.reduce(function(m, l){ return (!m || l.prijs < m) ? l.prijs : m; }, 0);
+  const merkLink = function(naam) {
+    const slug = slugifyMerk(naam.toLowerCase());
+    return merkPaginas.has(slug) ? '<a href="/occasions/' + slug + '/">' + escHtml(naam) + '</a>' : escHtml(naam);
+  };
+  const marktLink = function(merk, model, label) {
+    return (marktPaginas[merk] && marktPaginas[merk].has(model)) ? '<a href="/marktanalyse/' + merk + '/' + model + '/">' + label + '</a>' : label;
+  };
+
+  // Intro: alleen de zinnen waar de data van vandaag echt achter staat.
+  const intro = ['Op Carkijker staan nu ' + fmt(alle.length) + ' occasions van Chinese automerken, verzameld van Marktplaats, AutoScout24, Gaspedaal en drie andere sites.'];
+  if (byd.length >= 20 && bydJaar >= nuJaar - 1 && bydKm != null && bydKm < 15000)
+    intro.push('BYD-occasions zijn meestal bijna nieuw: de helft is uit ' + bydJaar + ' en heeft minder dan ' + fmt(Math.ceil(bydKm / 1000) * 1000) + ' km gereden.');
+  if (mg.length >= 50 && mgJaar && mgKm != null) {
+    intro.push('Alleen MG heeft al een echte tweedehandsmarkt, met auto\'s die doorgaans ' + Math.max(1, nuJaar - mgJaar) + ' jaar oud zijn en rond de ' + fmt(Math.round(mgKm / 5000) * 5000) + ' km hebben gereden.');
+    intro.push('Wie een Chinese EV met wat jaren erop zoekt, komt dus vooral bij MG uit.');
+  }
+
+  const rijen = CHINA_MERKEN.filter(function(m){ return perMerk[m.merk].length; }).map(function(m) {
+    const lijst = perMerk[m.merk];
+    return '<tr><td>' + merkLink(m.merk) + '</td><td>' + fmt(lijst.length) + '</td><td>' + (lijst.length ? '&euro; ' + fmt(mediaan(lijst.map(function(l){ return l.prijs; }))) : '&ndash;') + '</td><td>' + m.garantie + '</td><td>' + m.achter + '</td></tr>';
+  }).join('');
+
+  const mgModellen = topModellen(mg, 3), bydModellen = topModellen(byd, 2);
+  const leapMin = leap.length ? leap.reduce(function(m, l){ return (!m || l.prijs < m) ? l.prijs : m; }, 0) : 0;
+  const merkAlineas = [
+    mg.length ? '<p><strong>MG</strong> heeft het grootste aanbod' + (mgModellen.length ? ', vooral de ' + opsomming(mgModellen) : '') + '. Op een MG uit 2022 loopt de fabrieksgarantie van 7 jaar nog tot 2029.</p>' : '',
+    byd.length ? '<p><strong>BYD</strong> maakt zijn eigen LFP-accu, de Blade. Dat type accu verdraagt volladen beter dan de NMC-accu\'s in de meeste andere EV\'s.' + (bydModellen.length === 2 ? ' De ' + bydModellen[0] + ' en de ' + bydModellen[1] + ' staan het vaakst te koop, vaak als demo- of voorraadauto.' : '') + '</p>' : '',
+    '<p><strong>Xpeng</strong> en <strong>Zeekr</strong> zijn duurder en hebben nog weinig occasions. Omdat er weinig servicepunten zijn, telt een onderhoudshistorie bij een erkende partner bij deze merken extra zwaar.</p>',
+    leap.length ? '<p><strong>Leapmotor</strong> is het goedkoopst: de T03 is een kleine stadsauto' + (leapMin ? ', nu te koop vanaf &euro; ' + fmt(leapMin) : '') + ', meestal met bijna geen kilometers.</p>' : '',
+  ].join('');
+
+  const checklist = [
+    ['Accurapport (SOH).', 'De State of Health laat zien hoeveel accucapaciteit er nog over is. Bij een auto van drie jaar oud is meer dan 90% normaal; ligt het lager, dan hoort dat terug te komen in de prijs. Veel verkopers zetten de SOH al in de titel van de advertentie.'],
+    ['Garantie.', 'De meeste Chinese merken geven 7 tot 8 jaar garantie op de accu, en die garantie gaat over op de volgende eigenaar. Op de rest van de auto is de garantie vaak korter, bij Lynk &amp; Co bijvoorbeeld 4 jaar.'],
+    ['App en software.', 'Laden, voorverwarmen en updates regel je bij deze merken via een app. Vraag of het account op jouw naam kan, en of de auto de nieuwste software heeft.'],
+    ['Servicepartner.', 'Jonge merken hebben in Nederland nog weinig dealers. Zoek voor je koopt op waar de dichtstbijzijnde zit, zeker als je buiten de Randstad woont.'],
+    ['Nieuwprijs.', 'Sinds eind 2024 betaal je in de EU extra invoerheffing op elektrische auto\'s die in China gebouwd zijn. Daardoor zijn nieuwe exemplaren niet goedkoper geworden, en blijven ook jonge occasions duur. Reken bij een demo-auto uit hoeveel je echt onder de nieuwprijs zit.'],
+  ].map(function(p){ return '<li><strong>' + p[0] + '</strong> ' + p[1] + '</li>'; }).join('');
+
+  const faq = [
+    { q: 'Zijn Chinese elektrische auto\'s betrouwbaar?', a: 'Over de lange termijn is nog weinig bekend: de meeste merken zijn pas sinds 2022 in Nederland te koop. MG is hier het langst en heeft het grootste tweedehandsaanbod. De garantie van 7 tot 8 jaar dekt het duurste onderdeel, de accu, en gaat over op de volgende eigenaar.' },
+    { q: 'Welke Chinese EV is als occasion het goedkoopst?', a: 'Dat zijn nu de Leapmotor T03 en oudere MG ZS EV\'s.' + (minPrijs ? ' De goedkoopste Chinese EV op Carkijker kost nu &euro; ' + fmt(minPrijs) + '.' : '') },
+    { q: 'Hoe snel schrijft een Chinese EV af?', a: 'Op de marktanalysepagina per model zie je hoe de vraagprijs daalt naarmate een auto ouder wordt en meer kilometers heeft. Dat wordt berekend uit het aanbod van dat moment, bijvoorbeeld voor de ' + marktLink('mg', 'zs', 'MG ZS') + ' en de ' + marktLink('byd', 'seal', 'BYD Seal') + '.' },
+    { q: 'Wat is het verschil tussen BYD en MG?', a: 'MG, onderdeel van SAIC, heeft meer occasions en lagere prijzen. BYD maakt zelf zijn accu\'s en verkoopt vooral nieuwere auto\'s, met een langere accugarantie: 8 jaar of 250.000 km, tegen 7 jaar of 150.000 km bij MG.' },
+  ];
+  const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq.map(function(f){
+    return { '@type': 'Question', 'name': f.q, 'acceptedAnswer': { '@type': 'Answer', 'text': f.a.replace(/<[^>]+>/g, '').replace(/&euro;/g, 'EUR').replace(/&amp;/g, '&') } };
+  }) };
+
+  // Kaarten: per merk om de beurt de beste dealscore, zodat niet alleen MG en BYD in beeld komen.
+  const rijenPerMerk = CHINA_MERKEN.map(function(m){ return perMerk[m.merk].slice().sort(function(a,b){ return (b.dealScore||0) - (a.dealScore||0); }); });
+  const kaarten = [];
+  for (let i = 0; kaarten.length < 24 && rijenPerMerk.some(function(r){ return r.length > i; }); i++)
+    rijenPerMerk.forEach(function(r){ if (r[i] && kaarten.length < 24) kaarten.push(r[i]); });
+
+  const canonical = SITE_ORIGIN + '/occasions/' + CHINA_HUB_SLUG + '/';
+  const titel = 'Tweedehands Chinese elektrische auto kopen: ' + fmt(alle.length) + ' occasions | Carkijker';
+  const schema = { '@context': 'https://schema.org', '@type': 'ItemList', 'name': titel, 'numberOfItems': alle.length,
+    'itemListElement': kaarten.slice(0, 12).map(function(a, i){
+      const item = { '@type': 'Car', 'name': a.titel || a.merk, 'brand': merkBrandSchema(slugifyMerk((a.merk||'').toLowerCase()), a.merk),
+        'offers': { '@type': 'Offer', 'price': a.prijs, 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock' } };
+      if (a.url) item.offers.url = a.url;
+      return { '@type': 'ListItem', position: i + 1, item: item };
+    }) };
+  const bcSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Carkijker', item: SITE_ORIGIN + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Occasions', item: SITE_ORIGIN + '/occasions/' },
+    { '@type': 'ListItem', position: 3, name: 'Chinese elektrische auto\'s', item: canonical },
+  ] };
+  const hubStijl = '.hub-tabel{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:.85rem;margin:.5rem 0 .75rem;box-shadow:0 1px 4px rgba(0,0,0,.06)}' +
+    '.hub-tabel th{background:#f5f5f0;text-align:left;font-weight:600;color:#555;padding:.55rem .7rem;font-size:.78rem}.hub-tabel td{padding:.55rem .7rem;border-top:1px solid #f0f0eb;vertical-align:top}' +
+    '.hub-tabel a,.hub-tekst a{color:#d14413}.hub-scroll{overflow-x:auto}.hub-tekst p{font-size:.9rem;color:#444;line-height:1.6;margin-bottom:.6rem}' +
+    '.hub-tekst h2{font-size:1.05rem;color:#1a1a2e;margin:1.5rem 0 .5rem}.hub-tekst ol{padding-left:1.2rem;font-size:.9rem;color:#444;line-height:1.6}.hub-tekst li{margin-bottom:.45rem}' +
+    '.hub-faq h3{font-size:.92rem;color:#1a1a2e;margin:.9rem 0 .2rem}';
+
+  return '<!DOCTYPE html>\n<html lang="nl">\n<head>\n' +
+    '  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+    '  ' + GA_SNIPPET + '\n  ' + OUT_TRACK_SNIPPET + '\n  ' + FOTO_FOUT_SCRIPT + '\n  ' + DEAL_TIP_SCRIPT + '\n' +
+    '  <title>' + titel + '</title>\n' +
+    '  <meta name="description" content="' + fmt(alle.length) + ' tweedehands EV\'s van BYD, MG, Xpeng, Zeekr, Leapmotor, Lynk &amp; Co en Omoda. Met prijzen, accugarantie per merk en waar je op let bij een Chinese EV.">\n' +
+    '  <link rel="canonical" href="' + canonical + '">\n' +
+    '  <script type="application/ld+json">' + safeJsonLd(schema) + '<\/script>\n' +
+    '  <script type="application/ld+json">' + safeJsonLd(bcSchema) + '<\/script>\n' +
+    '  <script type="application/ld+json">' + safeJsonLd(faqSchema) + '<\/script>\n' +
+    '  <style>' + OCC_STYLE + hubStijl + '<\/style>\n' +
+    '</head>\n<body>\n' +
+    '  <nav><a href="/" class="logo">Car<span>kijker</span></a><a href="/occasions/">Occasions</a><a href="/occasions/' + CHINA_HUB_SLUG + '/">Chinese EV\'s</a></nav>\n' +
+    '  <div class="container hub-tekst">\n' +
+    '  <h1>Tweedehands Chinese elektrische auto\'s</h1>\n' +
+    '  <p>' + intro.join(' ') + '</p>\n' +
+    '  <h2>Aanbod en garantie per merk</h2>\n' +
+    '  <div class="hub-scroll"><table class="hub-tabel"><thead><tr><th>Merk</th><th>Aanbod</th><th>Mediaanprijs</th><th>Accugarantie (nieuw)</th><th>Achter het merk</th></tr></thead><tbody>' + rijen + '</tbody></table></div>\n' +
+    '  <p>Polestar staat niet in deze lijst. Veel Polestars worden in China gebouwd en het merk is van Geely, maar het is een Zweeds merk.</p>\n' +
+    '  ' + merkAlineas + '\n' +
+    '  <h2 id="aanbod">Actueel aanbod</h2>\n' +
+    '  <div class="auto-grid">' + kaarten.map(function(a){ return renderAutoCard(a, a.merk); }).join('') + '</div>\n' +
+    '  <h2>Waar je op let bij een tweedehands Chinese EV</h2>\n  <ol>' + checklist + '</ol>\n' +
+    '  <section class="hub-faq"><h2>Veelgestelde vragen</h2>' + faq.map(function(f){ return '<h3>' + f.q + '</h3><p>' + f.a + '</p>'; }).join('') + '</section>\n' +
+    '  <a href="/" class="back-link">&larr; Terug naar live zoeken</a>\n' +
+    '  </div>\n</body>\n</html>';
+}
 
 // Aandeel elektrisch/hybride en diesel in een set advertenties. De bronnen
 // schrijven brandstof op een handvol manieren ("Elektrisch", "Elektriciteit",
@@ -915,7 +1064,7 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
     '.auto-bron-tag{font-size:11px;font-weight:500;color:#8a8a85;letter-spacing:.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
     '.auto-deal-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;position:relative;cursor:help;border:none;font:inherit}'+
     '.auto-deal-pill::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;background:#1a1a2e;color:#fff;font-size:11px;font-weight:500;line-height:1.45;padding:8px 10px;border-radius:6px;white-space:normal;width:190px;max-width:60vw;text-align:left;z-index:20;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.22);opacity:0;transition:opacity .15s}'+
-    '.auto-deal-pill:hover::after,.auto-deal-pill.tip-open::after{opacity:1}'+
+    '.auto-deal-pill:hover::after,.auto-deal-pill.tip-open::after{opacity:1}.auto-deal-pill{white-space:nowrap;flex-shrink:0}.auto-check-row{margin-top:2px}.auto-check-pill{background:#fef3c7;color:#92400e;font-size:11px}.auto-check-pill::after{left:0;right:auto}'+
     '.ds-meter{display:inline-flex;align-items:center;gap:6px;background:none;padding:0;border-radius:0}.ds-lbl{font-size:10px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.04em}.ds-bar{display:inline-block;width:44px;height:5px;border-radius:3px;background:#e8e8e3;overflow:hidden}.ds-bar>span{display:block;height:100%;border-radius:3px}.ds-num{font-size:13px;font-weight:800;min-width:18px;text-align:right}@media(max-width:640px){.ds-lbl{display:none}}'+
     // FAQ + andere-steden secties -- zelfde kaartstijl (wit blok, afgeronde
     // hoeken, subtiele schaduw) als .geo-blok/.stat-card hierboven, voor
@@ -1293,6 +1442,7 @@ function main() {
   for (var _m in landMerkTellingen) landMerkAandeel[_m] = landMerkTellingen[_m] / landelijkeAutos.length;
   const landelijkeStats = { gem: landGem, merkAandeel: landMerkAandeel, brandstof: brandstofAandelen(landelijkeAutos) };
 
+  CHINA_HUB_ACTIEF = chinaHubListings(listings).length >= CHINA_HUB_MIN;
   fs.writeFileSync(path.join(OUT_DIR, 'index.html'), buildPage({ merkSlug: null, modelSlug: null, filtered: listings, listings: listings }), 'utf-8');
   pageCount++; console.log('  [OK] /occasions/');
 
@@ -1455,6 +1605,17 @@ function main() {
     pageCount++;
     console.log('  [OK] /occasions/'+stadSlug+'/ ('+filtered.length+')');
     validTopDirs.add(stadSlug);
+  }
+
+  // Verzamelpagina Chinese elektrische merken (na de merkpagina's: linkt alleen
+  // naar merk- en marktanalysepagina's die deze run echt bestaan).
+  if (CHINA_HUB_ACTIEF) {
+    const hubDir = path.join(OUT_DIR, CHINA_HUB_SLUG);
+    fs.mkdirSync(hubDir, { recursive: true });
+    fs.writeFileSync(path.join(hubDir, 'index.html'), buildChineseEvPage(listings, validTopDirs, validMarktDirs), 'utf-8');
+    generatedStadUrls.push('occasions/' + CHINA_HUB_SLUG + '/');
+    validTopDirs.add(CHINA_HUB_SLUG);
+    pageCount++; console.log('  [OK] /occasions/' + CHINA_HUB_SLUG + '/ (' + chinaHubListings(listings).length + ')');
   }
 
   // Verweesde mappen opruimen: merk/model/stad-combinaties die niet meer aan de
