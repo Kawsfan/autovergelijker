@@ -600,10 +600,10 @@ function toonResultaten(lijst) {
           ${a.brandstof?'<span class="auto-spec-chip">'+a.brandstof+'</span>':''}
           ${a.transmissie?'<span class="auto-spec-chip">'+transLabel(a.transmissie)+'</span>':''}
         </div>
+          ${a.verdachtGoedkoop?'<div class="auto-check-row"><button type="button" class="auto-deal-pill auto-check-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken.">⚠ Extra check</button></div>':''}
         <div class="auto-card-footer">
           <span class="auto-bron-tag">${escHtml(a.bron||'—')}${(()=>{var _d=isDealer(a);return _d===true?' · dealer':_d===false?' · privé':'';})()}</span>
           ${(a.dealScore!=null&&a.dealScore>0)?'<button type="button" class="auto-deal-pill ds-meter" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur.">'+CarkijkerCore.dealScoreMeterHtml(a.dealScore)+'</button>':''}
-          ${a.verdachtGoedkoop?'<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">Extra check</button>':''}
         </div></div>
     </div>`);
     // Tier 2: één rustige, gereserveerde advertentieplek na de 8e kaart op

@@ -154,7 +154,7 @@ const OCC_STYLE =
   // Dealscore-pil + tap-toggle tooltip -- zelfde CSS als index.html (.auto-deal-pill).
   '.auto-deal-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;position:relative;cursor:help;border:none;font:inherit}' +
   '.auto-deal-pill::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;background:#1a1a2e;color:#fff;font-size:11px;font-weight:500;line-height:1.45;padding:8px 10px;border-radius:6px;white-space:normal;width:190px;max-width:60vw;text-align:left;z-index:20;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.22);opacity:0;transition:opacity .15s}' +
-  '.auto-deal-pill:hover::after,.auto-deal-pill.tip-open::after{opacity:1}' +
+  '.auto-deal-pill:hover::after,.auto-deal-pill.tip-open::after{opacity:1}.auto-deal-pill{white-space:nowrap;flex-shrink:0}.auto-check-row{margin-top:2px}.auto-check-pill{background:#fef3c7;color:#92400e;font-size:11px}.auto-check-pill::after{left:0;right:auto}' +
   '.ds-meter{display:inline-flex;align-items:center;gap:6px;background:none;padding:0;border-radius:0}.ds-lbl{font-size:10px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.04em}.ds-bar{display:inline-block;width:44px;height:5px;border-radius:3px;background:#e8e8e3;overflow:hidden}.ds-bar>span{display:block;height:100%;border-radius:3px}.ds-num{font-size:13px;font-weight:800;min-width:18px;text-align:right}@media(max-width:640px){.ds-lbl{display:none}}';
 
 const MERKEN_DISPLAY = {
@@ -240,8 +240,10 @@ function renderAutoCard(a, fallbackTitel) {
   // zet verdachtGoedkoop al op het listing-object zelf, dus puur renderwerk
   // hier) -- ook hier belangrijk, want bezoekers vanuit Google komen vaak
   // hier als eerste binnen, niet via de homepage.
+  // Eigen regel boven de footer: als derde item naast bron en dealscore brak
+  // het label op smalle kaarten over twee regels en werd de bron afgekapt.
   const verdachtPill = a.verdachtGoedkoop
-    ? '<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">⚠ Extra check</button>'
+    ? '<div class="auto-check-row"><button type="button" class="auto-deal-pill auto-check-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken.">⚠ Extra check</button></div>'
     : '';
   return '<a href="' + escHtml(outUrl(a.url, a.bron)) + '" target="_blank" rel="noopener noreferrer" class="auto-card" itemscope itemtype="https://schema.org/Car"' +
     ' data-out data-bron="' + escHtml(a.bron || '') + '" data-merk="' + escHtml(a.merk || '') + '" data-prijs="' + (a.prijs || '') + '">' +
@@ -252,7 +254,8 @@ function renderAutoCard(a, fallbackTitel) {
     '<h3 itemprop="name">' + escHtml(titel) + '</h3>' +
     '<div class="auto-prijs-groot" itemprop="offers" itemscope itemtype="https://schema.org/Offer"><span itemprop="price" content="' + (a.prijs || '') + '">' + (a.prijs ? '&euro; ' + fmt(a.prijs) : 'Prijs op aanvraag') + '</span><meta itemprop="priceCurrency" content="EUR">' + prijsOudHtml + '</div>' +
     '<div class="auto-specs-row">' + specs + '</div>' +
-    (a.bron || dealPill || verdachtPill ? '<div class="auto-card-footer"><span class="auto-bron-tag">' + bronLabel + '</span>' + dealPill + verdachtPill + '</div>' : '') +
+    verdachtPill +
+    (a.bron || dealPill ? '<div class="auto-card-footer"><span class="auto-bron-tag">' + bronLabel + '</span>' + dealPill + '</div>' : '') +
     '</div></a>';
 }
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
@@ -760,9 +763,9 @@ function buildChineseEvPage(listings, merkPaginas, marktPaginas) {
   // Intro: alleen de zinnen waar de data van vandaag echt achter staat.
   const intro = ['Op Carkijker staan nu ' + fmt(alle.length) + ' occasions van Chinese automerken, verzameld van Marktplaats, AutoScout24, Gaspedaal en drie andere sites.'];
   if (byd.length >= 20 && bydJaar >= nuJaar - 1 && bydKm != null && bydKm < 15000)
-    intro.push('Het meeste aanbod is bijna nieuw: de helft van de BYD\'s is uit ' + bydJaar + ' en heeft minder dan ' + fmt(Math.ceil(bydKm / 1000) * 1000) + ' km gereden.');
+    intro.push('BYD-occasions zijn meestal bijna nieuw: de helft is uit ' + bydJaar + ' en heeft minder dan ' + fmt(Math.ceil(bydKm / 1000) * 1000) + ' km gereden.');
   if (mg.length >= 50 && mgJaar && mgKm != null) {
-    intro.push('Alleen MG heeft al een echte tweedehandsmarkt, met auto\'s van gemiddeld ' + Math.max(1, nuJaar - mgJaar) + ' jaar oud en rond de ' + fmt(Math.round(mgKm / 5000) * 5000) + ' km.');
+    intro.push('Alleen MG heeft al een echte tweedehandsmarkt, met auto\'s die doorgaans ' + Math.max(1, nuJaar - mgJaar) + ' jaar oud zijn en rond de ' + fmt(Math.round(mgKm / 5000) * 5000) + ' km hebben gereden.');
     intro.push('Wie een Chinese EV met wat jaren erop zoekt, komt dus vooral bij MG uit.');
   }
 
@@ -1061,7 +1064,7 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
     '.auto-bron-tag{font-size:11px;font-weight:500;color:#8a8a85;letter-spacing:.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
     '.auto-deal-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;position:relative;cursor:help;border:none;font:inherit}'+
     '.auto-deal-pill::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;background:#1a1a2e;color:#fff;font-size:11px;font-weight:500;line-height:1.45;padding:8px 10px;border-radius:6px;white-space:normal;width:190px;max-width:60vw;text-align:left;z-index:20;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.22);opacity:0;transition:opacity .15s}'+
-    '.auto-deal-pill:hover::after,.auto-deal-pill.tip-open::after{opacity:1}'+
+    '.auto-deal-pill:hover::after,.auto-deal-pill.tip-open::after{opacity:1}.auto-deal-pill{white-space:nowrap;flex-shrink:0}.auto-check-row{margin-top:2px}.auto-check-pill{background:#fef3c7;color:#92400e;font-size:11px}.auto-check-pill::after{left:0;right:auto}'+
     '.ds-meter{display:inline-flex;align-items:center;gap:6px;background:none;padding:0;border-radius:0}.ds-lbl{font-size:10px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.04em}.ds-bar{display:inline-block;width:44px;height:5px;border-radius:3px;background:#e8e8e3;overflow:hidden}.ds-bar>span{display:block;height:100%;border-radius:3px}.ds-num{font-size:13px;font-weight:800;min-width:18px;text-align:right}@media(max-width:640px){.ds-lbl{display:none}}'+
     // FAQ + andere-steden secties -- zelfde kaartstijl (wit blok, afgeronde
     // hoeken, subtiele schaduw) als .geo-blok/.stat-card hierboven, voor

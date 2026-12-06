@@ -413,7 +413,11 @@
     .auto-spec-chip svg { flex-shrink: 0; }
     .auto-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px solid #f1f2f4; }
     .auto-bron-tag { font-size: 11px; font-weight: 500; color: #8a8a85; letter-spacing: .01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .auto-deal-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; position: relative; cursor: help; border: none; font: inherit; font-weight: 700; }
+    .auto-deal-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; position: relative; cursor: help; border: none; font: inherit; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    /* Extra check staat op een eigen regel boven de footer, zodat bron en dealscore op smalle kaarten niet breken. */
+    .auto-check-row { margin-top: 2px; }
+    .auto-check-pill { background: #fef3c7; color: #92400e; font-size: 11px; }
+    .auto-check-pill::after { left: 0; right: auto; }
     /* white-space:normal + vaste breedte i.p.v. nowrap: de tooltip-tekst is te lang voor
        één regel en liep op smalle (mobiele) kaarten potentieel over de viewportrand heen. */
     .auto-deal-pill::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); right: 0; background: #1a1a2e; color: white; font-size: 11px; font-weight: 500; line-height: 1.45; padding: 8px 10px; border-radius: 6px; white-space: normal; width: 190px; max-width: 60vw; text-align: left; z-index: 20; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.22); opacity: 0; transition: opacity 0.15s; }
