@@ -103,17 +103,25 @@ const HEADERS_ATR = {
 
 // ÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂ MARKTPLAATS ÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂ
 
-const MP_API_BASE = 'https://www.marktplaats.nl/lrp/api/search?l1CategoryId=91&numberOfResultsPerPage=100';
-const MP_OFFSETS = Array.from({length:10},(_,i)=>i*100);
-const MP_EV_BASE = 'https://www.marktplaats.nl/lrp/api/search?l1CategoryId=91&numberOfResultsPerPage=100&query=elektrisch';
-const MP_EV_OFFSETS = [0, 100, 200];
+// Paginagrootte: Marktplaats' lrp-API levert sinds eind november 2026 maximaal
+// 30 resultaten per verzoek, ook als je om 100 vraagt. De scraper vroeg 100 en
+// schoof offset dan 100 op, waardoor 70 van elke 100 posities ongezien bleven
+// (MP per run zakte van ~29k naar ~10k, zonder één HTTP-fout). Daarom vragen
+// we nu expliciet om MP_PAGINA en stappen we ook met MP_PAGINA door.
+const MP_PAGINA = 30;
+const mpOffsets = n => Array.from({ length: n }, (_, i) => i * MP_PAGINA);
+const MP_SEARCH = 'https://www.marktplaats.nl/lrp/api/search?l1CategoryId=91&numberOfResultsPerPage=' + MP_PAGINA + '&limit=' + MP_PAGINA;
+const MP_API_BASE = MP_SEARCH;
+const MP_OFFSETS = mpOffsets(34); // ~1.000 posities, het oude budget van de algemene query
+const MP_EV_BASE = MP_SEARCH + '&query=elektrisch';
+const MP_EV_OFFSETS = mpOffsets(10);
 
-const MP_TESLA_BASE = 'https://www.marktplaats.nl/lrp/api/search?l1CategoryId=91&numberOfResultsPerPage=100&query=tesla';
-const MP_TESLA_OFFSETS = [0, 100, 200, 300, 400];
-const MP_FORD_BASE = 'https://www.marktplaats.nl/lrp/api/search?l1CategoryId=91&numberOfResultsPerPage=100&query=ford+mach-e';
-const MP_FORD_OFFSETS = [0, 100, 200];
-const MP_FORD_EXPLORER_BASE = 'https://www.marktplaats.nl/lrp/api/search?l1CategoryId=91&numberOfResultsPerPage=100&query=ford+explorer+elektrisch';
-const MP_FORD_EXPLORER_OFFSETS = [0, 100];
+const MP_TESLA_BASE = MP_SEARCH + '&query=tesla';
+const MP_TESLA_OFFSETS = mpOffsets(17);
+const MP_FORD_BASE = MP_SEARCH + '&query=ford+mach-e';
+const MP_FORD_OFFSETS = mpOffsets(10);
+const MP_FORD_EXPLORER_BASE = MP_SEARCH + '&query=ford+explorer+elektrisch';
+const MP_FORD_EXPLORER_OFFSETS = mpOffsets(7);
 // Merk-specifieke Marktplaats-queries: elke entry een eigen, onafhankelijke
 // zoekopdracht (dus met een eigen ~1.000-resultaten-budget bij Marktplaats'
 // zoek-API -- zie MP_OFFSETS hierboven, die budget zit voor de algemene
@@ -139,7 +147,9 @@ const MP_FORD_EXPLORER_OFFSETS = [0, 100];
 //   afhankelijk waren van de algemene query -- die al aan de eigen
 //   1.000-resultatenlimiet van Marktplaats vastzit. Dit was de belangrijkste
 //   hefboom om het totale aanbod voorbij het toenmalige plafond te krijgen.
-const MP_VOLLE_DIEPTE = Array.from({length:10},(_,i)=>i*100);
+// Dec 2026: 20 pagina's van MP_PAGINA = 600 posities per merk. Kleine merken
+// stoppen eerder zodra een pagina leeg terugkomt (zie mpPagina's).
+const MP_VOLLE_DIEPTE = mpOffsets(20);
 const MP_MERK_QUERIES = [
   { naam: 'Jeep', query: 'jeep' },
   { naam: 'Alfa Romeo', query: 'alfa+romeo' },
@@ -178,130 +188,72 @@ const MP_MERK_QUERIES = [
   // Algemeen Ford (Focus/Fiesta/Puma/Kuga e.d.) -- MP_FORD_BASE hierboven is
   // specifiek de Mach-E-EV-query, dekt de rest van het merk niet.
   { naam: 'Ford', query: 'ford' },
+  // Dec 2026: merken die tot nu toe nergens een eigen query hadden en dus
+  // alleen toevallig via de algemene query binnenkwamen (Xpeng: 0 op carkijker,
+  // terwijl Marktplaats er 9 en AutoScout24 er 46 had). Citroën stond er
+  // ook niet in; de meeste titels schrijven het zonder trema.
+  { naam: 'Citroën', query: 'citroen' },
+  { naam: 'Xpeng', query: 'xpeng' },
+  { naam: 'Zeekr', query: 'zeekr' },
+  { naam: 'Lynk & Co', query: 'lynk+co' },
+  { naam: 'Leapmotor', query: 'leapmotor' },
+  { naam: 'NIO', query: 'nio' },
+  { naam: 'Omoda', query: 'omoda' },
+  { naam: 'Jaecoo', query: 'jaecoo' },
+  { naam: 'Genesis', query: 'genesis' },
 ];
+
+// Telt per run hoeveel listings Marktplaats maximaal in één verzoek teruggaf.
+// check-scrape-health.js slaat alarm als dat onder MP_PAGINA zakt: dan heeft
+// Marktplaats de paginagrootte opnieuw verkleind en slaan we stilletjes
+// resultaten over (precies wat in nov 2026 gebeurde).
+const mpStats = { gevraagdPerPagina: MP_PAGINA, maxPerPagina: 0, verzoeken: 0, ruw: 0 };
+
+// Haalt de pagina's van één Marktplaats-zoekopdracht op. Stopt vroeg zodra een
+// pagina minder dan een halve pagina oplevert: dan is de zoekopdracht op.
+async function mpPaginas(base, offsets, label, pauze, gezien, all) {
+  for (let i = 0; i < offsets.length; i++) {
+    const naam = label + ' p' + (i + 1);
+    let ruw = MP_PAGINA;
+    try {
+      const res = await fetchWithRetry(base + '&offset=' + offsets[i], { headers: HEADERS_MP });
+      if (!res.ok) { console.log(naam + ': HTTP ' + res.status); await sleep(pauze); continue; }
+      const json = await res.json();
+      const items = json.listings || [];
+      ruw = items.length;
+      mpStats.verzoeken++;
+      mpStats.ruw += ruw;
+      if (ruw > mpStats.maxPerPagina) mpStats.maxPerPagina = ruw;
+      const found = parseerMPItems(items, gezien);
+      all.push(...found);
+      console.log(naam + ': ' + found.length + ' nieuw van ' + ruw + ' (totaal MP ' + all.length + ')');
+    } catch (e) { console.log(naam + ': fout - ' + e.message); }
+    await sleep(pauze);
+    if (ruw < MP_PAGINA / 2) break;
+  }
+}
 
 async function scrapeMarktplaats() {
   const all = [];
   const gezien = new Set();
 
-  for (let i = 0; i < MP_OFFSETS.length; i++) {
-    const url = MP_API_BASE + '&offset=' + MP_OFFSETS[i];
-    const label = `MP p${i + 1}`;
-    try {
-      const resp = await fetchWithRetry(url, { headers: HEADERS_MP });
-      console.log(` ${label}: HTTP ${resp.status}`);
-      if (!resp.ok) continue;
-      const data = await resp.json();
-      const items = data.listings || [];
-      const found = parseerMPItems(items, gezien);
-      all.push(...found);
-      console.log(` ${label}: ${found.length} nieuw ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ totaal MP ${all.length}`);
-    } catch (e) {
-      console.log(` ${label}: fout - ${e.message}`);
-    }
-    await sleep(3000);
-  }
+  await mpPaginas(MP_API_BASE, MP_OFFSETS, 'MP', 3000, gezien, all);
+  await mpPaginas(MP_EV_BASE, MP_EV_OFFSETS, 'MP EV', 4000, gezien, all);
+  await mpPaginas(MP_TESLA_BASE, MP_TESLA_OFFSETS, 'MP Tesla', 4000, gezien, all);
+  await mpPaginas(MP_FORD_BASE, MP_FORD_OFFSETS, 'MP Ford Mach-E', 4000, gezien, all);
+  await mpPaginas(MP_FORD_EXPLORER_BASE, MP_FORD_EXPLORER_OFFSETS, 'MP Ford Explorer', 4000, gezien, all);
 
-  for (let i = 0; i < MP_EV_OFFSETS.length; i++) {
-    const url = MP_EV_BASE + '&offset=' + MP_EV_OFFSETS[i];
-    const label = `MP EV p${i + 1}`;
-    try {
-      const resp = await fetchWithRetry(url, { headers: HEADERS_MP });
-      console.log(` ${label}: HTTP ${resp.status}`);
-      if (!resp.ok) continue;
-      const data = await resp.json();
-      const items = data.listings || [];
-      const found = parseerMPItems(items, gezien);
-      all.push(...found);
-      console.log(` ${label}: ${found.length} nieuw ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ totaal MP ${all.length}`);
-    } catch (e) {
-      console.log(` ${label}: fout - ${e.message}`);
-    }
-    if (i < MP_EV_OFFSETS.length - 1) await sleep(4000);
-  }
-
-
-  // Tesla extra
-  for (let i = 0; i < MP_TESLA_OFFSETS.length; i++) {
-    const url = MP_TESLA_BASE + '&offset=' + MP_TESLA_OFFSETS[i];
-    const label = `MP Tesla p${i + 1}`;
-    try {
-      const resp = await fetchWithRetry(url, { headers: HEADERS_MP });
-      console.log(` ${label}: HTTP ${resp.status}`);
-      if (!resp.ok) continue;
-      const data = await resp.json();
-      const items = data.listings || [];
-      const found = parseerMPItems(items, gezien);
-      all.push(...found);
-      console.log(` ${label}: ${found.length} nieuw ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ totaal MP ${all.length}`);
-    } catch (e) {
-      console.log(` ${label}: fout - ${e.message}`);
-    }
-    if (i < MP_TESLA_OFFSETS.length - 1) await sleep(4000);
-  }
-
-  // Ford Mach-E extra
-  for (let i = 0; i < MP_FORD_OFFSETS.length; i++) {
-    const url = MP_FORD_BASE + '&offset=' + MP_FORD_OFFSETS[i];
-    const label = 'MP Ford Mach-E p' + (i+1);
-    try {
-      const res = await fetchWithRetry(url);
-      const json = await res.json();
-      const items = json.listings || [];
-      const found = parseerMPItems(items, gezien);
-      all.push(...found);
-      console.log(label + ': ' + found.length + ' nieuw');
-    } catch (e) { console.log(label + ': fout - ' + e.message); }
-    if (i < MP_FORD_OFFSETS.length - 1) await sleep(4000);
-  }
-
-  // Ford Explorer Elektrisch extra
-  for (let i = 0; i < MP_FORD_EXPLORER_OFFSETS.length; i++) {
-    const url = MP_FORD_EXPLORER_BASE + '&offset=' + MP_FORD_EXPLORER_OFFSETS[i];
-    const label = 'MP Ford Explorer p' + (i+1);
-    try {
-      const res = await fetchWithRetry(url);
-      const json = await res.json();
-      const items = json.listings || [];
-      const found = parseerMPItems(items, gezien);
-      all.push(...found);
-      console.log(label + ': ' + found.length + ' nieuw');
-    } catch (e) { console.log(label + ': fout - ' + e.message); }
-    if (i < MP_FORD_EXPLORER_OFFSETS.length - 1) await sleep(4000);
-  }
-
-  // Merk-specifieke queries (zie MP_MERK_QUERIES hierboven) -- 13 bestaande
-  // niche/EV-merken nu dieper (200->500), plus 22 nieuwe mainstream-merken
-  // die tot nu toe geen eigen query hadden.
+  // Merk-specifieke queries (zie MP_MERK_QUERIES hierboven).
   //
-  // Sleep hier bewust 8s i.p.v. de 4s van de andere MP-loops hierboven, en
-  // óók tussen twee verschillende merken (niet alleen tussen pagina's van
-  // hetzelfde merk zoals eerst): de run van 5 sep liet zien dat Marktplaats
-  // op de oude 4s-cadans na ~155 requests in ~10,5 minuut sustained
-  // querying consequent HTTP 403 begon te geven (Honda, Mazda, Nissan,
-  // Dacia, Mini, Land Rover, Porsche en Ford kregen die run domweg 0
-  // resultaten, niet omdat ze leeg zijn maar omdat we geblokkeerd werden).
-  // Op 8s bevestigden de daaropvolgende runs (#113) 0 HTTP 403's meer over
-  // alle 35 merken × nu 10 pagina's -- vandaar dat de diepte hieronder
-  // inmiddels naar MP_VOLLE_DIEPTE kon (zie de comment daarboven).
+  // Pauze bewust 8s i.p.v. 4s, ook tussen twee merken: de run van 5 sep liet
+  // zien dat Marktplaats op een 4s-cadans na ~155 verzoeken in ~10,5 minuut
+  // consequent HTTP 403 gaf. Op 8s bleven de daaropvolgende runs (#113) vrij
+  // van 403's.
   for (const merk of MP_MERK_QUERIES) {
-    const base = 'https://www.marktplaats.nl/lrp/api/search?l1CategoryId=91&numberOfResultsPerPage=100&query=' + merk.query;
-    for (let i = 0; i < MP_VOLLE_DIEPTE.length; i++) {
-      const url = base + '&offset=' + MP_VOLLE_DIEPTE[i];
-      const label = 'MP ' + merk.naam + ' p' + (i + 1);
-      try {
-        const res = await fetchWithRetry(url, { headers: HEADERS_MP });
-        if (!res.ok) { console.log(label + ': HTTP ' + res.status); continue; }
-        const json = await res.json();
-        const items = json.listings || [];
-        const found = parseerMPItems(items, gezien);
-        all.push(...found);
-        console.log(label + ': ' + found.length + ' nieuw');
-      } catch (e) { console.log(label + ': fout - ' + e.message); }
-      await sleep(8000);
-    }
+    await mpPaginas(MP_SEARCH + '&query=' + merk.query, MP_VOLLE_DIEPTE, 'MP ' + merk.naam, 8000, gezien, all);
   }
 
+  console.log(`MP: ${mpStats.verzoeken} verzoeken, gem. ${(mpStats.ruw / Math.max(1, mpStats.verzoeken)).toFixed(1)} per pagina, max ${mpStats.maxPerPagina} (gevraagd ${MP_PAGINA})`);
   return all;
 }
 
@@ -447,6 +399,14 @@ const GP_URLS = [
   // /ford/mach-e hierboven dekken alleen de EV-varianten.
   'https://www.gaspedaal.nl/ford',
   'https://www.gaspedaal.nl/ford?p=2',
+  // Dec 2026: merken zonder eigen pad (zie MP_MERK_QUERIES).
+  'https://www.gaspedaal.nl/citroen',
+  'https://www.gaspedaal.nl/citroen?p=2',
+  'https://www.gaspedaal.nl/xpeng',
+  'https://www.gaspedaal.nl/zeekr',
+  'https://www.gaspedaal.nl/leapmotor',
+  'https://www.gaspedaal.nl/omoda',
+  'https://www.gaspedaal.nl/jaecoo',
 ];
 
 async function scrapeGaspedaal() {
@@ -1226,6 +1186,32 @@ const AS24_URLS = [
   // fuel=E (alleen elektrisch), dekt de rest van het merk niet.
   'https://www.autoscout24.nl/lst/ford?sort=standard&desc=0&ustate=N%2CU&size=20&page=1',
   'https://www.autoscout24.nl/lst/ford?sort=standard&desc=0&ustate=N%2CU&size=20&page=2',
+  // Dec 2026: merken zonder eigen pad (aantallen AS24 NL op 6 dec tussen haakjes).
+  // citroen (7.139)
+  'https://www.autoscout24.nl/lst/citroen?sort=standard&desc=0&ustate=N%2CU&size=20&page=1',
+  'https://www.autoscout24.nl/lst/citroen?sort=standard&desc=0&ustate=N%2CU&size=20&page=2',
+  // xpeng (46)
+  'https://www.autoscout24.nl/lst/xpeng?sort=standard&desc=0&ustate=N%2CU&size=20&page=1',
+  'https://www.autoscout24.nl/lst/xpeng?sort=standard&desc=0&ustate=N%2CU&size=20&page=2',
+  // zeekr (131)
+  'https://www.autoscout24.nl/lst/zeekr?sort=standard&desc=0&ustate=N%2CU&size=20&page=1',
+  'https://www.autoscout24.nl/lst/zeekr?sort=standard&desc=0&ustate=N%2CU&size=20&page=2',
+  // lynk-and-co (?)
+  'https://www.autoscout24.nl/lst/lynk-and-co?sort=standard&desc=0&ustate=N%2CU&size=20&page=1',
+  'https://www.autoscout24.nl/lst/lynk-and-co?sort=standard&desc=0&ustate=N%2CU&size=20&page=2',
+  // leapmotor (627)
+  'https://www.autoscout24.nl/lst/leapmotor?sort=standard&desc=0&ustate=N%2CU&size=20&page=1',
+  'https://www.autoscout24.nl/lst/leapmotor?sort=standard&desc=0&ustate=N%2CU&size=20&page=2',
+  // nio (15)
+  'https://www.autoscout24.nl/lst/nio?sort=standard&desc=0&ustate=N%2CU&size=20&page=1',
+  // omoda (180)
+  'https://www.autoscout24.nl/lst/omoda?sort=standard&desc=0&ustate=N%2CU&size=20&page=1',
+  'https://www.autoscout24.nl/lst/omoda?sort=standard&desc=0&ustate=N%2CU&size=20&page=2',
+  // jaecoo (245)
+  'https://www.autoscout24.nl/lst/jaecoo?sort=standard&desc=0&ustate=N%2CU&size=20&page=1',
+  'https://www.autoscout24.nl/lst/jaecoo?sort=standard&desc=0&ustate=N%2CU&size=20&page=2',
+  // genesis (28)
+  'https://www.autoscout24.nl/lst/genesis?sort=standard&desc=0&ustate=N%2CU&size=20&page=1',
 ];
 
 async function scrapeAutoScout24() {
@@ -1623,11 +1609,11 @@ async function main() {
     if (typeof l.prijs === 'string') l.prijs = parseInt(l.prijs.replace(/[^0-9]/g, '')) || null;
   });
   // Merk-extractie: vul l.merk voor alle listings (nodig voor dedup + merkenfilter)
-  const _MERKEN = ["Alfa Romeo","Aston Martin","Land Rover","Mercedes-Benz","Rolls-Royce","Lynk & Co","Abarth","Citroën","Polestar","Porsche","Renault","Hyundai","Peugeot","Volkswagen","Mitsubishi","Chevrolet","Chrysler","Genesis","Lamborghini","Maserati","Ferrari","Infiniti","Leapmotor","Subaru","Toyota","Nissan","Jaguar","Lexus","Suzuki","Skoda","Škoda","Dacia","Cupra","Tesla","Honda","Mazda","Volvo","Dodge","Maxus","Seat","Ford","Opel","Jeep","Fiat","Kia","BMW","Audi","MINI","Smart","Saab","Iveco","Voyah","Daihatsu","BYD","MG","DS","VW","Mercedes","Lynk","Isuzu","Lancia","Bentley","Bugatti","McLaren","Lotus","Lada","Ssangyong","Zeekr","Xpeng","NIO","Ora","Aiways"];
+  const _MERKEN = ["Alfa Romeo","Aston Martin","Land Rover","Mercedes-Benz","Rolls-Royce","Lynk & Co","Abarth","Citroën","Polestar","Porsche","Renault","Hyundai","Peugeot","Volkswagen","Mitsubishi","Chevrolet","Chrysler","Genesis","Lamborghini","Maserati","Ferrari","Infiniti","Leapmotor","Subaru","Toyota","Nissan","Jaguar","Lexus","Suzuki","Skoda","Škoda","Dacia","Cupra","Tesla","Honda","Mazda","Volvo","Dodge","Maxus","Seat","Ford","Opel","Jeep","Fiat","Kia","BMW","Audi","MINI","Smart","Saab","Iveco","Voyah","Daihatsu","BYD","MG","DS","VW","Mercedes","Lynk","Isuzu","Lancia","Bentley","Bugatti","McLaren","Lotus","Lada","Ssangyong","Zeekr","Xpeng","NIO","Ora","Aiways","Citroen","Range Rover","Landrover","Omoda","Jaecoo","KGM"];
   // Merkaliassen: verschillende titelvormen voor hetzelfde merk die anders als
   // aparte merken in de merkenlijst/filter zouden opduiken (bv. "Mercedes" naast
   // "Mercedes-Benz"). Canonieke vorm rechts, herkende titelvorm(en) links.
-  const _MERK_ALIAS = { "Mercedes": "Mercedes-Benz", "Lynk": "Lynk & Co", "Škoda": "Skoda", "VW": "Volkswagen" };
+  const _MERK_ALIAS = { "Mercedes": "Mercedes-Benz", "Lynk": "Lynk & Co", "Škoda": "Skoda", "VW": "Volkswagen", "Citroen": "Citroën", "Range Rover": "Land Rover", "Landrover": "Land Rover" };
   listings.forEach(function(l) {
     const _titel = (l.titel || '').trim().toLowerCase();
     for (const _m of _MERKEN) {
@@ -1648,7 +1634,7 @@ async function main() {
   });
   // Model-extractie: vul l.model voor listings met een herkend merk
   // (nodig voor een betrouwbare dedup-sleutel en schone modelpagina's)
-  const _MODELLEN = {"Volkswagen":["Golf","Polo","Passat","Tiguan","T-Roc","ID.4","ID.3","ID.5","T-Cross","Caddy","Transporter","Up"],"BMW":["1-serie","2-serie","3-serie","4-serie","5-serie","7-serie","X1","X3","X5","iX3","i4","i3","iX1","Z3","Z4"],"Toyota":["Corolla","Yaris","RAV4","Prius","Aygo","C-HR","bZ4X"],"Ford":["Focus","Fiesta","Puma","Kuga","Mustang Mach-E","Explorer","Mondeo","Ranger","Transit"],"Audi":["A1","A3","A4","A5","A6","Q3","Q5","Q7","e-tron","Q4 e-tron"],"Peugeot":["208","308","3008","2008","508","e-208","e-2008","107","108","5008","Expert","Boxer","207","206","RCZ","Partner"],"Renault":["Clio","Megane","Captur","Zoe","Scenic","Twingo","Arkana","Trafic","Master","Kadjar"],"Hyundai":["i10","i20","i30","Tucson","Kona","IONIQ 5","IONIQ 6","Santa Fe"],"Kia":["Picanto","Stonic","Ceed","Sportage","Niro","EV6","Sorento","EV9"],"Tesla":["Model 3","Model S","Model Y","Model X"],"Volvo":["V40","V60","V90","XC40","XC60","XC90","S60","C40"],"Skoda":["Fabia","Octavia","Superb","Kodiaq","Karoq","Scala","Enyaq"],"Mercedes-Benz":["A-Klasse","B-Klasse","C-Klasse","E-Klasse","GLA","GLB","GLC","GLE","EQA","EQC","S-Klasse","V-Klasse","CLA-Klasse","Sprinter","Vito","Citan","GLS","G-Klasse","CLS"],"Seat":["Ibiza","Leon","Arona","Ateca","Tarraco"],"Opel":["Corsa","Astra","Mokka","Grandland","Insignia","Corsa-e","Crossland X","Karl","Vivaro","Combo","Meriva","Frontera","Agila","Zafira","Adam"],"Fiat":["500","500e","Panda","Tipo","500X","Punto","500C","Scudo","Talento","600","Doblo","Sedici"],"Honda":["Civic","Jazz","HR-V","CR-V"],"Mazda":["2","3","6","CX-3","CX-5","CX-30","MX-30"],"Nissan":["Micra","Qashqai","Juke","Leaf","Ariya","X-Trail"],"Citroën":["C1","C3","C3 Aircross","C4","C5 Aircross","e-C4","DS3","DS4","DS5","Berlingo","Jumpy","Jumper"],"Dacia":["Sandero","Duster","Logan","Spring","Jogger"],"Mini":["Cooper","Clubman","Countryman","Electric"],"Land Rover":["Discovery","Discovery Sport","Range Rover","Defender"],"Porsche":["Cayenne","Macan","Panamera","911","Taycan","Boxster"],"Jeep":["Renegade","Compass","Cherokee","Grand Cherokee","Wrangler","Avenger"],"Alfa Romeo":["Giulia","Stelvio","Tonale","Giulietta","Mito","Spider","147","Junior","159","GT","Brera"],"Suzuki":["Swift","Vitara","S-Cross","Jimny","Ignis","Alto","Celerio","Wagon R+","SX4","Splash","Baleno","Swace","Across","SX4 S-Cross"],"Mitsubishi":["ASX","Outlander","Eclipse Cross","Space Star","Colt","Grandis","Lancer","Pajero"],"Cupra":["Born","Formentor","Ateca","Leon"],"MG":["ZS","HS","MG4","MG5","MG3","EHS","TF","MGF","MGS5","MGS6","Marvel R","TD","MGB"],"Polestar":["Polestar 2","Polestar 3","Polestar 4"],"Jaguar":["E-Pace","F-Pace","I-Pace","XE","XF","F-Type","S-Type","E-Type","X-Type","XJ","XK","XKR","XK8"],"Subaru":["Forester","Outback","XV","Impreza"],"Lexus":["UX","NX","RX","IS","ES","CT"],"BYD":["Atto 3","Han","Tang","Seal","Dolphin"],"Smart":["#1","#3","fortwo","ForFour","#5","Roadster"],"DS":["DS3","DS4","DS7","DS9","DS5","DS8"],"Zeekr":["001","007","X","X2"],"Xpeng":["P7","G3","G9","P5","G6"],"NIO":["ES6","ES8","ET7","EL6","ET5"],"Leapmotor":["C10","T03"],"Ora":["Funky Cat","Good Cat"],"Aiways":["U5","U6"]};
+  const _MODELLEN = {"Volkswagen":["Golf","Polo","Passat","Tiguan","T-Roc","ID.4","ID.3","ID.5","T-Cross","Caddy","Transporter","Up"],"BMW":["1-serie","2-serie","3-serie","4-serie","5-serie","7-serie","X1","X3","X5","iX3","i4","i3","iX1","Z3","Z4"],"Toyota":["Corolla","Yaris","RAV4","Prius","Aygo","C-HR","bZ4X"],"Ford":["Focus","Fiesta","Puma","Kuga","Mustang Mach-E","Explorer","Mondeo","Ranger","Transit"],"Audi":["A1","A3","A4","A5","A6","Q3","Q5","Q7","e-tron","Q4 e-tron"],"Peugeot":["208","308","3008","2008","508","e-208","e-2008","107","108","5008","Expert","Boxer","207","206","RCZ","Partner"],"Renault":["Clio","Megane","Captur","Zoe","Scenic","Twingo","Arkana","Trafic","Master","Kadjar"],"Hyundai":["i10","i20","i30","Tucson","Kona","IONIQ 5","IONIQ 6","Santa Fe"],"Kia":["Picanto","Stonic","Ceed","Sportage","Niro","EV6","Sorento","EV9"],"Tesla":["Model 3","Model S","Model Y","Model X"],"Volvo":["V40","V60","V90","XC40","XC60","XC90","S60","C40"],"Skoda":["Fabia","Octavia","Superb","Kodiaq","Karoq","Scala","Enyaq"],"Mercedes-Benz":["A-Klasse","B-Klasse","C-Klasse","E-Klasse","GLA","GLB","GLC","GLE","EQA","EQC","S-Klasse","V-Klasse","CLA-Klasse","Sprinter","Vito","Citan","GLS","G-Klasse","CLS"],"Seat":["Ibiza","Leon","Arona","Ateca","Tarraco"],"Opel":["Corsa","Astra","Mokka","Grandland","Insignia","Corsa-e","Crossland X","Karl","Vivaro","Combo","Meriva","Frontera","Agila","Zafira","Adam"],"Fiat":["500","500e","Panda","Tipo","500X","Punto","500C","Scudo","Talento","600","Doblo","Sedici"],"Honda":["Civic","Jazz","HR-V","CR-V"],"Mazda":["2","3","6","CX-3","CX-5","CX-30","MX-30"],"Nissan":["Micra","Qashqai","Juke","Leaf","Ariya","X-Trail"],"Citroën":["C1","C3","C3 Aircross","C4","C5 Aircross","e-C4","DS3","DS4","DS5","Berlingo","Jumpy","Jumper"],"Dacia":["Sandero","Duster","Logan","Spring","Jogger"],"Mini":["Cooper","Clubman","Countryman","Electric"],"Land Rover":["Discovery","Discovery Sport","Range Rover","Defender"],"Porsche":["Cayenne","Macan","Panamera","911","Taycan","Boxster"],"Jeep":["Renegade","Compass","Cherokee","Grand Cherokee","Wrangler","Avenger"],"Alfa Romeo":["Giulia","Stelvio","Tonale","Giulietta","Mito","Spider","147","Junior","159","GT","Brera"],"Suzuki":["Swift","Vitara","S-Cross","Jimny","Ignis","Alto","Celerio","Wagon R+","SX4","Splash","Baleno","Swace","Across","SX4 S-Cross"],"Mitsubishi":["ASX","Outlander","Eclipse Cross","Space Star","Colt","Grandis","Lancer","Pajero"],"Cupra":["Born","Formentor","Ateca","Leon"],"MG":["ZS","HS","MG4","MG5","MG3","EHS","TF","MGF","MGS5","MGS6","Marvel R","TD","MGB"],"Polestar":["Polestar 2","Polestar 3","Polestar 4"],"Jaguar":["E-Pace","F-Pace","I-Pace","XE","XF","F-Type","S-Type","E-Type","X-Type","XJ","XK","XKR","XK8"],"Subaru":["Forester","Outback","XV","Impreza"],"Lexus":["UX","NX","RX","IS","ES","CT"],"BYD":["Atto 3","Han","Tang","Seal","Dolphin"],"Smart":["#1","#3","fortwo","ForFour","#5","Roadster"],"DS":["DS3","DS4","DS7","DS9","DS5","DS8"],"Zeekr":["001","007","X","X2"],"Xpeng":["P7","G3","G9","P5","G6"],"NIO":["ES6","ES8","ET7","EL6","ET5"],"Leapmotor":["C10","T03"],"Ora":["Funky Cat","Good Cat"],"Aiways":["U5","U6"],"Omoda":["5","E5","7","9"],"Jaecoo":["7","5"],"Lynk & Co":["01","02","08"],"Genesis":["GV60","GV70","GV80","G70","G80"],"KGM":["Tivoli","Korando","Torres","Rexton"]};
   // Merkaliassen die _MERKEN los herkent maar dezelfde modellenlijst delen
   _MODELLEN["VW"] = _MODELLEN["Volkswagen"];
   _MODELLEN["Mercedes"] = _MODELLEN["Mercedes-Benz"];
@@ -1820,7 +1806,7 @@ async function main() {
 
   const bronStats = {};
   for (const l of nieuw) { const b = l.bron || 'Onbekend'; bronStats[b] = (bronStats[b] || 0) + 1; }
-  const rapport = { timestamp: new Date().toISOString(), totaalNieuw: nieuw.length, bronnen: bronStats };
+  const rapport = { timestamp: new Date().toISOString(), totaalNieuw: nieuw.length, bronnen: bronStats, marktplaats: mpStats };
   const rapportPad = path.join(__dirname, '..', 'data', 'scrape-report.json');
   fs.writeFileSync(rapportPad, JSON.stringify(rapport, null, 2));
   console.log('\nÃÂ°ÃÂÃÂÃÂ Scraper rapport:');

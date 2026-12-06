@@ -544,11 +544,7 @@ function toonResultaten(lijst) {
       <div class="auto-foto" data-kl="${CarkijkerCore.carrosserieKlasse(a)}">
         <button class="fav-btn${_favs.has(a.id)?' fav-actief':''}" data-fav="${a.id}" onclick="toggleFav(event,'${a.id}')" title="Fav">${_favs.has(a.id)?'♥':'♡'}</button>
         <button class="vgl-btn${_vgl.includes(a.id)?' vgl-actief':''}" data-vgl="${a.id}" onclick="toggleVergelijk(event,'${a.id}')" title="Vergelijk">⊕</button>
-        ${(()=>{window._vglData[a.id]=a;return '';})()}${(()=>{var _d=isDealer(a);return _d===true?'<span class="dealer-badge">DEALER</span>':_d===false?'<span class="particulier-badge">PRIVÉ</span>':''})()}
-        ${(()=>{if(a.prijsHistorie&&a.prijsHistorie.length){
-          var oud=a.prijsHistorie[a.prijsHistorie.length-1].prijs;
-          return '<span class="prijs-daling">↘ was €'+Number(oud).toLocaleString('nl-NL')+'</span>';
-        }return '';})()}
+        ${(()=>{window._vglData[a.id]=a;return '';})()}
         ${!a.imgSrc ? _fotoLeegHtml(CarkijkerCore.carrosserieKlasse(a)) : '<img alt="'+escHtml(a.titel||'')+'" referrerpolicy="no-referrer" loading="'+(_i<6?'eager':'lazy')+'"'+(_i===0?' fetchpriority="high"':'')+' onload="if(!this.naturalWidth){this.closest(\'.auto-foto\').insertAdjacentHTML(\'beforeend\',_fotoLeegHtml(this.closest(\'.auto-foto\').dataset.kl));this.remove();}" src="'+((()=>{if(a.imgSrc.startsWith('/data/'))return a.imgSrc;let s=a.imgSrc.startsWith('//')?'https:'+a.imgSrc:a.imgSrc;
                   // Host expliciet parsen i.p.v. een kale substring-check op de hele URL --
                   // een Gaspedaal-URL bevat zelf al een geneste "source="-parameter naar een
@@ -597,15 +593,15 @@ function toonResultaten(lijst) {
       </div>
       <div class="auto-info">
         <h3>${escHtml(a.titel)}</h3>
-        <div class="auto-prijs-groot">€ ${typeof a.prijs==='number'?a.prijs.toLocaleString('nl-NL'):a.prijs||'—'}${_sparklineHtml(a)}</div>
+        <div class="auto-prijs-groot">€ ${typeof a.prijs==='number'?a.prijs.toLocaleString('nl-NL'):a.prijs||'—'}${(()=>{if(!a.prijsHistorie||!a.prijsHistorie.length)return '';var oud=+a.prijsHistorie[a.prijsHistorie.length-1].prijs;return (oud&&oud>a.prijs)?'<s class="auto-prijs-oud" title="Eerdere vraagprijs">€ '+oud.toLocaleString('nl-NL')+'</s>':'';})()}${_sparklineHtml(a)}</div>
         <div class="auto-specs-row">
-          ${a.jaar?'<span class="auto-spec-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'+a.jaar+'</span>':''}
-          ${a.km!=null?'<span class="auto-spec-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'+(typeof a.km==='number'?a.km.toLocaleString('nl-NL')+' km':a.km)+'</span>':''}
-          ${a.brandstof?'<span class="auto-spec-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V8l9-6 9 6v14"/><line x1="9" y1="22" x2="9" y2="12"/><line x1="15" y1="22" x2="15" y2="12"/><rect x="9" y="12" width="6" height="10"/></svg>'+a.brandstof+'</span>':''}
+          ${a.jaar?'<span class="auto-spec-chip">'+a.jaar+'</span>':''}
+          ${a.km!=null?'<span class="auto-spec-chip">'+(typeof a.km==='number'?a.km.toLocaleString('nl-NL')+' km':a.km)+'</span>':''}
+          ${a.brandstof?'<span class="auto-spec-chip">'+a.brandstof+'</span>':''}
           ${a.transmissie?'<span class="auto-spec-chip">'+transLabel(a.transmissie)+'</span>':''}
         </div>
         <div class="auto-card-footer">
-          <span class="auto-bron-tag" style="color:${({'Marktplaats':'#0063D3','Gaspedaal':'#E87722','ViaBovag':'#003082','AutoScout24':'#FF6600','AutoTrack':'#1B5FA8'})[a.bron]||'#9ca3af'}">${a.bron||'—'}</span>
+          <span class="auto-bron-tag">${escHtml(a.bron||'—')}${(()=>{var _d=isDealer(a);return _d===true?' · dealer':_d===false?' · privé':'';})()}</span>
           ${(a.dealScore!=null&&a.dealScore>0)?'<button type="button" class="auto-deal-pill ds-meter" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur.">'+CarkijkerCore.dealScoreMeterHtml(a.dealScore)+'</button>':''}
           ${a.verdachtGoedkoop?'<button type="button" class="auto-deal-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken." style="background:#fef3c7;color:#92400e">Extra check</button>':''}
         </div></div>

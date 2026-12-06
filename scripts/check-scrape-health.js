@@ -72,6 +72,27 @@ for (const bron of VERWACHTE_BRONNEN) {
   }
 }
 
+// Paginagrootte-check Marktplaats. De tellingen hierboven zijn een 7-daagse
+// unie, dus een bron die per run ineens een derde oplevert zakt maar langzaam
+// en haalt de 50%-drempel nooit. Zo bleef het in nov 2026 onopgemerkt dat
+// Marktplaats nog maar 30 i.p.v. 100 resultaten per verzoek gaf. scrape.js
+// schrijft daarom per run het grootste aantal listings dat één verzoek
+// opleverde naar scrape-report.json; ligt dat onder wat we vragen, dan heeft
+// Marktplaats de paginagrootte verkleind en slaat de offset-stap pagina's over.
+try {
+  const rapport = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'scrape-report.json'), 'utf8'));
+  const mp = rapport.marktplaats;
+  if (mp && mp.verzoeken > 0) {
+    const gem = (mp.ruw / mp.verzoeken).toFixed(1);
+    if (mp.maxPerPagina < mp.gevraagdPerPagina) {
+      console.error(`✗ Marktplaats: max ${mp.maxPerPagina} listings per verzoek terwijl we er ${mp.gevraagdPerPagina} vragen — paginagrootte verkleind? Pas MP_PAGINA in scripts/scrape.js aan.`);
+      fout = true;
+    } else {
+      console.log(`✓ Marktplaats-paginagrootte: max ${mp.maxPerPagina} per verzoek (gevraagd ${mp.gevraagdPerPagina}, gem. ${gem} over ${mp.verzoeken} verzoeken)`);
+    }
+  }
+} catch (e) { /* geen rapport: niets te controleren */ }
+
 if (fout) {
   console.error('\nScrape-health check gefaald — controleer de betreffende scraper(s) in scripts/scrape.js.');
   process.exit(1);
