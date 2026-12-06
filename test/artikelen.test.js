@@ -228,6 +228,8 @@ test('htmlToMarkdown: zet de vaste set tags uit secties[].html om naar markdown'
   assert.equal(htmlToMarkdown('<p>Zie de <a href="/occasions/audi/">Audi occasions</a>.</p>'), 'Zie de [Audi occasions](/occasions/audi/).');
   assert.equal(htmlToMarkdown('<h3>Kop</h3>'), '### Kop');
   assert.equal(htmlToMarkdown('<ul><li>Een</li><li>Twee</li></ul>'), '- Een\n- Twee');
+  assert.equal(htmlToMarkdown('<table><tr><th>Model</th><th>Liters</th></tr><tr><td><a href="/occasions/skoda/superb/">Superb</a></td><td>660</td></tr></table>'),
+    '| Model | Liters |\n| --- | --- |\n| [Superb](/occasions/skoda/superb/) | 660 |');
   assert.equal(htmlToMarkdown('<ol><li>Een</li><li>Twee</li></ol>'), '1. Een\n2. Twee');
   assert.equal(htmlToMarkdown('<p>Twee</p><p>alinea\'s.</p>'), 'Twee\n\nalinea\'s.');
 });

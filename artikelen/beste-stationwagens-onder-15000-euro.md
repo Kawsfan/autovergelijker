@@ -6,7 +6,7 @@ Een stationwagon rijdt en kost ongeveer hetzelfde als de hatchback waarop hij ge
 
 ## Waarom een stationwagon in plaats van een SUV of hatchback?
 
-Een stationwagon (ook wel 'combi' of 'break' genoemd) deelt onderstel en motor met de hatchback-versie van hetzelfde model, maar heeft een verlengd dak voor extra bagageruimte: vaak 30 tot 50% meer dan de hatchback, en in veel gevallen vergelijkbaar met een compacte SUV. Het voordeel: een stationwagon is doorgaans lichter en aerodynamischer dan een SUV, wat zich vertaalt in lager brandstofverbruik en een gunstigere aanschafprijs bij hetzelfde bouwjaar en dezelfde kilometerstand. Voor wie veel bagageruimte nodig heeft maar niet de meerprijs van een SUV wil betalen, biedt een stationwagon vaak de meeste ruimte voor het geld.
+Een stationwagon (ook wel 'combi' of 'break' genoemd) deelt onderstel en motor met de hatchback-versie van hetzelfde model, maar heeft een verlengd dak voor extra bagageruimte: vaak 30 tot 50% meer dan de hatchback, en in veel gevallen vergelijkbaar met een compacte SUV. Het voordeel: een stationwagon is doorgaans lichter en aerodynamischer dan een SUV, wat zich vertaalt in lager brandstofverbruik en een gunstigere aanschafprijs bij hetzelfde bouwjaar en dezelfde kilometerstand. Voor wie veel bagageruimte nodig heeft maar niet de meerprijs van een SUV wil betalen, biedt een stationwagon vaak de meeste ruimte voor het geld. Gaat het je vooral om de meeste liters, bekijk dan [de grootste stationwagens met hun kofferbak in liters](/artikelen/grootste-stationwagens-kofferbak-liters/).
 
 ## 1. Ford Focus Wagon: de grootste keuze op de tweedehandsmarkt
 

@@ -1236,8 +1236,9 @@ function bouwPrijsChart(reeks) {
     '<path d="' + pathD + '" fill="none" stroke="#d14413" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
     '</svg>';
 }
+const MAANDEN_KORT = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
 function fmtDatumKort(d) {
-  const MAANDEN = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+  const MAANDEN = MAANDEN_KORT;
   const dt = new Date(d + 'T12:00:00');
   return dt.getDate() + ' ' + MAANDEN[dt.getMonth()];
 }
@@ -1338,7 +1339,7 @@ function buildMarktPage(merkSlug, modelSlug, merkName, modelName, filtered, alle
     : null;
   const richting = trend ? (trend.delta < -1 ? 'omlaag' : trend.delta > 1 ? 'omhoog' : 'stabiel') : 'stabiel';
   const trendTekst = trend
-    ? (richting==='omlaag' ? 'gedaald met ' + Math.abs(trend.pct) + '%' : richting==='omhoog' ? 'gestegen met ' + trend.pct + '%' : 'nagenoeg stabiel gebleven')
+    ? (richting==='omlaag' ? 'gedaald met ' + String(Math.abs(trend.pct)).replace('.', ',') + '%' : richting==='omhoog' ? 'gestegen met ' + String(trend.pct).replace('.', ',') + '%' : 'nagenoeg stabiel gebleven')
     : null;
   // Zelfde betrouwbaarheids-conventie als de Marktanalyse-modal: bij weinig
   // advertenties (vooral nichemodellen) kan een trendpercentage stellig
@@ -1369,7 +1370,31 @@ function buildMarktPage(merkSlug, modelSlug, merkName, modelName, filtered, alle
   const vergelijkbaar = alleModelStats ? vindVergelijkbareModellen(alleModelStats, filtered[0].merk, filtered[0].model, 2) : null;
   const regionaleTop = berekenRegionaleTop(filtered, 5);
 
+  // Title/meta zijn op de zoekvraag geschreven (GSC dec '26: top-10-posities
+  // met 0% CTR op "Marktanalyse X: prijstrend en afschrijving"). Wie zoekt
+  // typt "<model> tweedehands", "<model> prijs" of "inruilwaarde <model>",
+  // niet "marktanalyse". Mediaanprijs + maand in de title geven een concreet,
+  // actueel antwoord in het zoekresultaat; /occasions/ houdt "kopen".
+  const maandJaar = MAANDEN_KORT[new Date().getMonth()] + ' ' + new Date().getFullYear();
+  const pageTitle = naam + ' tweedehands: prijs' + (medPrijs ? ' &euro; ' + fmt(medPrijs) : '') + ' en afschrijving (' + maandJaar + ')';
+  const metaDesc = 'Een tweedehands ' + naam + ' kost nu ' + (medPrijs ? 'mediaan &euro; ' + fmt(medPrijs) + ', ' : '') +
+    'op basis van ' + filtered.length + ' advertentie' + (filtered.length === 1 ? '' : 's') + '.' +
+    (trend && voldoendeVoorDuiding ? ' Prijs ' + trendTekst + ' in ' + trend.nDagen + ' dagen.' : '') +
+    (afschrijving ? ' Afschrijving ca. &euro; ' + fmt(afschrijving.afschrijvingJaar) + ' per jaar.' : '') +
+    ' Zo bepaal je ook wat jouw ' + naam + ' waard is.';
+
   const faqItems = [];
+  if (medPrijs) {
+    faqItems.push({
+      q: 'Wat kost een tweedehands ' + naam + '?',
+      a: 'Een tweedehands ' + naam + ' kost op Carkijker nu mediaan &euro; ' + fmt(medPrijs) + ', op basis van ' + filtered.length + ' actuele advertentie' + (filtered.length === 1 ? '' : 's') +
+        (medKm ? ' met een mediane kilometerstand van ' + fmt(medKm) + ' km' : '') + '. De helft van het aanbod is goedkoper, de helft duurder; bouwjaar en kilometerstand bepalen waar een auto in die verdeling valt.',
+    });
+    faqItems.push({
+      q: 'Wat is mijn ' + naam + ' waard?',
+      a: 'De vraagprijzen hierboven zijn een bovengrens voor wat je bij verkoop vraagt: particulier verkopen levert meestal iets minder op dan de vraagprijs van een dealer, inruilen nog minder. Vergelijk jouw bouwjaar en kilometerstand met de verdeling op deze pagina, of bereken de inruilwaarde met de calculator van Carkijker.',
+    });
+  }
   if (trend) {
     faqItems.push({
       q: 'Hoe heeft de prijs van een tweedehands ' + naam + ' zich ontwikkeld?',
@@ -1406,14 +1431,14 @@ function buildMarktPage(merkSlug, modelSlug, merkName, modelName, filtered, alle
   return '<!doctype html><html lang="nl"><head>' +
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     GA_SNIPPET + OUT_TRACK_SNIPPET +
-    '<title>Marktanalyse ' + naam + ': prijstrend en afschrijving | Carkijker</title>' +
-    '<meta name="description" content="Prijstrend, afschrijving en marktdata van de tweedehands ' + naam + '. Gebaseerd op ' + filtered.length + ' actuele advertenties, dagelijks bijgewerkt.">' +
+    '<title>' + pageTitle + ' | Carkijker</title>' +
+    '<meta name="description" content="' + metaDesc + '">' +
     '<link rel="canonical" href="' + SITE_ORIGIN + '/marktanalyse/' + merkSlug + '/' + modelSlug + '/">' +
     '<script type="application/ld+json">' + safeJsonLd(bcSchema) + '<\/script>' +
     (faqSchema ? '<script type="application/ld+json">' + safeJsonLd(faqSchema) + '<\/script>' : '') +
     '<style>' + MARKT_STYLE + '</style></head><body>' +
     '<nav><a href="/" class="logo">Car<span>kijker</span></a><a href="/occasions/" class="crumb">Occasions</a><a href="/marktanalyse/" class="crumb">Marktanalyse</a><a href="/occasions/' + merkSlug + '/" class="crumb">' + merkName + '</a></nav>' +
-    '<div class="hero"><h1>Marktanalyse: tweedehands ' + naam + '</h1><p>Prijstrend, afschrijving en marktdata op basis van ' + filtered.length + ' actuele advertenties, dagelijks bijgewerkt</p></div>' +
+    '<div class="hero"><h1>Tweedehands ' + naam + ': prijs, waarde en afschrijving</h1><p>Prijstrend, afschrijving en marktdata op basis van ' + filtered.length + ' actuele advertenties, dagelijks bijgewerkt</p></div>' +
     '<div class="page">' +
     '<div class="results"><div class="results-title">Op dit moment</div><div class="results-grid">' +
     '<a href="/occasions/' + merkSlug + '/' + modelSlug + '/" class="result-item"><div class="result-label">Aanbod</div><div class="result-amount">' + filtered.length + '</div><div class="result-sub">occasions</div></a>' +
