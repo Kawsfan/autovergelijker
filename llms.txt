@@ -1,7 +1,7 @@
 # Carkijker
 
 <!-- INTRO:START -->
-> Carkijker is een gratis Nederlandse zoekmachine voor auto's die het aanbod van 6 grote platforms aggregeert op één plek. Met 61.000+ actuele advertenties, een dealscore per advertentie en meerdere updates per dag.
+> Carkijker is een gratis Nederlandse zoekmachine voor auto's die het aanbod van 6 grote platforms aggregeert op één plek. Met 54.000+ actuele advertenties, een dealscore per advertentie en meerdere updates per dag.
 <!-- INTRO:END -->
 
 Carkijker zet het auto-aanbod van 6 Nederlandse platforms, tweedehands en nieuw, op één plek. Gebruikers filteren op merk, model, prijs, kilometerstand, bouwjaar, brandstof en carrosserie. Een algoritme berekent per auto een "deal score" (z-score per merk/model) zodat kopers direct zien of een auto goedkoop of duur is ten opzichte van vergelijkbare exemplaren. Databronnen: Marktplaats, Gaspedaal, AutoScout24, ViaBOVAG, AutoTrack en AutoTrader, dagelijks bijgewerkt. Gratis, geen account nodig. Doelgroep: Nederlanders die een auto willen kopen en het complete aanbod van alle grote platforms in één overzicht willen zien, met een eerlijke prijsindicatie.
@@ -20,16 +20,16 @@ Carkijker zet het auto-aanbod van 6 Nederlandse platforms, tweedehands en nieuw,
 <!-- MERKEN:START -->
 ## Occasions per merk
 
-- [Volkswagen occasions](https://carkijker.nl/occasions/volkswagen/)
 - [Ford occasions](https://carkijker.nl/occasions/ford/)
 - [BMW occasions](https://carkijker.nl/occasions/bmw/)
 - [Audi occasions](https://carkijker.nl/occasions/audi/)
-- [Mercedes-Benz occasions](https://carkijker.nl/occasions/mercedes-benz/)
 - [Volvo occasions](https://carkijker.nl/occasions/volvo/)
-- [Peugeot occasions](https://carkijker.nl/occasions/peugeot/)
+- [Volkswagen occasions](https://carkijker.nl/occasions/volkswagen/)
 - [Toyota occasions](https://carkijker.nl/occasions/toyota/)
-- [Renault occasions](https://carkijker.nl/occasions/renault/)
+- [Mercedes-Benz occasions](https://carkijker.nl/occasions/mercedes-benz/)
 - [Kia occasions](https://carkijker.nl/occasions/kia/)
+- [Skoda occasions](https://carkijker.nl/occasions/skoda/)
+- [SEAT occasions](https://carkijker.nl/occasions/seat/)
 - [Overzicht alle merken](https://carkijker.nl/occasions/): volledige lijst van occasions per merk en model
 
 <!-- MERKEN:END -->
