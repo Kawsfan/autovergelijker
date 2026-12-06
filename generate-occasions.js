@@ -137,26 +137,20 @@ const OCC_STYLE =
   // Dezelfde .auto-card-component als de homepage (index.html), zodat de
   // occasion-kaarten er identiek uitzien i.p.v. een losse, eigen kaartstijl.
   '.auto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}' +
-  '.auto-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.07);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease}' +
-  '.auto-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.11)}' +
-  '.auto-foto{position:relative;aspect-ratio:16/9;background:#f0f0eb;overflow:hidden}' +
-  '.auto-foto img{width:100%;height:100%;object-fit:cover}' +
+  '.auto-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.07);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}' +
+  '.auto-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.10)}' +
+  '.auto-foto{position:relative;aspect-ratio:3/2;background:#f0f0eb;overflow:hidden}' +
+  '.auto-foto img{width:100%;height:100%;object-fit:cover;object-position:center 60%;transition:transform .32s ease}.auto-card:hover .auto-foto img{transform:scale(1.03)}.auto-card:hover .auto-foto .illu-img{transform:none}' +
   '.auto-foto-leeg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;background:#f0f0eb}.auto-foto-leeg span{font-size:11.5px}.auto-foto-illu{position:relative}.auto-foto-illu .illu-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f0f0eb;filter:saturate(.6) brightness(1.05) contrast(.92)}.auto-foto-illu .illu-label{display:none;position:absolute;left:8px;bottom:8px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.7);color:#666;font-size:10px;line-height:1.4;letter-spacing:.02em}.auto-foto-illu.heeft-illu .illu-label{display:block}' +
-  // Dealer/particulier is op deze landingspagina's nuttiger dan de bron
-  // (welke site) -- vandaar op de prominente plek (rechtsboven op de foto).
-  // right:10px i.p.v. de homepage se right:42px, want hier zit geen
-  // favoriet-hartje in die hoek dat ruimte inneemt.
-  '.dealer-badge{position:absolute;top:10px;right:10px;background:#1a56db;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.3px;z-index:2;pointer-events:none}' +
-  '.particulier-badge{position:absolute;top:10px;right:10px;background:#16a34a;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.3px;z-index:2;pointer-events:none}' +
   '.auto-info{padding:14px 16px 12px;flex:1;display:flex;flex-direction:column;gap:6px}' +
   '.auto-info h3{font-size:14px;font-weight:700;margin:0;color:#1a1a2e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.38}' +
-  '.auto-prijs-groot{font-size:21px;font-weight:800;color:#111;letter-spacing:-.4px;margin:2px 0 0}' +
-  '.auto-specs-row{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0}' +
-  '.auto-spec-chip{font-size:11.5px;color:#6b7280;display:flex;align-items:center;gap:3px}.auto-spec-chip svg{flex-shrink:0}' +
+  '.auto-prijs-groot{font-size:21px;font-weight:800;color:#111;letter-spacing:-.4px;margin:2px 0 0}.auto-prijs-oud{font-size:12.5px;font-weight:500;color:#9a9a95;letter-spacing:0;margin-left:8px;text-decoration-thickness:1px}' +
+  '.auto-specs-row{display:flex;gap:0;flex-wrap:wrap;margin:2px 0 2px -14px;clip-path:inset(0 0 0 14px)}' +
+  '.auto-spec-chip{font-size:12px;color:#6b7280;display:flex;align-items:center}.auto-spec-chip::before{content:"\\00B7";display:inline-block;width:14px;text-align:center;color:#c4c4bf}' +
   // Bron (welke site) blijft zichtbaar, maar gedegradeerd naar een klein
   // tekstlabel onderaan de kaart -- zelfde patroon als index.html.
-  '.auto-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid #f1f2f4}' +
-  '.auto-bron-tag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}' +
+  '.auto-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid #f1f2f4}' +
+  '.auto-bron-tag{font-size:11px;font-weight:500;color:#8a8a85;letter-spacing:.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
   // Dealscore-pil + tap-toggle tooltip -- zelfde CSS als index.html (.auto-deal-pill).
   '.auto-deal-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;position:relative;cursor:help;border:none;font:inherit}' +
   '.auto-deal-pill::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;background:#1a1a2e;color:#fff;font-size:11px;font-weight:500;line-height:1.45;padding:8px 10px;border-radius:6px;white-space:normal;width:190px;max-width:60vw;text-align:left;z-index:20;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.22);opacity:0;transition:opacity .15s}' +
@@ -221,22 +215,18 @@ function bronClass(bron) {
 function renderAutoCard(a, fallbackTitel) {
   const titel = a.titel || fallbackTitel || '';
   const specs = [
-    a.jaar ? '<span class="auto-spec-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' + a.jaar + '</span>' : '',
-    a.km != null ? '<span class="auto-spec-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + fmt(a.km) + ' km</span>' : '',
-    a.brandstof ? '<span class="auto-spec-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V8l9-6 9 6v14"/><line x1="9" y1="22" x2="9" y2="12"/><line x1="15" y1="22" x2="15" y2="12"/><rect x="9" y="12" width="6" height="10"/></svg>' + escHtml(a.brandstof) + '</span>' : '',
+    a.jaar ? '<span class="auto-spec-chip">' + a.jaar + '</span>' : '',
+    a.km != null ? '<span class="auto-spec-chip">' + fmt(a.km) + ' km</span>' : '',
+    a.brandstof ? '<span class="auto-spec-chip">' + escHtml(a.brandstof) + '</span>' : '',
     a.transmissie ? '<span class="auto-spec-chip">' + escHtml(a.transmissie) + '</span>' : '',
   ].join('');
-  // Welke site de advertentie levert is op een merk/stad-landingspagina minder
-  // relevant dan of het een dealer of particulier is (dat scheelt qua garantie/
-  // onderhandelingsruimte) -- vandaar dealer/particulier nu op de prominente
-  // plek (rechtsboven op de foto, zelfde positie als het oude bron-label), en
-  // de bron zelf gedegradeerd naar een klein tekstlabel onderaan de kaart.
-  // Zelfde tweedeling als op de homepage (index.html: .dealer-badge/
-  // .particulier-badge + .auto-bron-tag).
+  // Dealer/particulier en bron samen als één rustig tekstlabel onderaan de
+  // kaart, zelfde als de homepage (#220): geen gekleurde badges op de foto.
   const dealer = isDealer(a);
-  const dealerBadge = dealer === true ? '<span class="dealer-badge">DEALER</span>'
-    : dealer === false ? '<span class="particulier-badge">PRIVÉ</span>' : '';
-  const bronKleur = ({'Marktplaats':'#0063D3','Gaspedaal':'#E87722','ViaBovag':'#003082','AutoScout24':'#FF6600','AutoTrack':'#1B5FA8','AutoTrader':'#0057B8'})[a.bron] || '#9ca3af';
+  const bronLabel = escHtml(a.bron || '') + (dealer === true ? ' · dealer' : dealer === false ? ' · privé' : '');
+  // Eerdere vraagprijs doorgestreept naast de prijs, zelfde bron als de homepage.
+  const oudePrijs = (a.prijsHistorie && a.prijsHistorie.length) ? +a.prijsHistorie[a.prijsHistorie.length - 1].prijs : 0;
+  const prijsOudHtml = (oudePrijs && a.prijs && oudePrijs > a.prijs) ? '<s class="auto-prijs-oud" title="Eerdere vraagprijs">&euro; ' + fmt(oudePrijs) + '</s>' : '';
   // Dealscore stond tot nu toe alleen op de homepage-kaart (index.html), niet
   // hier -- terwijl bezoekers vanuit Google juist vaak HIER als eerste
   // binnenkomen. Zelfde pil + tooltip-tekst als index.html; tap-toggle via
@@ -256,14 +246,13 @@ function renderAutoCard(a, fallbackTitel) {
   return '<a href="' + escHtml(outUrl(a.url, a.bron)) + '" target="_blank" rel="noopener noreferrer" class="auto-card" itemscope itemtype="https://schema.org/Car"' +
     ' data-out data-bron="' + escHtml(a.bron || '') + '" data-merk="' + escHtml(a.merk || '') + '" data-prijs="' + (a.prijs || '') + '">' +
     '<div class="auto-foto" data-kl="' + carrosserieKlasse(a) + '">' +
-    (a.imgSrc ? '<img src="' + escHtml(a.imgSrc) + '" alt="' + escHtml(titel) + '" loading="lazy" width="280" height="158" onerror="_fotoFout(this)">' : fotoLeegHtml(carrosserieKlasse(a))) +
-    dealerBadge +
+    (a.imgSrc ? '<img src="' + escHtml(a.imgSrc) + '" alt="' + escHtml(titel) + '" loading="lazy" width="300" height="200" onerror="_fotoFout(this)">' : fotoLeegHtml(carrosserieKlasse(a))) +
     '</div>' +
     '<div class="auto-info">' +
     '<h3 itemprop="name">' + escHtml(titel) + '</h3>' +
-    '<div class="auto-prijs-groot" itemprop="offers" itemscope itemtype="https://schema.org/Offer"><span itemprop="price" content="' + (a.prijs || '') + '">' + (a.prijs ? '&euro; ' + fmt(a.prijs) : 'Prijs op aanvraag') + '</span><meta itemprop="priceCurrency" content="EUR"></div>' +
+    '<div class="auto-prijs-groot" itemprop="offers" itemscope itemtype="https://schema.org/Offer"><span itemprop="price" content="' + (a.prijs || '') + '">' + (a.prijs ? '&euro; ' + fmt(a.prijs) : 'Prijs op aanvraag') + '</span><meta itemprop="priceCurrency" content="EUR">' + prijsOudHtml + '</div>' +
     '<div class="auto-specs-row">' + specs + '</div>' +
-    (a.bron || dealPill || verdachtPill ? '<div class="auto-card-footer"><span class="auto-bron-tag" style="color:' + bronKleur + '">' + escHtml(a.bron || '') + '</span>' + dealPill + verdachtPill + '</div>' : '') +
+    (a.bron || dealPill || verdachtPill ? '<div class="auto-card-footer"><span class="auto-bron-tag">' + bronLabel + '</span>' + dealPill + verdachtPill + '</div>' : '') +
     '</div></a>';
 }
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
@@ -883,20 +872,18 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
     '.stat-card:hover{border-color:#d14413}'+
     '.stat-val{font-size:1.25rem;font-weight:700;color:#d14413}.stat-label{font-size:.75rem;color:#666;margin-top:.2rem}'+
     '.auto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:1rem}'+
-    '.auto-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.07);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease}'+
-    '.auto-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.11)}'+
-    '.auto-foto{position:relative;aspect-ratio:16/9;background:#f0f0eb;overflow:hidden}'+
-    '.auto-foto img{width:100%;height:100%;object-fit:cover}'+
+    '.auto-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.07);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}'+
+    '.auto-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.10)}'+
+    '.auto-foto{position:relative;aspect-ratio:3/2;background:#f0f0eb;overflow:hidden}'+
+    '.auto-foto img{width:100%;height:100%;object-fit:cover;object-position:center 60%;transition:transform .32s ease}.auto-card:hover .auto-foto img{transform:scale(1.03)}.auto-card:hover .auto-foto .illu-img{transform:none}'+
     '.auto-foto-leeg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;background:#f0f0eb}.auto-foto-leeg span{font-size:11.5px}.auto-foto-illu{position:relative}.auto-foto-illu .illu-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f0f0eb;filter:saturate(.6) brightness(1.05) contrast(.92)}.auto-foto-illu .illu-label{display:none;position:absolute;left:8px;bottom:8px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.7);color:#666;font-size:10px;line-height:1.4;letter-spacing:.02em}.auto-foto-illu.heeft-illu .illu-label{display:block}'+
-    '.dealer-badge{position:absolute;top:10px;right:10px;background:#1a56db;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.3px;z-index:2;pointer-events:none}'+
-    '.particulier-badge{position:absolute;top:10px;right:10px;background:#16a34a;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.3px;z-index:2;pointer-events:none}'+
     '.auto-info{padding:14px 16px 12px;flex:1;display:flex;flex-direction:column;gap:6px}'+
     '.auto-info h3{font-size:14px;font-weight:700;margin:0;color:#1a1a2e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.38}'+
-    '.auto-prijs-groot{font-size:21px;font-weight:800;color:#111;letter-spacing:-.4px;margin:2px 0 0}'+
-    '.auto-specs-row{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0}'+
-    '.auto-spec-chip{font-size:11.5px;color:#6b7280;display:flex;align-items:center;gap:3px}.auto-spec-chip svg{flex-shrink:0}'+
-    '.auto-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid #f1f2f4}'+
-    '.auto-bron-tag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}'+
+    '.auto-prijs-groot{font-size:21px;font-weight:800;color:#111;letter-spacing:-.4px;margin:2px 0 0}.auto-prijs-oud{font-size:12.5px;font-weight:500;color:#9a9a95;letter-spacing:0;margin-left:8px;text-decoration-thickness:1px}'+
+    '.auto-specs-row{display:flex;gap:0;flex-wrap:wrap;margin:2px 0 2px -14px;clip-path:inset(0 0 0 14px)}'+
+    '.auto-spec-chip{font-size:12px;color:#6b7280;display:flex;align-items:center}.auto-spec-chip::before{content:"\\00B7";display:inline-block;width:14px;text-align:center;color:#c4c4bf}'+
+    '.auto-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid #f1f2f4}'+
+    '.auto-bron-tag{font-size:11px;font-weight:500;color:#8a8a85;letter-spacing:.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
     '.auto-deal-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;position:relative;cursor:help;border:none;font:inherit}'+
     '.auto-deal-pill::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;background:#1a1a2e;color:#fff;font-size:11px;font-weight:500;line-height:1.45;padding:8px 10px;border-radius:6px;white-space:normal;width:190px;max-width:60vw;text-align:left;z-index:20;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.22);opacity:0;transition:opacity .15s}'+
     '.auto-deal-pill:hover::after,.auto-deal-pill.tip-open::after{opacity:1}'+
