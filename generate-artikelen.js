@@ -46,7 +46,7 @@ function slugifyKop(kop) {
 // voor een LLM/AI-agent is dat veel minder tokens dan de HTML (geen nav,
 // geen <style>, geen JSON-LD) voor exact dezelfde inhoud. secties[].html
 // gebruikt in de praktijk maar een klein, vast setje tags (a/strong/em/h3/
-// ul/ol/li/p -- gecontroleerd via alle bestaande artikelen in data/artikelen/),
+// ul/ol/li/p/table -- gecontroleerd via alle bestaande artikelen in data/artikelen/),
 // dus een kleine op-maat conversie i.p.v. een externe HTML->MD-library.
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ', eacute: 'é', agrave: 'à', euro: '€', minus: '−', ndash: '–' };
 function decodeEntities(s) {
@@ -63,11 +63,22 @@ function inlineToMd(html) {
   ).trim();
 }
 
+// Een vergelijkingstabel (<table> met <tr>/<th>/<td>, eerste rij = kop) wordt
+// een markdown-tabel: voor een AI-agent de makkelijkst te citeren vorm.
+function tableToMd(inhoud) {
+  const rijen = [...inhoud.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r =>
+    [...r[1].matchAll(/<t[hd]>([\s\S]*?)<\/t[hd]>/g)].map(c => inlineToMd(c[1]).replace(/\|/g, '\\|')));
+  if (!rijen.length) return '';
+  const regel = cellen => '| ' + cellen.join(' | ') + ' |';
+  return [regel(rijen[0]), regel(rijen[0].map(() => '---'))].concat(rijen.slice(1).map(regel)).join('\n');
+}
+
 function htmlToMarkdown(html) {
-  const blokken = [...html.matchAll(/<(p|h3|ul|ol)>([\s\S]*?)<\/\1>/g)];
+  const blokken = [...html.matchAll(/<(p|h3|ul|ol|table)>([\s\S]*?)<\/\1>/g)];
   return blokken.map(([, tag, inhoud]) => {
     if (tag === 'p') return inlineToMd(inhoud);
     if (tag === 'h3') return '### ' + inlineToMd(inhoud);
+    if (tag === 'table') return tableToMd(inhoud);
     const items = [...inhoud.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => inlineToMd(m[1]));
     return tag === 'ul'
       ? items.map(i => '- ' + i).join('\n')
@@ -130,6 +141,10 @@ article section{margin-bottom:1.9rem}
 article h2{font-size:1.25rem;font-weight:700;margin-bottom:.6rem;color:#1a1a2e;scroll-margin-top:1rem}
 article p{font-size:.98rem;color:#333;margin-bottom:.8rem}
 article a{color:#d14413}
+article table{display:block;overflow-x:auto;border-collapse:collapse;width:100%;margin:.4rem 0 1rem;font-size:.88rem;background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+article th,article td{padding:.55rem .75rem;text-align:left;border-bottom:1px solid #eee;white-space:nowrap}
+article th{background:#fafaf7;font-weight:700;color:#1a1a2e;font-size:.8rem}
+article tr:last-child td{border-bottom:none}
 .faq-sectie{margin-top:2.5rem;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:1.4rem 1.6rem}
 .faq-sectie h2{font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:#1a1a2e}
 details{border-top:1px solid #eee;padding:.85rem 0}

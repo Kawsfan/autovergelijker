@@ -2,6 +2,7 @@
 
 Praktische gidsen over auto kopen, verkopen en onderhoud, geschreven door de Carkijker-redactie.
 
+- [Grootste stationwagens: kofferbak in liters en tweedehandsprijzen](https://carkijker.nl/artikelen/grootste-stationwagens-kofferbak-liters/): De grootste stationwagens op een rij: Superb Combi, Passat Variant, E-Klasse Estate en 9 andere, met kofferbak in liters, aanbod en mediaanprijs. (Kopen, bijgewerkt 6 december 2026, 6 min)
 - [Tweedehands SUV onder €15.000: 6 ruime gezinsauto's vergeleken](https://carkijker.nl/artikelen/beste-gezinsauto-suv-onder-15000-euro/): Tweedehands SUV onder €15.000: 5.217 advertenties vergeleken. Middelste vraagprijs €9.900, met kofferruimte, Isofix en aandachtspunten per gezinsmodel. (Kopen, bijgewerkt 30 november 2026, 7 min)
 - [Tweedehands Tesla Model 3 kopen: prijzen, accu en uitvoeringen](https://carkijker.nl/artikelen/tweedehands-tesla-model-3-kopen/): Een tweedehands Tesla Model 3 kost meestal rond €24.950 (359 advertenties). Prijzen per bouwjaar, accu-degradatie, SoH uitlezen en de beste uitvoering. (Elektrisch rijden, bijgewerkt 28 november 2026, 7 min)
 - [Tweedehands BMW 3 Serie kopen: prijzen en aandachtspunten](https://carkijker.nl/artikelen/tweedehands-bmw-3-serie-kopen/): Een tweedehands BMW 3 Serie kost meestal rond €16.950. Prijzen per bouwjaar voor F30 en G20, plus welke motoren (N20, N47) je beter kunt vermijden. (Kopen, bijgewerkt 27 november 2026, 6 min)

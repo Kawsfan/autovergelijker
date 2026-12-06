@@ -12,7 +12,7 @@
   "secties": [
     {
       "kop": "Waarom een stationwagon in plaats van een SUV of hatchback?",
-      "html": "<p>Een stationwagon (ook wel 'combi' of 'break' genoemd) deelt onderstel en motor met de hatchback-versie van hetzelfde model, maar heeft een verlengd dak voor extra bagageruimte: vaak 30 tot 50% meer dan de hatchback, en in veel gevallen vergelijkbaar met een compacte SUV. Het voordeel: een stationwagon is doorgaans lichter en aerodynamischer dan een SUV, wat zich vertaalt in lager brandstofverbruik en een gunstigere aanschafprijs bij hetzelfde bouwjaar en dezelfde kilometerstand. Voor wie veel bagageruimte nodig heeft maar niet de meerprijs van een SUV wil betalen, biedt een stationwagon vaak de meeste ruimte voor het geld.</p>"
+      "html": "<p>Een stationwagon (ook wel 'combi' of 'break' genoemd) deelt onderstel en motor met de hatchback-versie van hetzelfde model, maar heeft een verlengd dak voor extra bagageruimte: vaak 30 tot 50% meer dan de hatchback, en in veel gevallen vergelijkbaar met een compacte SUV. Het voordeel: een stationwagon is doorgaans lichter en aerodynamischer dan een SUV, wat zich vertaalt in lager brandstofverbruik en een gunstigere aanschafprijs bij hetzelfde bouwjaar en dezelfde kilometerstand. Voor wie veel bagageruimte nodig heeft maar niet de meerprijs van een SUV wil betalen, biedt een stationwagon vaak de meeste ruimte voor het geld. Gaat het je vooral om de meeste liters, bekijk dan <a href=\"/artikelen/grootste-stationwagens-kofferbak-liters/\">de grootste stationwagens met hun kofferbak in liters</a>.</p>"
     },
     {
       "kop": "1. Ford Focus Wagon: de grootste keuze op de tweedehandsmarkt",
@@ -66,8 +66,17 @@
     }
   ],
   "gerelateerd": [
-    { "label": "De complete checklist voor het kopen van een tweedehands auto", "url": "/artikelen/tweedehands-auto-kopen-checklist/" },
-    { "label": "Dealscore uitgelegd: zo herken je een goede autodeal", "url": "/artikelen/dealscore-uitgelegd/" },
-    { "label": "Bekijk het volledige occasion-aanbod", "url": "/occasions/" }
+    {
+      "label": "De complete checklist voor het kopen van een tweedehands auto",
+      "url": "/artikelen/tweedehands-auto-kopen-checklist/"
+    },
+    {
+      "label": "Dealscore uitgelegd: zo herken je een goede autodeal",
+      "url": "/artikelen/dealscore-uitgelegd/"
+    },
+    {
+      "label": "Bekijk het volledige occasion-aanbod",
+      "url": "/occasions/"
+    }
   ]
 }
