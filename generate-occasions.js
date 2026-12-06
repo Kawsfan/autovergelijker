@@ -100,7 +100,7 @@ const FOTO_FOUT_SCRIPT = '<script>' + fotoLeegHtml.toString() + 'const FOTO_ICOO
 const DEAL_TIP_SCRIPT = '<script>function _toggleDealTip(event){event.preventDefault();event.stopPropagation();var el=event.currentTarget;var was=el.classList.contains("tip-open");document.querySelectorAll(".auto-deal-pill.tip-open").forEach(function(p){p.classList.remove("tip-open");});if(!was)el.classList.add("tip-open");}document.addEventListener("click",function(e){if(!e.target.closest(".auto-deal-pill")){document.querySelectorAll(".auto-deal-pill.tip-open").forEach(function(p){p.classList.remove("tip-open");});}});<\/script>';
 const MIN_MERK_COUNT = 3;
 const MIN_MODEL_COUNT = 2;
-const MAX_MODELS     = 10;
+const MAX_MODELS     = 16; // was 10; numerieke modellen (208, 3008, Mazda 3) zouden anders bestaande pagina's (e-208, Rifter) verdringen
 
 // Huisstijl-tokens, gelijk aan de CSS custom properties in index.html
 // (--oranje, --donker, --tekst, --bg, ...). Deze pagina's zijn losse
@@ -412,6 +412,27 @@ function getStats(filtered) {
   };
 }
 
+// Merk -> Wikidata-item, voor sameAs in de Brand-markup. Zo weten zoek- en
+// AI-machines dat /occasions/xpeng/ over het automerk Xpeng gaat. Alleen
+// ID's die met de hand in Wikidata zijn nagekeken; aanvullen mag, gokken niet.
+const MERK_WIKIDATA = {
+  'xpeng': 'Q63035278',
+  'omoda': 'Q118646009',
+  'jaecoo': 'Q124255702',
+};
+function merkBrandSchema(merkSlug, naam) {
+  const b = { '@type': 'Brand', 'name': naam };
+  if (merkSlug && MERK_WIKIDATA[merkSlug]) b.sameAs = 'https://www.wikidata.org/wiki/' + MERK_WIKIDATA[merkSlug];
+  return b;
+}
+
+// Dunne pagina's (weinig aanbod en geen eigen tekst) krijgen noindex,follow:
+// bereikbaar voor bezoekers en interne links, maar niet in de index en niet in
+// de sitemap. Ze gaan vanzelf de index in zodra het aanbod groeit of er een
+// MERK_TIPS/MERK_INTRO/MODEL_INTRO-tekst bij komt.
+const MIN_INDEX_COUNT = 10;
+const NOINDEX_PATHS = new Set();
+
 function buildPage({ merkSlug, modelSlug, modelNaam, filtered, listings }) {
   const merkName  = merkSlug  ? slugToDisplay(merkSlug)  : 'Alle merken';
   const modelName = modelSlug ? (modelNaam || cap(modelSlug)) : null;
@@ -434,7 +455,7 @@ function buildPage({ merkSlug, modelSlug, modelNaam, filtered, listings }) {
   const schemaItems = filtered.slice(0, 12).map(function(a, i) {
     const item = {
       '@type': 'Car', 'name': a.titel || merkName,
-      'brand': { '@type': 'Brand', 'name': a.merk || merkName },
+      'brand': merkBrandSchema(merkSlug, a.merk || merkName),
       'offers': { '@type': 'Offer', 'price': a.prijs, 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock' },
     };
     if (a.url)         item.offers.url = a.url;
@@ -445,6 +466,7 @@ function buildPage({ merkSlug, modelSlug, modelNaam, filtered, listings }) {
     return { '@type': 'ListItem', position: i + 1, item: item };
   });
   const schema = { '@context': 'https://schema.org', '@type': 'ItemList', 'name': pageTitle, 'numberOfItems': filtered.length, 'itemListElement': schemaItems };
+  if (merkSlug) schema.about = merkBrandSchema(merkSlug, merkName);
   const bcItems = [
     { '@type': 'ListItem', position: 1, name: 'Carkijker', item: SITE_ORIGIN + '/' },
     { '@type': 'ListItem', position: 2, name: 'Occasions',       item: SITE_ORIGIN + '/occasions/' },
@@ -516,6 +538,10 @@ function buildPage({ merkSlug, modelSlug, modelNaam, filtered, listings }) {
     const mc = {}, namen = {}, prefixen = new Set();
     filtered.forEach(function(a){
       const words = (a.titel||'').toLowerCase().split(' ');
+      if (words.length>1 && /^\d+$/.test(words[1]) && a.model && slugifyModel(a.model) === words[1]) {
+        // Numeriek model dat de scraper herkent (Peugeot 208, Omoda 5): zie main().
+        mc[words[1]]=(mc[words[1]]||0)+1; namen[words[1]]=a.model; return;
+      }
       if (words.length>1){const m=words[1];if(m&&m.length>1&&!/^\d+$/.test(m)){
         // Zelfde regel als bij het aanmaken van de modelpagina's (zie main()):
         // modellen van twee woorden krijgen hun volledige slug.
@@ -580,10 +606,12 @@ const MERK_INTRO = {
 };
 
   // Merk-specifieke kooptips
-  var MERK_TIPS = {"bmw":"Vraag bij een tweedehands BMW naar de BMW Online Service History en controleer of de grote beurten bij 60.000, 90.000 en 120.000 km bij een erkend bedrijf zijn gedaan. Reparaties zijn duur, dus een BOVAG- of ANWB-keuring is bij een BMW het geld waard.","audi":"De 7-traps S tronic in benzineversies van voor 2016 schakelt bij wegrijden soms schokkerig, een bekende klacht. Controleer de 2.0 TFSI op olielekken en vraag naar de staat van de distributieketting. Exemplaren met volledige Audi-dealerhistorie houden hun waarde beter.","volkswagen":"Een Volkswagen-occasion is betrouwbaar als het onderhoud aantoonbaar is. De 7-traps DSG in benzineversies van voor 2015 kan schokkerig schakelen; soms is een software-update of nieuwe koppeling nodig. Bij de 1.4 en 1.8 TSI vraagt de distributieketting boven 150.000 km aandacht. Met volledige beurthistorie halen VW's vaak 250.000 km.","vw":"Een Volkswagen-occasion is betrouwbaar als het onderhoud aantoonbaar is. Let op de 7-traps DSG in benzineversies van voor 2015 (koppelingslijtage) en vraag de beurthistorie op. Goed onderhouden exemplaren halen vaak 250.000 km.","toyota":"Toyota staat al jaren bovenaan in betrouwbaarheidsonderzoeken, en dat zie je terug in de onderhoudskosten. De hybrides (Yaris, Corolla, RAV4) rijden zuinig en hebben weinig ingrijpend onderhoud nodig. De 8-jarige fabrieksgarantie op de hybride-accu gaat bij occasions jonger dan 8 jaar mee naar de nieuwe eigenaar.","volvo":"De 2.0 Drive-E turbomotor (alle modellen na 2014) heeft regelmatig onderhoud aan turbo en koelsysteem nodig; vraag naar recente beurten. Kies bij voorkeur een exemplaar met Volvo-servicehistorie dat niet ouder is dan 10 jaar, want reparaties bij een officiële dealer zijn duur.","mercedes":"Elektrische systemen zoals luchtvering, navigatie en elektrische stoelverstelling zijn bij een tweedehands Mercedes duur om te repareren. Vraag de volledige servicehistorie op en laat vóór aankoop de storingen uitlezen. Modellen van 2015 of jonger hebben duidelijk minder problemen.","mercedes-benz":"Vraag de volledige servicehistorie op en laat vóór aankoop de storingen uitlezen: elektrische systemen zijn bij een defect duur om te repareren. Modellen van 2015 of jonger zijn duidelijk betrouwbaarder.","ford":"Ford-occasions zijn scherp geprijsd en onderdelen zijn overal verkrijgbaar. Vermijd de 6-traps PowerShift-automaat in Focus en Fiesta van voor 2018: koppelingsslijtage bij lage kilometerstanden is een veelgehoorde klacht. Een handbak of een recentere automaat is veiliger.","renault":"De Zoe is populair als occasion, maar check hoe de accu geregeld is: bij vroege modellen (2013-2016) werd de accu vaak gehuurd. Zorg dat dat contract is afgekocht, of vraag naar de maandelijkse huurkosten. Benzine- en dieselversies van Clio, Megane en Kadjar zijn betrouwbaar bij aantoonbaar onderhoud.","opel":"Opel is scherp geprijsd. Controleer bij exemplaren van voor 2018 de wielkasten en dorpels op roest. Onderdelen zijn goed verkrijgbaar en niet duur. Bij een Opel ouder dan 6 jaar is een onafhankelijke keuring sterk aan te raden.","kia":"Kia geeft 7 jaar fabrieksgarantie, en die gaat over op de volgende eigenaar. Laat bij aankoop in het Kia-systeem opzoeken hoeveel garantie er nog resteert; dat maakt de auto later ook makkelijker te verkopen.","hyundai":"Hyundai geeft 5 jaar fabrieksgarantie die overdraagbaar is: check bij aankoop hoeveel er nog over is. Voor elektrische modellen zoals de Ioniq 5 en Kona Electric groeit de tweedehandsmarkt; controleer het actuele accubereik via de Hyundai BlueLink-app.","tesla":"Kies een Model 3 of Model Y met minimaal 85% accucapaciteit en controleer of de 8-jarige accugarantie nog loopt; die is overdraagbaar. Model 3 en Model Y hebben het minste onderhoud nodig.","porsche":"Bij de 911 met M96/M97-motor zijn het IMS-lager en de RMS-afdichting bekende aandachtspunten. Vraag bij een Macan met PDK-bak naar de laatste olieservice."};
+  var MERK_TIPS = {"bmw":"Vraag bij een tweedehands BMW naar de BMW Online Service History en controleer of de grote beurten bij 60.000, 90.000 en 120.000 km bij een erkend bedrijf zijn gedaan. Reparaties zijn duur, dus een BOVAG- of ANWB-keuring is bij een BMW het geld waard.","audi":"De 7-traps S tronic in benzineversies van voor 2016 schakelt bij wegrijden soms schokkerig, een bekende klacht. Controleer de 2.0 TFSI op olielekken en vraag naar de staat van de distributieketting. Exemplaren met volledige Audi-dealerhistorie houden hun waarde beter.","volkswagen":"Een Volkswagen-occasion is betrouwbaar als het onderhoud aantoonbaar is. De 7-traps DSG in benzineversies van voor 2015 kan schokkerig schakelen; soms is een software-update of nieuwe koppeling nodig. Bij de 1.4 en 1.8 TSI vraagt de distributieketting boven 150.000 km aandacht. Met volledige beurthistorie halen VW's vaak 250.000 km.","vw":"Een Volkswagen-occasion is betrouwbaar als het onderhoud aantoonbaar is. Let op de 7-traps DSG in benzineversies van voor 2015 (koppelingslijtage) en vraag de beurthistorie op. Goed onderhouden exemplaren halen vaak 250.000 km.","toyota":"Toyota staat al jaren bovenaan in betrouwbaarheidsonderzoeken, en dat zie je terug in de onderhoudskosten. De hybrides (Yaris, Corolla, RAV4) rijden zuinig en hebben weinig ingrijpend onderhoud nodig. De 8-jarige fabrieksgarantie op de hybride-accu gaat bij occasions jonger dan 8 jaar mee naar de nieuwe eigenaar.","volvo":"De 2.0 Drive-E turbomotor (alle modellen na 2014) heeft regelmatig onderhoud aan turbo en koelsysteem nodig; vraag naar recente beurten. Kies bij voorkeur een exemplaar met Volvo-servicehistorie dat niet ouder is dan 10 jaar, want reparaties bij een officiële dealer zijn duur.","mercedes":"Elektrische systemen zoals luchtvering, navigatie en elektrische stoelverstelling zijn bij een tweedehands Mercedes duur om te repareren. Vraag de volledige servicehistorie op en laat vóór aankoop de storingen uitlezen. Modellen van 2015 of jonger hebben duidelijk minder problemen.","mercedes-benz":"Vraag de volledige servicehistorie op en laat vóór aankoop de storingen uitlezen: elektrische systemen zijn bij een defect duur om te repareren. Modellen van 2015 of jonger zijn duidelijk betrouwbaarder.","ford":"Ford-occasions zijn scherp geprijsd en onderdelen zijn overal verkrijgbaar. Vermijd de 6-traps PowerShift-automaat in Focus en Fiesta van voor 2018: koppelingsslijtage bij lage kilometerstanden is een veelgehoorde klacht. Een handbak of een recentere automaat is veiliger.","renault":"De Zoe is populair als occasion, maar check hoe de accu geregeld is: bij vroege modellen (2013-2016) werd de accu vaak gehuurd. Zorg dat dat contract is afgekocht, of vraag naar de maandelijkse huurkosten. Benzine- en dieselversies van Clio, Megane en Kadjar zijn betrouwbaar bij aantoonbaar onderhoud.","opel":"Opel is scherp geprijsd. Controleer bij exemplaren van voor 2018 de wielkasten en dorpels op roest. Onderdelen zijn goed verkrijgbaar en niet duur. Bij een Opel ouder dan 6 jaar is een onafhankelijke keuring sterk aan te raden.","kia":"Kia geeft 7 jaar fabrieksgarantie, en die gaat over op de volgende eigenaar. Laat bij aankoop in het Kia-systeem opzoeken hoeveel garantie er nog resteert; dat maakt de auto later ook makkelijker te verkopen.","hyundai":"Hyundai geeft 5 jaar fabrieksgarantie die overdraagbaar is: check bij aankoop hoeveel er nog over is. Voor elektrische modellen zoals de Ioniq 5 en Kona Electric groeit de tweedehandsmarkt; controleer het actuele accubereik via de Hyundai BlueLink-app.","tesla":"Kies een Model 3 of Model Y met minimaal 85% accucapaciteit en controleer of de 8-jarige accugarantie nog loopt; die is overdraagbaar. Model 3 en Model Y hebben het minste onderhoud nodig.","xpeng":"Xpeng verkoopt in Nederland via een agentuurmodel met Emil Frey als verkoop- en servicepartner. De standaard fabrieksgarantie is 5 jaar of 120.000 km; sommige G6-, G9- en P7-exemplaren kregen bij introductie 7 jaar of 160.000 km mee, dus vraag na wat er voor deze auto geldt. Op de accu zit doorgaans 8 jaar of 160.000 km. Vraag bij een occasion om een recent SOH-rapport (State of Health): veel aanbieders noemen het al in de titel, en onder 90% hoort dat terug te komen in de prijs.","omoda":"Omoda (een merk van Chery) is sinds 2025 in Nederland te koop. Op elke Omoda zit 7 jaar of 150.000 km fabrieksgarantie, en de aandrijfaccu heeft 8 jaar of 160.000 km. Die garantie gaat over op de volgende eigenaar. De Omoda 5 bestaat volledig elektrisch (EV) en als hybride (SHS-H); controleer dus welke aandrijving je koopt, want de prijzen lopen flink uiteen.","jaecoo":"Jaecoo is het SUV-merk van Chery en kwam in augustus 2025 naar Nederland, met de Jaecoo 7 als plug-inhybride. Er zit 7 jaar of 150.000 km fabrieksgarantie op en 8 jaar of 160.000 km op de accu. Omdat het merk zo nieuw is, zijn de meeste occasions demo- of voorraadauto's: vergelijk ze met de nieuwprijs.","porsche":"Bij de 911 met M96/M97-motor zijn het IMS-lager en de RMS-afdichting bekende aandachtspunten. Vraag bij een Macan met PDK-bak naar de laatste olieservice."};
   var kooptip = merkSlug ? MERK_TIPS[merkSlug] || '' : '';
   var modelIntro = (merkSlug && modelSlug) ? (MODEL_INTRO[merkSlug+'|'+modelSlug] || '') : '';
   var merkIntro = (merkSlug && !modelSlug) ? (MERK_INTRO[merkSlug] || '') : '';
+  const dunnePagina = !!merkSlug && filtered.length < MIN_INDEX_COUNT && !kooptip && !modelIntro && !merkIntro;
+  if (dunnePagina) NOINDEX_PATHS.add(canonicalPath.slice(1));
 
   const geoText = merkSlug && filtered.length > 0
     ? '<section class="geo-section" aria-label="Marktinformatie '+merkName+'">' +
@@ -640,6 +668,7 @@ const MERK_INTRO = {
     '  <title>'+pageTitle+'</title>\n' +
     '  <meta name="description" content="'+metaDesc+'">\n' +
     '  <link rel="canonical" href="'+SITE_ORIGIN+canonicalPath+'">\n' +
+    (dunnePagina ? '  <meta name="robots" content="noindex,follow">\n' : '') +
     '  <script type="application/ld+json">'+safeJsonLd(schema)+'<\/script>\n' +
     '  <script type="application/ld+json">'+safeJsonLd(bcSchema)+'<\/script>\n' +
     (faqSchema ? '  <script type="application/ld+json">'+safeJsonLd(faqSchema)+'<\/script>\n' : '') +
@@ -1335,7 +1364,17 @@ function main() {
         // strippen vóór de puur-numerieke check, anders glipt zo'n aanduiding
         // er als "model" doorheen terwijl het gewoon een getal is.
         const m = (w[idx]||'').replace(/[#?]/g,'').replace(/,+$/,'');
-        if (m && m.length>1 && !/^\d+$/.test(m)) {
+        // Puur numerieke modellen (Peugeot 208, Mazda 3, Omoda 5, Jaecoo 7,
+        // Fiat 500) vielen hier altijd af, omdat een los getal in een titel
+        // ook een bouwjaar of motorinhoud kan zijn. Herkent de scraper het
+        // getal echter als model (a.model), dan is het wel een model: filter
+        // die pagina dan op a.model i.p.v. op het titelwoord, zodat "208" niet
+        // ook de "e-208"-advertenties meeneemt.
+        const msNum = (m && /^\d+$/.test(m) && a.model) ? slugifyModel(a.model) : '';
+        if (msNum && msNum === m) {
+          samengesteld[m] = a.model; a._modelSlug = m;
+          mc[m] = (mc[m]||0) + 1;
+        } else if (m && m.length>1 && !/^\d+$/.test(m)) {
           // Modellen van twee woorden ("Model 3", "Range Rover", "Santa Fe"):
           // het eerste titelwoord alleen is dan te grof en gooit bv. Tesla
           // Model 3, Y, S en X op één pagina /tesla/model/. Begint het door de
@@ -1478,7 +1517,14 @@ function main() {
     const today = new Date().toISOString().slice(0,10);
     const base = 'https://carkijker.nl/';
     const vasteUrls = ['occasions/', 'tco/', 'inruilwaarde/', 'kentekencheck/', 'marktanalyse/', 'over-ons/'];
-    const allUrls = [...vasteUrls, ...generatedMerkUrls, ...generatedStadUrls];
+    const allUrls = [...vasteUrls, ...generatedMerkUrls, ...generatedStadUrls]
+      .filter(function(u){ return !NOINDEX_PATHS.has(decodeURIComponent(u)); });
+    let removed = 0;
+    NOINDEX_PATHS.forEach(function(u){
+      const parts = u.split('/').map(encodeURIComponent).join('/');
+      const re = new RegExp('\\n?\\s*<url><loc>' + (base + parts).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</loc>.*?</url>', 'g');
+      const voor = sitemap.length; sitemap = sitemap.replace(re, ''); if (sitemap.length < voor) removed++;
+    });
     let added = 0;
     for (const u of allUrls) {
       const full = base + u;
@@ -1493,7 +1539,7 @@ function main() {
       }
     }
     fs.writeFileSync(sitemapPath, sitemap, 'utf-8');
-    console.log('Sitemap bijgewerkt: '+added+' nieuwe URLs (van '+allUrls.length+' gecontroleerd)');
+    console.log('Sitemap bijgewerkt: '+added+' nieuwe URLs (van '+allUrls.length+' gecontroleerd), '+removed+' noindex-pagina\'s verwijderd');
   }
 
   console.log('\nKlaar: '+pageCount+' pagina\'s gegenereerd in '+OUT_DIR);
