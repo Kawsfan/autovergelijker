@@ -129,6 +129,13 @@ const OCC_STYLE =
   '.model-link:hover{border-color:#d14413}.model-link span{color:#aaa;font-size:.78rem}' +
   '.back-link{display:inline-block;margin-top:2rem;color:#d14413;font-size:.875rem;text-decoration:none;font-weight:600}' +
   '.empty{text-align:center;padding:3rem;color:#888}' +
+  '.model-tabel{margin:0 0 1.5rem;padding:1.25rem;background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,.07);box-shadow:0 1px 4px rgba(0,0,0,.06)}' +
+  '.model-tabel h2{font-size:1rem;margin-bottom:.4rem;color:#1a1a2e}.model-tabel>p{font-size:.875rem;color:#444;line-height:1.6;margin-bottom:.75rem}' +
+  '.tabel-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.model-tabel table{width:100%;border-collapse:collapse;font-size:.85rem;white-space:nowrap}' +
+  '.model-tabel th{text-align:left;font-size:.72rem;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.03em;padding:.4rem .6rem;border-bottom:1px solid #eee}' +
+  '.model-tabel td{padding:.5rem .6rem;border-bottom:1px solid #f3f3f0;font-variant-numeric:tabular-nums}.model-tabel tr:last-child td{border-bottom:none}' +
+  '.model-tabel td a{color:#d14413;text-decoration:none}.model-tabel td:first-child a{font-weight:600;color:#1a1a2e}' +
+  '.model-tabel .tabel-noot{font-size:.75rem;color:#888;margin:.6rem 0 0}' +
   '.geo-section{margin-top:2rem;padding:1.25rem;background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,.07);box-shadow:0 1px 4px rgba(0,0,0,.06)}' +
   '.geo-section h2{font-size:1rem;margin-bottom:.5rem;color:#1a1a2e}.geo-section p{font-size:.875rem;color:#444;line-height:1.6}' +
   '.geo-section h3{color:#333}.geo-section a{color:#d14413}' +
@@ -436,7 +443,47 @@ function merkBrandSchema(merkSlug, naam) {
 const MIN_INDEX_COUNT = 10;
 const NOINDEX_PATHS = new Set();
 
-function buildPage({ merkSlug, modelSlug, modelNaam, filtered, listings }) {
+// Prijzen per model op de merkpagina. Merkpagina's ranken in Search Console
+// slecht (positie ~46) terwijl de marktanalyse-pagina's op ~10 staan: een
+// lijst auto's heeft iedere concurrent, de cijfers per model niet. Alleen
+// modellen met een eigen modelpagina (die bestaan dus ook in /marktanalyse/).
+const MIN_TABEL_PRIJS = 500; // lagere vraagprijzen zijn vrijwel altijd schade-, onderdelen- of lokprijzen
+function mediaanVan(arr) { const s = arr.slice().sort(function(a, b){ return a - b; }); return s.length ? s[Math.floor(s.length / 2)] : null; }
+function modelPrijsRijen(groepen) {
+  return (groepen || []).slice().sort(function(a, b){ return b.items.length - a.items.length; }).map(function(g) {
+    // Lease-overnames staan met een maandbedrag als prijs in de data.
+    const prijzen = g.items.filter(function(a){ return a.prijs >= MIN_TABEL_PRIJS && !/lease|overname/i.test(a.titel || ''); })
+      .map(function(a){ return a.prijs; }).sort(function(a, b){ return a - b; });
+    if (prijzen.length < 2) return null;
+    // Instapprijs: bij 20+ advertenties het 5e percentiel, zodat één sloopauto
+    // of lokprijs niet de "vanaf"-prijs in tabel en meta-description bepaalt.
+    const instap = prijzen.length >= 20 ? prijzen[Math.floor(prijzen.length * 0.05)] : prijzen[0];
+    return {
+      slug: g.slug, naam: g.naam, aantal: g.items.length,
+      vanaf: instap, mediaan: mediaanVan(prijzen),
+      jaar: mediaanVan(g.items.map(function(a){ return a.jaar; }).filter(Boolean)),
+      km: mediaanVan(g.items.map(function(a){ return a.km; }).filter(Boolean)),
+    };
+  }).filter(Boolean);
+}
+function modelPrijsTabelHtml(merkSlug, merkName, rijen) {
+  if (rijen.length < 2) return '';
+  const goedkoopst = rijen.slice().sort(function(a, b){ return a.mediaan - b.mediaan; })[0];
+  const duurst = rijen.slice().sort(function(a, b){ return b.mediaan - a.mediaan; })[0];
+  return '<section class="model-tabel" aria-label="Prijzen per model">' +
+    '<h2>Wat kost een tweedehands ' + merkName + '? Prijzen per model</h2>' +
+    '<p>Van de ' + rijen.length + ' meest aangeboden ' + merkName + '-modellen is de ' + escHtml(goedkoopst.naam) + ' het goedkoopst, met een mediaanprijs van &euro; ' + fmt(goedkoopst.mediaan) +
+    (duurst.slug !== goedkoopst.slug ? '. De ' + escHtml(duurst.naam) + ' is het duurst: de helft vraagt meer dan &euro; ' + fmt(duurst.mediaan) : '') + '.</p>' +
+    '<div class="tabel-scroll"><table><thead><tr><th>Model</th><th>Aanbod</th><th>Instapprijs</th><th>Mediaanprijs</th><th>Mediaan bouwjaar</th><th>Mediaan km</th></tr></thead><tbody>' +
+    rijen.map(function(r) {
+      return '<tr><td><a href="/occasions/' + merkSlug + '/' + r.slug + '/">' + escHtml(r.naam) + '</a></td><td>' + r.aantal + '</td><td>&euro; ' + fmt(r.vanaf) + '</td><td><a href="/marktanalyse/' + merkSlug + '/' + r.slug + '/">&euro; ' + fmt(r.mediaan) + '</a></td><td>' + (r.jaar || '–') + '</td><td>' + (r.km ? fmt(r.km) + ' km' : '–') + '</td></tr>';
+    }).join('') +
+    '</tbody></table></div>' +
+    '<p class="tabel-noot">Instapprijs: bij 20 of meer advertenties zit 5% van het aanbod hieronder, anders de goedkoopste advertentie (lease-overnames en prijzen onder &euro; ' + fmt(MIN_TABEL_PRIJS) + ' tellen niet mee). Mediaan: de helft van het aanbod zit eronder. Klik op een mediaanprijs voor het prijsverloop en de afschrijving van dat model.</p>' +
+    '</section>';
+}
+
+function buildPage({ merkSlug, modelSlug, modelNaam, filtered, listings, modelGroepen }) {
   const merkName  = merkSlug  ? slugToDisplay(merkSlug)  : 'Alle merken';
   const modelName = modelSlug ? (modelNaam || cap(modelSlug)) : null;
   const { gemPrijs, medPrijs, medKm, goedkoop } = getStats(filtered);
@@ -448,12 +495,19 @@ function buildPage({ merkSlug, modelSlug, modelNaam, filtered, listings }) {
     : merkSlug
       ? 'Tweedehands ' + merkName + ' kopen: ' + fmt(filtered.length) + ' occasions | Carkijker'
       : 'Tweedehands auto kopen: ' + fmt(listings.length) + ' occasions van 6 platforms | Carkijker';
-  const metaDesc = [
+  const tabelRijen = (merkSlug && !modelSlug) ? modelPrijsRijen(modelGroepen) : [];
+  const topRijen = tabelRijen.slice(0, 3);
+  const metaDesc = topRijen.length >= 2
+    ? fmt(filtered.length) + ' tweedehands ' + merkName + '-occasions van 6 sites naast elkaar. ' +
+      topRijen.map(function(r){ return r.naam + ' vanaf &euro; ' + fmt(r.vanaf); }).join(', ') +
+      '. Per model de mediaanprijs en km-stand, per auto een dealscore.'
+    : [
     filtered.length + ' tweedehands ' + merkName + (modelName ? ' ' + modelName : '') + ' occasions.',
     gemPrijs ? 'Gemiddelde vraagprijs: EUR ' + fmt(gemPrijs) + '.' : '',
     medKm    ? 'Mediaan km-stand: ' + fmt(medKm) + ' km.' : '',
     'Dagelijks bijgewerkt van 6 platforms, waaronder Marktplaats en AutoScout24.',
   ].filter(Boolean).join(' ');
+  const modelTabel = modelPrijsTabelHtml(merkSlug, merkName, tabelRijen);
 
   const schemaItems = filtered.slice(0, 12).map(function(a, i) {
     const item = {
@@ -654,6 +708,14 @@ const MERK_INTRO = {
       'name': 'Waar kan ik een tweedehands ' + merkName + (modelName ? ' ' + modelName : '') + ' kopen?',
       'acceptedAnswer': { '@type': 'Answer', 'text': 'Carkijker toont ' + filtered.length + ' tweedehands ' + merkName + (modelName ? ' ' + modelName : '') + ' occasions van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader op één plek. Het aanbod wordt dagelijks bijgewerkt.' }
     });
+    if (tabelRijen.length >= 2) {
+      const gs = tabelRijen.slice().sort(function(a, b){ return a.mediaan - b.mediaan; });
+      faqItems.push({
+        '@type': 'Question',
+        'name': 'Welk ' + merkName + '-model is tweedehands het goedkoopst?',
+        'acceptedAnswer': { '@type': 'Answer', 'text': 'Van de ' + gs.length + ' meest aangeboden ' + merkName + '-modellen op Carkijker heeft de ' + gs[0].naam + ' de laagste mediaanprijs: EUR ' + fmt(gs[0].mediaan) + ' (' + gs[0].aantal + ' advertenties). Daarna volgen de ' + gs[1].naam + ' (EUR ' + fmt(gs[1].mediaan) + ')' + (gs[2] ? ' en de ' + gs[2].naam + ' (EUR ' + fmt(gs[2].mediaan) + ')' : '') + '.' }
+      });
+    }
     if (trend) faqItems.push({
       '@type': 'Question',
       'name': 'Wordt een tweedehands ' + merkName + (modelName ? ' ' + modelName : '') + ' duurder of goedkoper?',
@@ -690,6 +752,7 @@ const MERK_INTRO = {
     ((!merkSlug && CHINA_HUB_ACTIEF) ? '  <p style="margin:-.25rem 0 1rem;font-size:.875rem"><a href="/occasions/'+CHINA_HUB_SLUG+'/" style="color:#d14413">Tweedehands Chinese elektrische auto\'s: BYD, MG, Xpeng en meer &rarr;</a></p>\n' : '') +
     (stedenLinks?'  <h2 style="font-size:.95rem;font-weight:700;color:#1a1a2e;margin-bottom:.5rem">Occasions per stad</h2>\n  <div class="model-nav">'+stedenLinks+'</div>\n':'') +
     (modelLinks?'  <div class="model-nav">'+modelLinks+'</div>\n':'') +
+    (modelTabel?'  '+modelTabel+'\n':'') +
     ((!merkSlug) ? '  <section style="background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:1.25rem 1.5rem;margin-bottom:1.25rem">' +'<h2 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;color:#1a1a2e">Tweedehands auto kopen in Nederland</h2>' +'<p style="font-size:.875rem;color:#444;line-height:1.6">Carkijker toont dagelijks bijgewerkte occasions van <strong>Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader</strong> op &eacute;&eacute;n plek. Vergelijk '+listings.length+' tweedehands auto&rsquo;s op prijs, km-stand en merk. Klik op een merk om het volledige aanbod te zien, of ga terug naar de <a href="/" style="color:#d14413">live zoekmachine</a> voor uitgebreide filters.</p>' +'</section>\n' : '') +'  <div class="auto-grid" id="aanbod">'+(cards||'<p class="empty">Geen occasions gevonden voor deze combinatie. Probeer een andere merk- of modelcombinatie, of bekijk het <a href="/occasions/" style="color:#d14413">volledige aanbod</a>.</p>')+'</div>\n' +
     geoText +
     '  <a href="/" class="back-link">&larr; Terug naar live zoeken</a>\n' +
@@ -697,7 +760,7 @@ const MERK_INTRO = {
 }
 
 const STEDEN = {
-  "amsterdam":  { naam: "Amsterdam",  regio: "Noord-Holland", tekst: "Binnen de A10 geldt een milieuzone voor oudere dieselauto's. Check met het kenteken op milieuzones.nl of een occasion er mag rijden." },
+  "amsterdam":  { naam: "Amsterdam",  regio: "Noord-Holland", en: true, tekst: "Binnen de A10 geldt een milieuzone voor oudere dieselauto's. Check met het kenteken op milieuzones.nl of een occasion er mag rijden." },
   "rotterdam":  { naam: "Rotterdam",  regio: "Zuid-Holland",  tekst: "In Rotterdam staan zowel particuliere verkopers als regionale dealers op het aanbod. Vraag bij een particulier altijd om de onderhoudshistorie en het NAP-rapport." },
   "den-haag":   { naam: "Den Haag",   regio: "Zuid-Holland",  tekst: "Koop je een voormalige leaseauto, controleer dan de kilometerstand via het NAP-rapport of de kentekencheck." },
   "utrecht":    { naam: "Utrecht",    regio: "Utrecht",        tekst: "De parkeerdruk in Utrecht-centrum maakt een compacte auto praktischer dan een grote SUV." },
@@ -1003,8 +1066,32 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
     q: 'Waar vind ik tweedehands auto\'s in ' + stad.naam + '?',
     a: 'Carkijker verzamelt dagelijks occasions uit ' + stad.naam + ' en omgeving van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader op één plek, van zowel particuliere verkopers als dealers.',
   });
-  const faqSchema = faqItems.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faqItems.map(function(f){
-    return { '@type': 'Question', 'name': f.q, 'acceptedAnswer': { '@type': 'Answer', 'text': f.a.replace(/&euro;/g, 'EUR') } };
+  // Engelstalige vragen voor steden met veel expats (STEDEN[..].en). Search
+  // Console: "used cars amsterdam" stond op positie 8 met 1.030 vertoningen en
+  // 0 klikken; titel en pagina waren alleen Nederlands.
+  const enItems = [];
+  if (stad.en && filtered.length > 0) {
+    enItems.push({
+      q: 'How many used cars are for sale in ' + stad.naam + '?',
+      a: 'Carkijker currently lists ' + filtered.length + ' used cars in ' + stad.naam + ' from dealers and private sellers, collected daily from Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack and AutoTrader. Half of them are priced below &euro; ' + fmt(medPrijs) + '.',
+    });
+    enItems.push({
+      q: 'What do I need to buy a used car in the Netherlands?',
+      a: 'To put a car in your name you need a valid ID and an address registered with your municipality (BRP). The ownership transfer is done at the RDW, at a post office with a vehicle registration counter, or by the dealer. Third-party insurance (WA) is mandatory from the moment the car is registered to you, and road tax is billed automatically.',
+    });
+    enItems.push({
+      q: 'How do I check a used car before buying?',
+      a: 'Look up the licence plate in our <a href="/kentekencheck/">kentekencheck</a>: it shows the APK (annual roadworthiness test) expiry date and the NAP odometer verdict. For an older diesel, check on milieuzones.nl whether it may enter the ' + stad.naam + ' low-emission zone.',
+    });
+  }
+  const enHtml = enItems.length
+    ? '<div class="faq-section" lang="en" aria-label="Used cars in ' + stad.naam + ': questions in English">' +
+      '<h2>Used cars in ' + stad.naam + ': buying as an expat</h2>' +
+      enItems.map(function(f){ return '<div class="faq-item"><h3>'+f.q+'</h3><p>'+f.a+'</p></div>'; }).join('') +
+      '</div>'
+    : '';
+  const faqSchema = faqItems.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faqItems.concat(enItems).map(function(f){
+    return { '@type': 'Question', 'name': f.q, 'acceptedAnswer': { '@type': 'Answer', 'text': f.a.replace(/&euro;/g, 'EUR').replace(/<[^>]+>/g, '') } };
   }) } : null;
   const faqHtml = faqItems.length
     ? '<div class="faq-section" aria-label="Veelgestelde vragen over occasions in '+stad.naam+'">' +
@@ -1033,8 +1120,10 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
     OUT_TRACK_SNIPPET +
     FOTO_FOUT_SCRIPT +
     DEAL_TIP_SCRIPT +
-    '<title>Tweedehands auto '+stad.naam+': '+filtered.length+' occasions | Carkijker</title>'+
-    '<meta name="description" content="Bekijk '+filtered.length+' tweedehands auto occasions in '+stad.naam+', '+stad.regio+'. Vergelijk vraagprijzen, kilometerstanden en dealscores.">'+
+    '<title>Tweedehands auto '+stad.naam+(stad.en?' (used cars)':'')+': '+filtered.length+' occasions | Carkijker</title>'+
+    '<meta name="description" content="'+(stad.en
+      ? filtered.length+' tweedehands auto\'s in '+stad.naam+' van dealers en particulieren, dagelijks vergeleken. Used cars in '+stad.naam+' from 6 sites, with prices and mileage side by side.'
+      : 'Bekijk '+filtered.length+' tweedehands auto occasions in '+stad.naam+', '+stad.regio+'. Vergelijk vraagprijzen, kilometerstanden en dealscores.')+'">'+
     '<link rel="canonical" href="https://carkijker.nl/occasions/'+stadSlug+'/">'+
     '<script type="application/ld+json">'+safeJsonLd(stadSchema)+'<\/script>'+
     '<script type="application/ld+json">'+safeJsonLd(stadBcSchema)+'<\/script>'+
@@ -1094,6 +1183,7 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
     '<div class="auto-grid" id="aanbod">'+cards+'</div>'+
     (filtered.length === 0 ? '<p style="color:#666;margin-top:1rem">Geen occasions gevonden in '+stad.naam+'. Bekijk ons <a href="/">volledig aanbod</a>.</p>' : '')+
     faqHtml +
+    enHtml +
     nabijeStedenHtml +
     '</div></body></html>';
 }
@@ -1477,13 +1567,12 @@ function main() {
     if (filtered.length < MIN_MERK_COUNT) return;
     const merkDir = path.join(OUT_DIR, merkSlug);
     fs.mkdirSync(merkDir, { recursive: true });
-    fs.writeFileSync(path.join(merkDir, 'index.html'), buildPage({ merkSlug: merkSlug, modelSlug: null, filtered: filtered, listings: listings }), 'utf-8');
-    pageCount++; console.log('  [OK] /occasions/'+merkSlug+'/ ('+filtered.length+')');
     validTopDirs.add(merkSlug);
     validModelDirs[merkSlug] = new Set();
     validMarktDirs[merkSlug] = new Set();
 
     const mc = {};
+    const modelGroepen = []; // voor de prijstabel op de merkpagina
     const samengesteld = {}; // slug -> modelnaam zoals de scraper die herkent
     const prefixen = new Set();
     // Sla de volledige merknaam over, ook als die uit meerdere woorden bestaat
@@ -1551,7 +1640,9 @@ function main() {
       const modelSlug=me[0];
       const mf=samengesteld[modelSlug]
         ? filtered.filter(function(a){return a._modelSlug===modelSlug;})
-        : filtered.filter(function(a){return (a.titel||'').toLowerCase().includes(modelSlug);});
+        // Heel woord, geen substring: includes('tt') ving ook "Attraction" en
+        // zette zo 685 advertenties op /occasions/audi/tt/.
+        : filtered.filter(function(a){return (a.titel||'').toLowerCase().split(/\s+/).some(function(w){return w.replace(/[#?]/g,'').replace(/,+$/,'')===modelSlug;});});
       const modelNaam=samengesteld[modelSlug]||null;
       if(mf.length<MIN_MODEL_COUNT) return;
       const mDir=path.join(merkDir,modelSlug);
@@ -1559,6 +1650,7 @@ function main() {
       fs.writeFileSync(path.join(mDir,'index.html'),buildPage({merkSlug:merkSlug,modelSlug:modelSlug,modelNaam:modelNaam,filtered:mf,listings:listings}),'utf-8');
       pageCount++; console.log('    [OK] /occasions/'+merkSlug+'/'+modelSlug+'/ ('+mf.length+')');
       validModelDirs[merkSlug].add(modelSlug);
+      modelGroepen.push({ slug: modelSlug, naam: modelNaam || (/\d/.test(modelSlug) || modelSlug.length <= 2 ? modelSlug.toUpperCase() : cap(modelSlug)), items: mf });
 
       // Marktanalyse-pagina (prijstrend + afschrijving) voor dezelfde merk/model-
       // combinatie -- zie toelichting bij buildMarktPage() hierboven.
@@ -1568,6 +1660,9 @@ function main() {
       pageCount++; console.log('      [OK] /marktanalyse/'+merkSlug+'/'+modelSlug+'/');
       validMarktDirs[merkSlug].add(modelSlug);
     });
+    // Merkpagina na de modellen, zodat de prijstabel per model erop kan.
+    fs.writeFileSync(path.join(merkDir, 'index.html'), buildPage({ merkSlug: merkSlug, modelSlug: null, filtered: filtered, listings: listings, modelGroepen: modelGroepen }), 'utf-8');
+    pageCount++; console.log('  [OK] /occasions/'+merkSlug+'/ ('+filtered.length+')');
   });
 
   updateHomepageMerkenLinks(merkCounts);
