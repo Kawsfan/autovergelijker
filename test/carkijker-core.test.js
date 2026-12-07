@@ -21,6 +21,7 @@ const {
   berekenAlleModelStats,
   vindVergelijkbareModellen,
   berekenRegionaleTop,
+  bijgewerktTekst,
 } = require('../lib/carkijker-core');
 
 test('isDealer', async (t) => {
@@ -372,5 +373,38 @@ test('berekenRegionaleTop', async (t) => {
   await t.test('landelijkMediaan wordt over de hele subset (met locatie) berekend', () => {
     var r = berekenRegionaleTop(maakData());
     assert.equal(r.landelijkN, 11);
+  });
+});
+
+test('bijgewerktTekst', async (t) => {
+  await t.test('leeg of ongeldig input geeft lege string, geen crash', () => {
+    assert.equal(bijgewerktTekst(null), '');
+    assert.equal(bijgewerktTekst(undefined), '');
+    assert.equal(bijgewerktTekst('geen-geldige-datum'), '');
+  });
+
+  await t.test('minder dan 2 minuten geleden: "zojuist"', () => {
+    var nu = new Date('2026-12-07T12:00:00Z');
+    assert.equal(bijgewerktTekst('2026-12-07T11:59:00Z', nu), 'zojuist');
+    assert.equal(bijgewerktTekst('2026-12-07T12:00:00Z', nu), 'zojuist');
+  });
+
+  await t.test('minder dan 60 minuten geleden: "X min geleden"', () => {
+    var nu = new Date('2026-12-07T12:00:00Z');
+    assert.equal(bijgewerktTekst('2026-12-07T11:45:00Z', nu), '15 min geleden');
+    assert.equal(bijgewerktTekst('2026-12-07T11:01:00Z', nu), '59 min geleden');
+  });
+
+  await t.test('zelfde kalenderdag, >=60 minuten geleden: "X uur geleden"', () => {
+    var nu = new Date('2026-12-07T12:00:00Z');
+    assert.equal(bijgewerktTekst('2026-12-07T09:00:00Z', nu), '3 uur geleden');
+    assert.equal(bijgewerktTekst('2026-12-07T00:30:00Z', nu), '12 uur geleden');
+  });
+
+  await t.test('een andere kalenderdag: datum + tijd, geen "geleden"-tekst meer', () => {
+    var nu = new Date('2026-12-07T06:00:00Z');
+    var r = bijgewerktTekst('2026-12-05T18:00:00Z', nu);
+    assert.doesNotMatch(r, /geleden/);
+    assert.match(r, /\d+ \w+, \d{2}:\d{2}/);
   });
 });
