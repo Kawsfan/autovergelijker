@@ -93,12 +93,12 @@ function _vulHeroCijfers(stats, bijgewerkt) {
     if (stats.nieuwVandaag != null) zet('heroNieuw', stats.nieuwVandaag.toLocaleString('nl-NL'));
   }
   if (bijgewerkt) {
-    var d = new Date(bijgewerkt), nu = new Date();
-    var tijd = d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
-    // Vandaag: alleen de tijd. Anders de datum (de tijd zegt dan weinig meer).
-    zet('heroBijgewerkt', d.toDateString() === nu.toDateString()
-      ? tijd
-      : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }));
+    // Een kale kloktijd ("03:12") viel naast de andere kale getallen in deze
+    // tegel-rij niet op als tijd -- CarkijkerCore.bijgewerktTekst() geeft in
+    // plaats daarvan relatieve tekst ("3 uur geleden"), zie lib/carkijker-core.js.
+    zet('heroBijgewerkt', CarkijkerCore.bijgewerktTekst(bijgewerkt, new Date()));
+    var elBijgewerkt = document.getElementById('heroBijgewerkt');
+    if (elBijgewerkt) elBijgewerkt.title = new Date(bijgewerkt).toLocaleString('nl-NL');
   }
 }
 
