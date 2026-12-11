@@ -1,0 +1,44 @@
+# Cloudflare Workers static assets leest dit bestand (net als _redirects).
+# De [[headers]]-blokken in netlify.toml worden op Cloudflare genegeerd: live
+# stond daardoor álles op "max-age=0, must-revalidate", ook JS en afbeeldingen.
+# Geen globale Cache-Control-regel op /*: bij meerdere matchende regels
+# voegt Cloudflare waarden van dezelfde header samen met een komma.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Data verandert 3x per dag (scraper-run). Kort cachen scheelt herhaalbezoekers
+# een revalidatie van ~5 MB per bezoek; CORS open voor agents (/voor-agents/).
+/data/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=3600
+  Access-Control-Allow-Origin: *
+
+/js/*
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/lib/*
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/occasions/*
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/marktanalyse/*
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/artikelen/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/icons/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/og-image.jpg
+  Cache-Control: public, max-age=604800
+
+/favicon.png
+  Cache-Control: public, max-age=604800
