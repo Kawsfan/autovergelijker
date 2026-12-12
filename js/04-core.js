@@ -11,7 +11,41 @@ function updateModelDropdown(){var merk=document.getElementById('merkFilter').va
 function toggleCustomRange(sel){var grp=(sel.id==='prijsMin'||sel.id==='prijsMax')?'prijs':'km';var hasCustom=document.getElementById(grp+'Min').value==='custom'||document.getElementById(grp+'Max').value==='custom';document.getElementById(grp+'-custom').style.display=hasCustom?'flex':'none';}
 
 function _filtersActief(){var _tf=document.getElementById('transmissieFilter');return !!(document.getElementById('zoekInput').value.trim()||document.getElementById('merkFilter').value||document.getElementById('modelInput').value.trim()||document.getElementById('jaarMin').value||document.getElementById('jaarMax').value||document.getElementById('prijsMin').value||document.getElementById('prijsMax').value||document.getElementById('kmMin').value||document.getElementById('kmMax').value||document.getElementById('brandstofFilter').value||document.getElementById('carrosserieFilter').value||transmissieActief||(_tf&&_tf.value));}
-function dedupAutos(arr){var seen={};return arr.filter(function(a){if(!a.prijs||!a.km)return true;var k=(a.prijs|0)+(String.fromCharCode(95))+(a.km|0)+(String.fromCharCode(95))+(a.merk||"");if(seen[k]===undefined){seen[k]=a.dealScore||0;return true;}if((a.dealScore||0)>seen[k]){seen[k]=a.dealScore||0;return true;}return false;});}
+// _dedupFilter(seen) geeft het filter-predicaat met gedeelde staat terug, zodat
+// _laadVolledig() de ~50k advertenties in stukjes kan ontdubbelen (zie
+// _verwerkInStukken) met exact hetzelfde resultaat als dedupAutos() in één keer.
+function _dedupFilter(seen){return function(a){if(!a.prijs||!a.km)return true;var k=(a.prijs|0)+(String.fromCharCode(95))+(a.km|0)+(String.fromCharCode(95))+(a.merk||"");if(seen[k]===undefined){seen[k]=a.dealScore||0;return true;}if((a.dealScore||0)>seen[k]){seen[k]=a.dealScore||0;return true;}return false;};}
+function dedupAutos(arr){return arr.filter(_dedupFilter({}));}
+// Zoeksleutel (titel + locatie, lowercase) per advertentie, één keer berekend.
+// zoekNu() deed voorheen bij élke toetsaanslag 2x toLowerCase() op alle ~50k
+// advertenties. WeakMap i.p.v. een extra property: advertentie-objecten worden
+// elders (favorieten/vergelijken) geserialiseerd en mogen niet opzwellen.
+var _zoekSleutels = new WeakMap();
+function _zoekSleutel(a){
+  var k = _zoekSleutels.get(a);
+  if (k === undefined) { k = (a.titel || '').toLowerCase() + '\n' + (a.locatie || '').toLowerCase(); _zoekSleutels.set(a, k); }
+  return k;
+}
+// Geeft de main thread even vrij (toetsaanslagen, rendering) tussen zware stukken werk.
+function _geefVrij(){
+  if (window.scheduler && typeof scheduler.yield === 'function') return scheduler.yield();
+  return new Promise(function(r){ setTimeout(r, 0); });
+}
+// Roept fn(item) aan voor alle items, in porties van max ~8ms, met _geefVrij()
+// ertussen -- zo blijft geen enkele taak lang genoeg hangen om typen te laten haperen.
+async function _verwerkInStukken(arr, fn){
+  var i = 0, n = arr.length;
+  while (i < n) {
+    var t0 = performance.now();
+    do { fn(arr[i++]); } while (i < n && (i & 255 || performance.now() - t0 < 8));
+    if (i < n) await _geefVrij();
+  }
+}
+// True zolang alleen de top-subset (listings-top.json) geladen is en de volledige
+// set nog onderweg is (na een mislukte poging dus niet meer): aantallen op basis
+// van die ~300 advertenties zijn niet representatief (gaf o.a. "gol" -> 2 en
+// daarna "golf" -> 497, omdat de volledige set tussendoor binnenkwam).
+function _alleenSubset(){ return !!(window._isSubset && window._volledigGeladen && !window._volledigKlaar); }
 // Advertentietitels/locaties komen van externe, ongecontroleerde bronnen (iedereen kan
 // een Marktplaats/AutoScout24-advertentie met een willekeurige titel plaatsen). Alle
 // zulke tekst MOET hierdoorheen vóór 'ie in innerHTML/attributen terechtkomt, anders is
@@ -189,60 +223,116 @@ async function laadListings() {
         // het totale aantal chunks), de rest daarna parallel; meteen na het
         // fetchen terug naar gewone objecten, zodat de rest van deze functie
         // (en de rest van de codebase) ongewijzigd blijft.
-        function _reconstrueerLean(chunk) {
-          return chunk.rows.map(function(row){
-            var o = {};
-            for (var i=0;i<chunk.fields.length;i++){ if (row[i] !== null) o[chunk.fields[i]] = row[i]; }
-            return o;
+        // Alles hieronder gebeurt in porties: de eerste zoekopdracht start dit
+        // laden, en de ~50k advertenties in één keer parsen + reconstrueren +
+        // ontdubbelen + verrijken blokkeerde de main thread ruim een seconde
+        // midden in het typen (bv. tussen "gol" en "golf"). Ophalen en
+        // JSON.parse gebeuren in js/lean-worker.js; die stuurt de rijen in
+        // porties terug, die hier elk als eigen kleine taak verwerkt worden.
+        // Zonder Worker-ondersteuning (of als die faalt): zelfde verwerking op
+        // de main thread, met _geefVrij() tussen de porties.
+        var _seen = {}, _dedup = _dedupFilter(_seen), _full = [], _ruwAantal = 0;
+        function _verwerkRij(fields, row){
+          var o = {};
+          for (var f=0; f<fields.length; f++){ if (row[f] !== null) o[fields[f]] = row[f]; }
+          if (!_dedup(o)) return;
+          if (!o.merk) o.merk = extraheerMerk(o.titel||'');
+          if (!o.model) o.model = _getModel(o.titel||'');
+          _zoekSleutel(o);
+          _full.push(o);
+        }
+        function _viaMainThread(){
+          _seen = {}; _dedup = _dedupFilter(_seen); _full = []; _ruwAantal = 0;
+          function haal(i){ return fetch('/data/listings-lean-'+i+'.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); }
+          return haal(0).then(function(eersteChunk){
+            var overige = [];
+            for (var i=1;i<(eersteChunk.totalChunks||1);i++) overige.push(haal(i));
+            return Promise.all(overige).then(async function(overigeChunks){
+              var chunks = [eersteChunk].concat(overigeChunks);
+              for (var ci=0; ci<chunks.length; ci++) {
+                var fields = chunks[ci].fields;
+                _ruwAantal += chunks[ci].rows.length;
+                await _verwerkInStukken(chunks[ci].rows, function(row){ _verwerkRij(fields, row); });
+                chunks[ci] = null;
+                await _geefVrij();
+              }
+              return { listings: _full, ruwAantal: _ruwAantal, totaal: eersteChunk.totaal };
+            });
           });
         }
-        fetch('/data/listings-lean-0.json').then(function(r){return r.json();}).then(function(eersteChunk){
-          var totalChunks = eersteChunk.totalChunks || 1;
-          var overigeFetches = [];
-          for (var i=1;i<totalChunks;i++) overigeFetches.push(fetch('/data/listings-lean-'+i+'.json').then(function(r){return r.json();}));
-          return Promise.all(overigeFetches).then(function(overigeChunks){
-            var alleRows = _reconstrueerLean(eersteChunk);
-            overigeChunks.forEach(function(c){ alleRows = alleRows.concat(_reconstrueerLean(c)); });
-            return { listings: alleRows, totaal: eersteChunk.totaal };
+        function _viaWorker(){
+          return new Promise(function(resolve, reject){
+            var w = new Worker('/js/lean-worker.js');
+            w.onmessage = function(e){
+              var m = e.data;
+              if (m.type === 'rijen') {
+                _ruwAantal += m.rows.length;
+                for (var r=0; r<m.rows.length; r++) _verwerkRij(m.fields, m.rows[r]);
+              } else if (m.type === 'klaar') {
+                w.terminate();
+                resolve({ listings: _full, ruwAantal: _ruwAantal, totaal: m.totaal });
+              } else if (m.type === 'fout') {
+                w.terminate(); reject(new Error(m.bericht));
+              }
+            };
+            w.onerror = function(e){ w.terminate(); reject(e); };
+            w.postMessage('start');
           });
-        }).then(function(fullData){
+        }
+        var _laden = (typeof Worker === 'function')
+          ? _viaWorker().catch(function(e){ console.warn('lean-worker niet bruikbaar, laden op main thread:', e && (e.message || e.type || e)); return _viaMainThread(); })
+          : _viaMainThread();
+        _laden.then(function(fullData){
           var full = fullData.listings||[];
           // totaal blijft ongewijzigd (zelfde bron als listings-top.json), dus alleen de
           // achterliggende pool aanvullen — geen zichtbare aantallen laten "springen".
           window._totaalAdvertenties = fullData.totaal || window._totaalAdvertenties;
-          if(full.length > alleResultaten.length){
-            alleResultaten = dedupAutos(full);
+          window._volledigKlaar = true;
+          if(fullData.ruwAantal > alleResultaten.length){
+            alleResultaten = full;
             window._alleAutos = alleResultaten;
-            alleResultaten.forEach(function(a){if(!a.merk)a.merk=extraheerMerk(a.titel||'');});
-            alleResultaten.forEach(function(a){if(!a.model)a.model=_getModel(a.titel||'');});
-            _populeerMerkFilter();
-            _vulZoekSuggesties();
-            // Zoekagenten checken pas ná de volledige dataset opnieuw: de eerdere,
-            // automatische check (3s na laden, zie de IIFE bij controleerZoekagenten)
-            // draait vrijwel altijd nog tegen de kleine top-300-subset, en zou dus
-            // nieuwe advertenties buiten die subset structureel missen.
-            if (typeof controleerZoekagenten === 'function') controleerZoekagenten(false);
-            if (!data.stats) _vulHeroCijfers(CarkijkerCore.marktKerncijfers(alleResultaten, String(window._bijgewerkt || '').slice(0, 10)), window._bijgewerkt);
-            // Trending/merk-stats/schema zijn bij het eerste laden berekend op de kleine
-            // top-subset (dealScore-gesorteerd, dus niet representatief voor de volledige
-            // merkverdeling) — nu de complete dataset binnen is, opnieuw berekenen zodat
-            // deze secundaire onderdelen ook kloppen.
-            setTimeout(function(){
-              berekenTrending();
-              _renderMerkStats(alleResultaten);
-              _renderMerkenLinks(alleResultaten);
-              if (typeof _injectCarSchema === 'function') _injectCarSchema(alleResultaten);
-            }, 0);
-            // Alleen zichtbaar herrenderen (met fade) als de gebruiker al aan het zoeken/filteren
-            // is — dan zijn er mogelijk nieuwe matches. Bij de standaard, ongefilterde weergave
-            // niet herrenderen: dat gaf een storende flikkering en veranderde kaarten/aantallen
-            // zomaar terwijl iemand aan het kijken was.
-            if (_filtersActief()) {
-              var _g=document.getElementById('autoGrid');if(_g){_g.style.transition='opacity 0.3s';_g.style.opacity='0.5';}
-              setTimeout(function(){zoekNu();if(_g){setTimeout(function(){_g.style.opacity='1';_g.style.transition='';},150);}},300);
-            }
+            // Eerst de zichtbare resultaten bijwerken (de gebruiker zit mogelijk
+            // midden in een zoekopdracht), daarna pas de secundaire onderdelen --
+            // elk als eigen taak, zodat geen ervan typen blokkeert.
+            if (_filtersActief()) zoekNu();
+            var _taken = [
+              _populeerMerkFilter,
+              _vulZoekSuggesties,
+              // Zoekagenten checken pas ná de volledige dataset opnieuw: de eerdere,
+              // automatische check (3s na laden, zie de IIFE bij controleerZoekagenten)
+              // draait vrijwel altijd nog tegen de kleine top-300-subset, en zou dus
+              // nieuwe advertenties buiten die subset structureel missen.
+              function(){ if (typeof controleerZoekagenten === 'function') controleerZoekagenten(false); },
+              function(){ if (!data.stats) _vulHeroCijfers(CarkijkerCore.marktKerncijfers(alleResultaten, String(window._bijgewerkt || '').slice(0, 10)), window._bijgewerkt); },
+              // Trending/merk-stats/schema zijn bij het eerste laden berekend op de kleine
+              // top-subset (dealScore-gesorteerd, dus niet representatief voor de volledige
+              // merkverdeling) — nu de complete dataset binnen is, opnieuw berekenen zodat
+              // deze secundaire onderdelen ook kloppen.
+              berekenTrending,
+              function(){ _renderMerkStats(alleResultaten); },
+              function(){ _renderMerkenLinks(alleResultaten); },
+              function(){ if (typeof _injectCarSchema === 'function') _injectCarSchema(alleResultaten); }
+            ];
+            // requestIdleCallback: pas draaien als de browser niets te doen heeft
+            // (dus niet tussen twee toetsaanslagen door), uiterlijk na 2s.
+            var _straks = window.requestIdleCallback
+              ? function(f){ requestIdleCallback(f, { timeout: 2000 }); }
+              : function(f){ setTimeout(f, 50); };
+            (function volgende(){
+              var t = _taken.shift(); if (!t) return;
+              try { t(); } catch (e) { console.error(e); }
+              _straks(volgende);
+            })();
+          } else if (_filtersActief()) {
+            zoekNu(); // "Alle advertenties doorzoeken…" vervangen door het definitieve aantal
           }
-        }).catch(function(){});
+        }).catch(function(e){
+          // Laden mislukt: niet eeuwig "Alle advertenties doorzoeken…" tonen, maar
+          // terugvallen op de subset-aantallen; de volgende zoekopdracht probeert opnieuw.
+          console.error('Volledige dataset laden mislukt:', e);
+          window._volledigGeladen = false;
+          if (_filtersActief()) zoekNu();
+        });
       };
       // Laad pas na 8 seconden (requestIdleCallback indien beschikbaar)
       if (window.requestIdleCallback) {
@@ -316,9 +406,13 @@ async function _laadMerkEnZoek() {
   zoekNu();
 }
 
+// Laatste zoekresultaat, voor de prefix-versmalling in zoekNu().
+var _zoekCache = null;
+function _zoekenBezigTekst(){ return (window.lang||'nl')==='en' ? 'Searching all listings…' : 'Alle advertenties doorzoeken…'; }
 function zoekNu() {
-    // Trigger volledig laden bij actieve zoekopdracht
-    if (window._laadVolledig && (document.getElementById('zoekInput').value.trim() || document.getElementById('merkFilter').value)) { window._laadVolledig(); }
+    // Trigger volledig laden zodra er gezocht/gefilterd wordt: elk filter op de
+    // top-subset geeft anders niet-representatieve aantallen.
+    if (window._laadVolledig && _filtersActief()) { window._laadVolledig(); }
 
   // Data (listings-top.json) kan nog onderweg zijn -- vroeger stopte zoekNu()
   // hier stilzwijgend, waardoor een bezoeker die meteen na het laden van de
@@ -367,10 +461,19 @@ function zoekNu() {
   }
   const _locCoordNu = window._locCoord;
 
-  let gefilterd = alleResultaten.filter(a => {
-    const titel = (a.titel || '').toLowerCase();
-    const locatie = (a.locatie || '').toLowerCase();
-    if (zoek && !titel.includes(zoek) && !locatie.includes(zoek)) return false;
+  // Prefix-versmalling: wordt de zoekterm alleen langer ("gol" -> "golf") en is
+  // verder niets veranderd (zelfde dataset, zelfde overige filters), dan is elke
+  // nieuwe treffer per definitie ook een treffer van de vorige term -- alleen de
+  // vorige resultaten opnieuw filteren. Sneller, en het aantal kan zo nooit
+  // stijgen bij een langere term (wel dalen, zoals hoort).
+  const _sig = JSON.stringify([merk, model, jaarMin, jaarMax, prijsMin, prijsMax, kmMin, kmMax, carroVal, bsVal, radiusKm, _locCoordNu || null, transmissieActief]);
+  const _vorige = _zoekCache;
+  const bron = (_vorige && _vorige.data === alleResultaten && _vorige.sig === _sig && zoek.startsWith(_vorige.zoek))
+    ? _vorige.lijst : alleResultaten;
+
+  let gefilterd = bron.filter(a => {
+    if (zoek && _zoekSleutel(a).indexOf(zoek) < 0) return false;
+    const titel = (merk || model) ? (a.titel || '').toLowerCase() : '';
     if (merk && (a.merk||"").toLowerCase() !== merk && !titel.includes(merk)) return false;
     if (model && !titel.includes(model)) return false;
     if (jaarMin && (a.jaar || 0) < jaarMin) return false;
@@ -402,13 +505,16 @@ function zoekNu() {
     return true;
   });
 
+  _zoekCache = { data: alleResultaten, sig: _sig, zoek: zoek, lijst: gefilterd };
+
   const n = gefilterd.length;
   const totaal = window._totaalAdvertenties || alleResultaten.length;
   const filtersActief = _filtersActief();
+  const voorlopig = filtersActief && _alleenSubset();
   ((document.getElementById('statusTekst')||{})||{}).textContent =
-    !filtersActief ? `${totaal} advertenties` : (n === totaal ? `${totaal} advertenties` : `${n} van ${totaal} advertenties`);
+    !filtersActief ? `${totaal} advertenties` : voorlopig ? _zoekenBezigTekst() : (n === totaal ? `${totaal} advertenties` : `${n} van ${totaal} advertenties`);
 
-  updateVindenCount(filtersActief ? n : totaal);
+  updateVindenCount(filtersActief ? (voorlopig ? 0 : n) : totaal);
   _huidigeLijst = gefilterd;
   _saveFilters();
   toonResultaten(gefilterd);
@@ -523,8 +629,11 @@ function toonResultaten(lijst) {
   // bijgeladen) aantal als de badge bovenaan — dubbel en soms verwarrend
   // afwijkend. Alleen tonen als er daadwerkelijk gefilterd/gezocht is, waar
   // het aantal wél afwijkt van het totaal en dus relevant is.
+  // Zolang alleen de top-subset geladen is, geen aantal tonen: dat zou een
+  // fractie van de echte treffers zijn en springen zodra de volledige set
+  // binnenkomt. De subset-treffers zelf blijven wel zichtbaar als voorproefje.
   document.getElementById('aantalTekst').textContent =
-    _filtersActief() ? TRANS[window.lang||'nl'].result(gesorteerd.length) : '';
+    !_filtersActief() ? '' : _alleenSubset() ? _zoekenBezigTekst() : TRANS[window.lang||'nl'].result(gesorteerd.length);
   header.style.display = 'flex';
 
   if (!gesorteerd.length) {
@@ -625,8 +734,12 @@ function extraheerMerk(titel){
 function _vulZoekSuggesties() {
   var dl = document.getElementById('zoekSuggestiesData');
   if (!dl || !alleResultaten.length) return;
+  // Alleen de eerste 300 opties worden gebruikt: stoppen zodra die er zijn
+  // (zelfde uitkomst) i.p.v. alle ~50k titels te splitsen -- dat kostte ~200ms
+  // op een telefoon, direct nadat de volledige set binnenkwam.
   var seen = {}, opts = [];
-  alleResultaten.forEach(function(l) {
+  for (var _i = 0; _i < alleResultaten.length && opts.length < 300; _i++) {
+    var l = alleResultaten[_i];
     var merk = l.merk || '';
     if (merk && !seen[merk]) { seen[merk]=1; opts.push(merk); }
     var words = (l.titel||'').split(' ');
@@ -638,7 +751,7 @@ function _vulZoekSuggesties() {
       var mmm = words.slice(0,3).join(' ');
       if (!seen[mmm]) { seen[mmm]=1; opts.push(mmm); }
     }
-  });
+  }
   dl.innerHTML = opts.slice(0,300).map(function(s){return '<option value="'+s.replace(/"/g,'&quot;')+'">';}).join('');
 }
 function _populeerMerkFilter() {
