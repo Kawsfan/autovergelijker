@@ -203,6 +203,30 @@ const MERKEN_DISPLAY = {
 function escHtml(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
+// Open Graph + Twitter Card-tags afleiden uit <title>, meta description en
+// canonical die elke gegenereerde pagina al heeft. Occasions-, stad-,
+// marktanalyse- en hub-pagina's hadden geen og:-tags (alleen de homepage),
+// waardoor een gedeelde link in WhatsApp/LinkedIn/Slack zonder titel en
+// afbeelding verscheen. Eén plek i.p.v. vijf head-templates bijwerken.
+function metSocialTags(html) {
+  if (/property="og:title"/.test(html)) return html;
+  const titel = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1];
+  const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+  const url = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
+  if (!titel || !url) return html;
+  const tags =
+    '<meta property="og:type" content="website">' +
+    '<meta property="og:site_name" content="Carkijker">' +
+    '<meta property="og:locale" content="nl_NL">' +
+    '<meta property="og:title" content="' + titel.replace(/"/g, '&quot;') + '">' +
+    (desc ? '<meta property="og:description" content="' + desc + '">' : '') +
+    '<meta property="og:url" content="' + url + '">' +
+    '<meta property="og:image" content="' + SITE_ORIGIN + '/og-image.jpg">' +
+    '<meta property="og:image:width" content="1200">' +
+    '<meta property="og:image:height" content="630">' +
+    '<meta name="twitter:card" content="summary_large_image">';
+  return html.replace('</head>', tags + '\n</head>');
+}
 // Voorkomt dat een titel met een letterlijke "</script>"-substring het JSON-LD
 // script-blok voortijdig afsluit en de rest als losse HTML injecteert.
 function safeJsonLd(obj) {
@@ -1534,11 +1558,11 @@ function main() {
   const landelijkeStats = { gem: landGem, merkAandeel: landMerkAandeel, brandstof: brandstofAandelen(landelijkeAutos) };
 
   CHINA_HUB_ACTIEF = chinaHubListings(listings).length >= CHINA_HUB_MIN;
-  fs.writeFileSync(path.join(OUT_DIR, 'index.html'), buildPage({ merkSlug: null, modelSlug: null, filtered: listings, listings: listings }), 'utf-8');
+  fs.writeFileSync(path.join(OUT_DIR, 'index.html'), metSocialTags(buildPage({ merkSlug: null, modelSlug: null, filtered: listings, listings: listings })), 'utf-8');
   pageCount++; console.log('  [OK] /occasions/');
 
   fs.mkdirSync(MARKT_DIR, { recursive: true });
-  fs.writeFileSync(path.join(MARKT_DIR, 'index.html'), buildMarktIndexPage(listings), 'utf-8');
+  fs.writeFileSync(path.join(MARKT_DIR, 'index.html'), metSocialTags(buildMarktIndexPage(listings)), 'utf-8');
   pageCount++; console.log('  [OK] /marktanalyse/');
 
   // Houdt bij welke top-level en merk/model-mappen dit run echt gegenereerd zijn,
@@ -1647,7 +1671,7 @@ function main() {
       if(mf.length<MIN_MODEL_COUNT) return;
       const mDir=path.join(merkDir,modelSlug);
       fs.mkdirSync(mDir,{recursive:true});
-      fs.writeFileSync(path.join(mDir,'index.html'),buildPage({merkSlug:merkSlug,modelSlug:modelSlug,modelNaam:modelNaam,filtered:mf,listings:listings}),'utf-8');
+      fs.writeFileSync(path.join(mDir,'index.html'),metSocialTags(buildPage({merkSlug:merkSlug,modelSlug:modelSlug,modelNaam:modelNaam,filtered:mf,listings:listings})), 'utf-8');
       pageCount++; console.log('    [OK] /occasions/'+merkSlug+'/'+modelSlug+'/ ('+mf.length+')');
       validModelDirs[merkSlug].add(modelSlug);
       modelGroepen.push({ slug: modelSlug, naam: modelNaam || (/\d/.test(modelSlug) || modelSlug.length <= 2 ? modelSlug.toUpperCase() : cap(modelSlug)), items: mf });
@@ -1656,12 +1680,12 @@ function main() {
       // combinatie -- zie toelichting bij buildMarktPage() hierboven.
       const marktModelDir = path.join(MARKT_DIR, merkSlug, modelSlug);
       fs.mkdirSync(marktModelDir, { recursive: true });
-      fs.writeFileSync(path.join(marktModelDir, 'index.html'), buildMarktPage(merkSlug, modelSlug, slugToDisplay(merkSlug), modelNaam || cap(modelSlug), mf, alleModelStats), 'utf-8');
+      fs.writeFileSync(path.join(marktModelDir, 'index.html'), metSocialTags(buildMarktPage(merkSlug, modelSlug, slugToDisplay(merkSlug), modelNaam || cap(modelSlug), mf, alleModelStats)), 'utf-8');
       pageCount++; console.log('      [OK] /marktanalyse/'+merkSlug+'/'+modelSlug+'/');
       validMarktDirs[merkSlug].add(modelSlug);
     });
     // Merkpagina na de modellen, zodat de prijstabel per model erop kan.
-    fs.writeFileSync(path.join(merkDir, 'index.html'), buildPage({ merkSlug: merkSlug, modelSlug: null, filtered: filtered, listings: listings, modelGroepen: modelGroepen }), 'utf-8');
+    fs.writeFileSync(path.join(merkDir, 'index.html'), metSocialTags(buildPage({ merkSlug: merkSlug, modelSlug: null, filtered: filtered, listings: listings, modelGroepen: modelGroepen })), 'utf-8');
     pageCount++; console.log('  [OK] /occasions/'+merkSlug+'/ ('+filtered.length+')');
   });
 
@@ -1696,7 +1720,7 @@ function main() {
     if (filtered.length < 3) continue;
     const stadDir = path.join(OUT_STAD, stadSlug);
     fs.mkdirSync(stadDir, {recursive: true});
-    fs.writeFileSync(path.join(stadDir, 'index.html'), buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats), 'utf-8');
+    fs.writeFileSync(path.join(stadDir, 'index.html'), metSocialTags(buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats)), 'utf-8');
     generatedStadUrls.push('occasions/'+stadSlug+'/');
     pageCount++;
     console.log('  [OK] /occasions/'+stadSlug+'/ ('+filtered.length+')');
@@ -1708,7 +1732,7 @@ function main() {
   if (CHINA_HUB_ACTIEF) {
     const hubDir = path.join(OUT_DIR, CHINA_HUB_SLUG);
     fs.mkdirSync(hubDir, { recursive: true });
-    fs.writeFileSync(path.join(hubDir, 'index.html'), buildChineseEvPage(listings, validTopDirs, validMarktDirs), 'utf-8');
+    fs.writeFileSync(path.join(hubDir, 'index.html'), metSocialTags(buildChineseEvPage(listings, validTopDirs, validMarktDirs)), 'utf-8');
     generatedStadUrls.push('occasions/' + CHINA_HUB_SLUG + '/');
     validTopDirs.add(CHINA_HUB_SLUG);
     pageCount++; console.log('  [OK] /occasions/' + CHINA_HUB_SLUG + '/ (' + chinaHubListings(listings).length + ')');
@@ -1773,7 +1797,7 @@ function main() {
     let sitemap = fs.readFileSync(sitemapPath, 'utf-8');
     const today = new Date().toISOString().slice(0,10);
     const base = 'https://carkijker.nl/';
-    const vasteUrls = ['occasions/', 'tco/', 'inruilwaarde/', 'kentekencheck/', 'marktanalyse/', 'over-ons/'];
+    const vasteUrls = ['occasions/', 'tco/', 'inruilwaarde/', 'kentekencheck/', 'marktanalyse/', 'over-ons/', 'ai-zoeken/', 'voor-agents/', 'voor-bronnen/'];
     const allUrls = [...vasteUrls, ...generatedMerkUrls, ...generatedStadUrls]
       .filter(function(u){ return !NOINDEX_PATHS.has(decodeURIComponent(u)); });
     let removed = 0;
