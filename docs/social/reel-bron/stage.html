@@ -34,7 +34,7 @@ body.sq{width:1080px;height:1080px}
 .sq .cap{left:64px;right:auto;width:440px;top:290px}
 .sq .cap h1{font-size:50px;line-height:1.08}
 .sq .cap br{display:none}
-.sq .cap p{font-size:25px;margin-top:20px;line-height:1.3}
+.sq .cap p{font-size:30px;margin-top:20px;line-height:1.3}
 .sq #phone{left:auto;right:70px;margin-left:0;top:96px;width:470px;height:866px;border-radius:52px;padding:10px}
 .sq #screen{border-radius:43px}
 .sq #sb{height:46px;font-size:18px;padding:4px 36px 0 44px}
@@ -49,11 +49,44 @@ body.sq{width:1080px;height:1080px}
 .sq #tag{font-size:44px}
 .sq #btn{margin-top:50px;font-size:42px;padding:28px 60px}
 .sq #small{font-size:28px}
+
+body.p45{width:1080px;height:1350px}
+.p45 .cap{left:72px;right:72px;top:84px}
+.p45 .cap h1{font-size:62px}
+.p45 .cap p{font-size:32px;margin-top:16px}
+.p45 #phone{top:368px;width:522px;height:962px;margin-left:-261px;border-radius:56px;padding:11px}
+.p45 #screen{border-radius:46px}
+.p45 #sb{height:48px;font-size:19px;padding:4px 38px 0 46px}
+.p45 #sb svg{transform:scale(.75)}
+.p45 #notch{top:10px;width:108px;height:30px;margin-left:-54px}
+.p45 #screen img{top:48px}
+.p45 #tabs{top:470px}
+.p45 .tab{height:86px;font-size:37px;padding:0 36px 0 30px;border-radius:22px;gap:18px}
+.p45 .tab b{font-size:31px}
+.p45 .tab i{width:18px;height:18px}
+.p45 #logo{font-size:132px}
+.p45 #tag{font-size:48px}
+.p45 #btn{margin-top:56px;font-size:44px;padding:30px 64px}
+/* cover-modus (9:16, alles binnen het 3:4-vlak van y 240-1680) */
+body.cover .cap{display:none}
+body.cover #covercap{display:block}
+#covercap{display:none;position:absolute;left:90px;right:90px;top:300px;color:#fff;text-align:center}
+#covercap .lg{font-size:58px;font-weight:800;letter-spacing:-.04em;margin-bottom:28px}
+#covercap .lg span{color:#d14413}
+#covercap h1{font-size:84px;line-height:1.02;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+#covercap h1 em{font-style:normal;color:#ff6a33}
+body.cover #phone{top:720px;transform:none!important;width:560px;height:1032px;margin-left:-280px;border-radius:60px;padding:12px}
+body.cover #screen{border-radius:48px}
+body.cover #sb{height:52px;font-size:20px;padding:4px 40px 0 50px}
+body.cover #sb svg{transform:scale(.8)}
+body.cover #notch{top:11px;width:116px;height:32px;margin-left:-58px}
+body.cover #screen img{top:52px}
+body.cover #phone:after{content:'';position:absolute;left:-30px;right:-30px;bottom:-2px;height:420px;background:linear-gradient(180deg,rgba(20,20,42,0),#14142a 78%);border-radius:0 0 60px 60px}
 </style></head><body>
 <div id="bg"></div><div id="grain"></div>
 <div id="tabs"></div>
 <div id="phone"><div id="screen"><div id="sb"><span>9:41</span><span class="ic"><svg width="30" height="18" viewBox="0 0 30 18"><rect x="0" y="12" width="5" height="6" rx="1"/><rect x="8" y="8" width="5" height="10" rx="1"/><rect x="16" y="4" width="5" height="14" rx="1"/><rect x="24" y="0" width="5" height="18" rx="1"/></svg><svg width="40" height="20" viewBox="0 0 40 20"><rect x="1" y="1" width="33" height="18" rx="5" fill="none" stroke="#111" stroke-width="2" opacity=".4"/><rect x="4" y="4" width="25" height="12" rx="2.5"/><rect x="36" y="7" width="3" height="6" rx="1" opacity=".4"/></svg></span></div><div id="notch"></div><img id="imA"><img id="imB"></div></div>
-<div id="caps"></div>
+<div id="caps"></div><div id="covercap"><div class="lg"><span>Car</span>kijker</div><h1>Zes platforms.<br><em>Eén zoekopdracht.</em></h1></div>
 <div id="outro"><div id="logo"><span>Car</span>kijker</div><div id="tag">Zes platforms. Eén zoekopdracht.</div><div id="btn">carkijker.nl</div><div id="small">Gratis · zonder account</div></div>
 <script>
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -64,12 +97,13 @@ const prog=(t,a,d)=>clamp((t-a)/d);
 const SCENES=window.SCENES; // injected: {name:{frames:[{t,file}]}}
 const TL=[ // out-start, out-end, scene, capture-start, speed
  [2.4,5.6,'home',0.6,1],
- [5.6,12.8,'zoek',0.9,1.1],
+ [5.6,6.6,'zoek',0.5,1.0],
+ [6.6,12.8,'zoek',2.77,1.15],
  [12.8,20.4,'inruil',0.5,1.2],
  [20.4,23.4,'markt',0.4,1],
 ];
 const CAPS=[
- [0.15,2.25,'Zes sites afstruinen<br>voor <em>één auto</em>?',''],
+ [-1,2.25,'Zes sites afstruinen<br>voor <em>één auto</em>?',''],
  [2.55,5.5,'Carkijker zet hun aanbod<br>op <em>één plek</em>.','Dagelijks bijgewerkt · gratis · geen account'],
  [5.75,8.35,'Typ een <em>merk</em><br>of <em>model</em>.','497 Golfs uit bijna 50.000 occasions'],
  [8.45,12.7,'Elke advertentie krijgt<br>een <em>dealscore</em>.','Prijs 40%, km-stand 40%, bouwjaar 20%'],
@@ -81,8 +115,8 @@ const TABS=['Marktplaats','AutoScout24','Gaspedaal','ViaBOVAG','AutoTrack','Auto
 const capsEl=document.getElementById('caps');
 CAPS.forEach(c=>{const d=document.createElement('div');d.className='cap';d.innerHTML=`<h1>${c[2].replace(/<br>/g,' <br>')}</h1>${c[3]?`<p>${c[3]}</p>`:''}`;capsEl.appendChild(d);c.el=d;});
 const tabsEl=document.getElementById('tabs');
-const SQ=location.search.includes('sq');if(SQ)document.body.classList.add('sq');
-const TABPOS=SQ?[[-60,-10,-5],[70,90,4],[-50,190,-3],[80,290,5],[-60,390,-4],[60,490,3]]:[[-150,-10,-5],[140,120,4],[-110,250,-3],[160,380,5],[-140,510,-4],[120,640,3]];
+const Q=location.search;const SQ=Q.includes('sq');if(SQ)document.body.classList.add('sq');const P45=Q.includes('p45');if(P45)document.body.classList.add('p45');if(Q.includes('cover'))document.body.classList.add('cover');
+const TABPOS=P45?[[-120,-10,-5],[110,100,4],[-90,210,-3],[130,320,5],[-110,430,-4],[100,540,3]]:SQ?[[-60,-10,-5],[70,90,4],[-50,190,-3],[80,290,5],[-60,390,-4],[60,490,3]]:[[-150,-10,-5],[140,120,4],[-110,250,-3],[160,380,5],[-140,510,-4],[120,640,3]];
 TABS.forEach((n,i)=>{const d=document.createElement('div');d.className='tab';d.innerHTML=`<i></i>${n}<b>×</b>`;tabsEl.appendChild(d);});
 
 function frameAt(scene,ct){const f=SCENES[scene].frames;let lo=0,hi=f.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(f[m].t<=ct)lo=m;else hi=m-1;}return `scenes/${scene}/${f[lo].file}`;}
@@ -92,7 +126,7 @@ window.render=async function(t){
   CAPS.forEach(c=>{const a=c[0],b=c[1];const i=eo(prog(t,a,.35)),o=eio(prog(t,b-.25,.25));
     c.el.style.opacity=(t<a||t>b)?0:i*(1-o);c.el.style.transform=`translateY(${(1-i)*28-o*18}px)`;});
   // tabs (hook)
-  [...tabsEl.children].forEach((el,i)=>{const a=.35+i*.17;const p=backOut(prog(t,a,.45));const out=eio(prog(t,1.85,.45));
+  [...tabsEl.children].forEach((el,i)=>{const a=.12+i*.16;const p=backOut(prog(t,a,.45));const out=eio(prog(t,1.85,.45));
     const [x,y,r]=TABPOS[i];
     el.style.opacity=(t<a?0:clamp(prog(t,a,.2)))*(1-out);
     el.style.transform=`translate(calc(-50% + ${x*(1-out)}px), ${y*(1-out)+ (1-p)*80 + out*200}px) rotate(${r*(1-out)}deg) scale(${(.8+.2*p)*(1-.4*out)})`;});
@@ -108,7 +142,7 @@ window.render=async function(t){
   const ct=cur[3]+Math.max(0,t-cur[0])*cur[4];
   const srcA=frameAt(cur[2],ct);
   let fadeB=0,srcB=null;
-  if(idx>0){const prev=TL[idx-1];const k=prog(t,cur[0],.3);if(k<1){fadeB=1-eio(k);srcB=frameAt(prev[2],prev[3]+(prev[1]-prev[0])*prev[4]);}}
+  if(idx>0&&TL[idx-1][2]!==cur[2]){const prev=TL[idx-1];const k=prog(t,cur[0],.3);if(k<1){fadeB=1-eio(k);srcB=frameAt(prev[2],prev[3]+(prev[1]-prev[0])*prev[4]);}}
   const loads=[];
   if(A.getAttribute('src')!==srcA){A.src=srcA;loads.push(A.decode().catch(()=>{}));}
   if(srcB&&B.getAttribute('src')!==srcB){B.src=srcB;loads.push(B.decode().catch(()=>{}));}

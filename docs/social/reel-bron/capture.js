@@ -68,19 +68,26 @@ async function record(browser, name, url, actions) {
 
   if (!only || only === 'home') await record(b, 'home', 'https://www.carkijker.nl/', async p => {
     await sleep(1400);
-    await smoothScroll(p, 140, 1500);
+    await smoothScroll(p, 60, 1500);
     await sleep(1200);
   });
 
   if (!only || only === 'zoek') await record(b, 'zoek', 'https://www.carkijker.nl/', async p => {
-    const y = await p.$eval('#stickyZoekInput', e => e.getBoundingClientRect().top + scrollY - 140);
+    const T = () => ((Date.now() - globalThis.__t0) / 1000).toFixed(2);
+    // zoekbalk laag in beeld zodat de standaardlijst (met eerste card) nog niet zichtbaar is
+    const y = await p.$eval('#stickyZoekInput', e => e.getBoundingClientRect().top + scrollY - 470);
     await p.evaluate(y => scrollTo(0, y), y); await sleep(700);
     await tap(p, '#stickyZoekInput');
-    await p.type('#stickyZoekInput', 'golf', { delay: 170 });
-    await sleep(1300);
-    const y2 = await p.evaluate(() => scrollY + 420);
-    await smoothScroll(p, y2, 1800); await sleep(900);
-    await smoothScroll(p, y2 + 560, 1800); await sleep(900);
+    console.log('type start', T());
+    await p.type('#stickyZoekInput', 'golf', { delay: 150 });
+    console.log('typed', T());
+    await p.waitForFunction(() => { const el = [...document.querySelectorAll('*')].find(e => e.children.length === 0 && /advertenties gevonden/.test(e.textContent)); return el && parseInt(el.textContent.replace(/\D/g, '')) >= 100; }, { timeout: 20000 });
+    console.log('final count', T());
+    await sleep(700);
+    const y2 = await p.evaluate(() => { const el = [...document.querySelectorAll('*')].find(e => e.children.length === 0 && /advertenties gevonden/.test(e.textContent)); return el.getBoundingClientRect().top + scrollY - 90; });
+    await smoothScroll(p, y2, 1500); await sleep(900);
+    await smoothScroll(p, y2 + 420, 1600); await sleep(900);
+    await smoothScroll(p, y2 + 980, 1700); await sleep(800);
   });
 
   if (!only || only === 'inruil') await record(b, 'inruil', 'https://www.carkijker.nl/inruilwaarde/', async p => {
