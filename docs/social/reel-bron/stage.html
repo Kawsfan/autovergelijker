@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1a1a2e;font-family:'Inter Display','Inter',sans-serif;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:
+ radial-gradient(900px 700px at 85% 8%, rgba(209,68,19,.32), transparent 60%),
+ radial-gradient(800px 800px at 0% 100%, rgba(209,68,19,.16), transparent 60%),
+ linear-gradient(180deg,#1d1d33 0%,#14142a 100%)}
+#grain{position:absolute;inset:0;opacity:.05;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+.cap{position:absolute;left:80px;right:80px;top:150px;color:#fff;will-change:transform,opacity}
+.cap h1{font-size:72px;line-height:1.04;font-weight:800;letter-spacing:-.025em}
+.cap h1 em{font-style:normal;color:#ff6a33}
+.cap p{margin-top:22px;font-size:34px;font-weight:500;color:rgba(255,255,255,.72);letter-spacing:-.005em}
+#phone{position:absolute;left:50%;top:430px;width:700px;height:1290px;margin-left:-350px;border-radius:72px;background:#0b0b14;padding:14px;
+ box-shadow:0 0 0 2px rgba(255,255,255,.10),0 60px 120px rgba(0,0,0,.55),0 20px 40px rgba(0,0,0,.35)}
+#screen{position:relative;width:100%;height:100%;border-radius:58px;overflow:hidden;background:#f5f5f0}
+#screen img{position:absolute;left:0;right:0;top:64px;bottom:0;width:100%;height:100%;object-fit:cover;object-position:top}
+#sb{position:absolute;left:0;right:0;top:0;height:64px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 52px 0 62px;font:600 26px 'Inter',sans-serif;color:#111;z-index:4}
+#sb .ic{display:flex;gap:9px;align-items:center}
+#notch{position:absolute;top:14px;left:50%;width:150px;height:40px;margin-left:-75px;border-radius:24px;background:#0b0b14;z-index:5}
+#tabs{position:absolute;left:0;right:0;top:640px;height:900px}
+.tab{position:absolute;left:50%;height:104px;padding:0 44px 0 36px;border-radius:26px;background:#fff;display:flex;align-items:center;gap:22px;
+ font-size:44px;font-weight:700;color:#1a1a2e;letter-spacing:-.02em;box-shadow:0 24px 50px rgba(0,0,0,.35);white-space:nowrap}
+.tab i{width:22px;height:22px;border-radius:50%;background:#d14413;display:block}
+.tab b{font-weight:400;color:#999;font-size:38px;margin-left:10px}
+#outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+#logo{font-size:150px;font-weight:800;letter-spacing:-.045em}
+#logo span{color:#d14413}
+#tag{margin-top:26px;font-size:54px;font-weight:700;letter-spacing:-.02em}
+#btn{margin-top:70px;padding:34px 70px;border-radius:999px;background:#d14413;font-size:50px;font-weight:700;letter-spacing:-.01em;box-shadow:0 20px 50px rgba(209,68,19,.45)}
+#small{margin-top:34px;font-size:32px;color:rgba(255,255,255,.6);font-weight:500}
+</style></head><body>
+<div id="bg"></div><div id="grain"></div>
+<div id="tabs"></div>
+<div id="phone"><div id="screen"><div id="sb"><span>9:41</span><span class="ic"><svg width="30" height="18" viewBox="0 0 30 18"><rect x="0" y="12" width="5" height="6" rx="1"/><rect x="8" y="8" width="5" height="10" rx="1"/><rect x="16" y="4" width="5" height="14" rx="1"/><rect x="24" y="0" width="5" height="18" rx="1"/></svg><svg width="40" height="20" viewBox="0 0 40 20"><rect x="1" y="1" width="33" height="18" rx="5" fill="none" stroke="#111" stroke-width="2" opacity=".4"/><rect x="4" y="4" width="25" height="12" rx="2.5"/><rect x="36" y="7" width="3" height="6" rx="1" opacity=".4"/></svg></span></div><div id="notch"></div><img id="imA"><img id="imB"></div></div>
+<div id="caps"></div>
+<div id="outro"><div id="logo"><span>Car</span>kijker</div><div id="tag">Alle occasions. Eén zoekopdracht.</div><div id="btn">carkijker.nl</div><div id="small">Gratis · zonder account</div></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=t=>1-Math.pow(1-t,3), eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const backOut=t=>{const c=1.5;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const prog=(t,a,d)=>clamp((t-a)/d);
+
+const SCENES=window.SCENES; // injected: {name:{frames:[{t,file}]}}
+const TL=[ // out-start, out-end, scene, capture-start, speed
+ [2.4,5.6,'home',0.6,1],
+ [5.6,12.8,'zoek',0.9,1.1],
+ [12.8,20.4,'inruil',0.5,1.2],
+ [20.4,23.4,'markt',0.4,1],
+];
+const CAPS=[
+ [0.15,2.25,'Zes sites afstruinen<br>voor <em>één auto</em>?',''],
+ [2.55,5.5,'Carkijker zoekt ze<br><em>allemaal tegelijk</em>.','Dagelijks bijgewerkt · gratis · geen account'],
+ [5.75,8.35,'Typ een <em>merk</em><br>of <em>model</em>.','Bijna 50.000 occasions in één lijst'],
+ [8.45,12.7,'Elke advertentie krijgt<br>een <em>dealscore</em>.','Op basis van prijs, kilometerstand en bouwjaar'],
+ [12.95,17.5,'Wat is je huidige<br>auto <em>waard</em>?','Merk, model, km-stand, bouwjaar. Klaar.'],
+ [17.6,20.3,'Inruilindicatie uit<br><em>echte advertenties</em>.','Geen officiële taxatie, wel een sterk startpunt'],
+ [20.55,23.2,'Marktdata per<br><em>merk en model</em>.','Aanbod, mediaanprijs en kilometerstand'],
+];
+const TABS=['Marktplaats','AutoScout24','Gaspedaal','ViaBOVAG','AutoTrack','AutoTrader'];
+const capsEl=document.getElementById('caps');
+CAPS.forEach(c=>{const d=document.createElement('div');d.className='cap';d.innerHTML=`<h1>${c[2]}</h1>${c[3]?`<p>${c[3]}</p>`:''}`;capsEl.appendChild(d);c.el=d;});
+const tabsEl=document.getElementById('tabs');
+const TABPOS=[[-150,-10,-5],[140,120,4],[-110,250,-3],[160,380,5],[-140,510,-4],[120,640,3]];
+TABS.forEach((n,i)=>{const d=document.createElement('div');d.className='tab';d.innerHTML=`<i></i>${n}<b>×</b>`;tabsEl.appendChild(d);});
+
+function frameAt(scene,ct){const f=SCENES[scene].frames;let lo=0,hi=f.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(f[m].t<=ct)lo=m;else hi=m-1;}return `scenes/${scene}/${f[lo].file}`;}
+
+window.render=async function(t){
+  // captions
+  CAPS.forEach(c=>{const a=c[0],b=c[1];const i=eo(prog(t,a,.35)),o=eio(prog(t,b-.25,.25));
+    c.el.style.opacity=(t<a||t>b)?0:i*(1-o);c.el.style.transform=`translateY(${(1-i)*28-o*18}px)`;});
+  // tabs (hook)
+  [...tabsEl.children].forEach((el,i)=>{const a=.35+i*.17;const p=backOut(prog(t,a,.45));const out=eio(prog(t,1.85,.45));
+    const [x,y,r]=TABPOS[i];
+    el.style.opacity=(t<a?0:clamp(prog(t,a,.2)))*(1-out);
+    el.style.transform=`translate(calc(-50% + ${x*(1-out)}px), ${y*(1-out)+ (1-p)*80 + out*200}px) rotate(${r*(1-out)}deg) scale(${(.8+.2*p)*(1-.4*out)})`;});
+  // phone
+  const ph=document.getElementById('phone');
+  const pin=eo(prog(t,2.05,.65)), pout=eio(prog(t,23.25,.55));
+  ph.style.transform=`translateY(${(1-pin)*1500 + pout*1500}px)`;
+  ph.style.opacity=t<2.05||t>23.8?0:1;
+  // screen content with crossfade
+  const A=document.getElementById('imA'),B=document.getElementById('imB');
+  let cur=TL.find(s=>t>=s[0]&&t<s[1])||(t<TL[0][0]?TL[0]:TL[TL.length-1]);
+  const idx=TL.indexOf(cur);
+  const ct=cur[3]+Math.max(0,t-cur[0])*cur[4];
+  const srcA=frameAt(cur[2],ct);
+  let fadeB=0,srcB=null;
+  if(idx>0){const prev=TL[idx-1];const k=prog(t,cur[0],.3);if(k<1){fadeB=1-eio(k);srcB=frameAt(prev[2],prev[3]+(prev[1]-prev[0])*prev[4]);}}
+  const loads=[];
+  if(A.getAttribute('src')!==srcA){A.src=srcA;loads.push(A.decode().catch(()=>{}));}
+  if(srcB&&B.getAttribute('src')!==srcB){B.src=srcB;loads.push(B.decode().catch(()=>{}));}
+  B.style.opacity=srcB?fadeB:0;
+  // outro
+  const ou=document.getElementById('outro');const oi=prog(t,23.55,.6);
+  ou.style.opacity=eo(oi);
+  const kids=[...ou.children];kids.forEach((k,i)=>{const p=eo(prog(t,23.55+i*.12,.55));k.style.transform=`translateY(${(1-p)*40}px)`;k.style.opacity=p;});
+  const pulse=t>24.8?1+.035*Math.sin((t-24.8)*Math.PI*1.6):1;document.getElementById('btn').style.transform+=` scale(${pulse})`;
+  await Promise.all(loads);
+};
+</script></body></html>
