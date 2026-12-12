@@ -20,16 +20,16 @@ Carkijker zet het auto-aanbod van 6 Nederlandse platforms, tweedehands en nieuw,
 <!-- MERKEN:START -->
 ## Occasions per merk
 
-- [Ford occasions](https://carkijker.nl/occasions/ford/)
 - [Volkswagen occasions](https://carkijker.nl/occasions/volkswagen/)
+- [Ford occasions](https://carkijker.nl/occasions/ford/)
 - [BMW occasions](https://carkijker.nl/occasions/bmw/)
-- [Volvo occasions](https://carkijker.nl/occasions/volvo/)
 - [Audi occasions](https://carkijker.nl/occasions/audi/)
+- [Volvo occasions](https://carkijker.nl/occasions/volvo/)
 - [Mercedes-Benz occasions](https://carkijker.nl/occasions/mercedes-benz/)
 - [Toyota occasions](https://carkijker.nl/occasions/toyota/)
-- [Kia occasions](https://carkijker.nl/occasions/kia/)
 - [Peugeot occasions](https://carkijker.nl/occasions/peugeot/)
-- [SEAT occasions](https://carkijker.nl/occasions/seat/)
+- [Kia occasions](https://carkijker.nl/occasions/kia/)
+- [Opel occasions](https://carkijker.nl/occasions/opel/)
 - [Overzicht alle merken](https://carkijker.nl/occasions/): volledige lijst van occasions per merk en model
 
 <!-- MERKEN:END -->
