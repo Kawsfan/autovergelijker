@@ -1,0 +1,52 @@
+name: Scrape-watchdog (backstop voor gemiste cron-runs)
+
+# GitHub's eigen schedule-trigger is "best effort" en kan flink vertragen of
+# zelfs overslaan, vooral rond het hele/halve uur -- gezien in de
+# wekelijkse gezondheidscheck van 7 dec: scrape.yml staat ingesteld op 3x/dag
+# (06:00/12:00/18:00 UTC), maar draaide sinds 10 dec nog maar 1x/dag, met
+# steeds verder oplopende vertraging (tot 22:31 UTC, 16+ uur na de laatste
+# geplande tijd). Minder scrape-runs betekent minder verse data en een
+# kleinere steekproef per bron (vooral merkbaar bij de kleinere bronnen als
+# AutoTrader/AutoScout24) -- geen bug in scrape.js zelf, maar een externe
+# GitHub-beperking die we hier omzeilen.
+#
+# Deze workflow draait los van scrape.yml, elke 2 uur, en checkt simpelweg:
+# is de laatste succesvolle scrape.yml-run langer dan ~7 uur geleden (de
+# ingestelde cadans is 6 uur)? Zo ja, dan is een geplande run vermoedelijk
+# gemist (of mislukt) -- trigger dan zelf een workflow_dispatch. scrape.yml's
+# eigen concurrency-guard (group: scrape-workflow) zorgt dat dit nooit
+# overlapt met een toch nog lopende/geplande run.
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  check-and-trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check laatste succesvolle scrape-run en trigger indien nodig
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LAATSTE=$(gh api "repos/${{ github.repository }}/actions/workflows/scrape.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].created_at // empty')
+          if [ -z "$LAATSTE" ]; then
+            echo "Geen succesvolle scrape-run gevonden -- trigger voor de zekerheid."
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/scrape.yml/dispatches" -f ref=main
+            exit 0
+          fi
+
+          LAATSTE_EPOCH=$(date -d "$LAATSTE" +%s)
+          NU_EPOCH=$(date +%s)
+          VERSCHIL_UUR=$(( (NU_EPOCH - LAATSTE_EPOCH) / 3600 ))
+          echo "Laatste succesvolle scrape-run: $LAATSTE ($VERSCHIL_UUR uur geleden)"
+
+          if [ "$VERSCHIL_UUR" -ge 7 ]; then
+            echo "Meer dan 7 uur geleden (verwachte cadans: 6 uur) -- een geplande run is vermoedelijk gemist of mislukt. Trigger handmatig."
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/scrape.yml/dispatches" -f ref=main
+          else
+            echo "Binnen verwachte marge, niets te doen."
+          fi
