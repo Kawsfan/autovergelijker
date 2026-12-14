@@ -36,6 +36,8 @@ Woordmerk in Inter ExtraBold (800), tracking ongeveer −3%: **Car** in oranje +
 | `carkijker-logo-wit.png` | Volledig wit, transparant: op het oranje vlak en op donkere foto's |
 
 - **Vaste positie: altijd linksonder**, op ongeveer 8% van de linker- en onderrand. Op elk beeld dezelfde plek, ook op quote-slides, zodat je Instagram-grid als één reeks leest.
+- **Vaste breedte: 22% van de beeldbreedte**, op elk formaat. Bij 1080 px breed is dat ongeveer 240 px. Niet groter maken voor "meer merk": een rustig logo oogt premium.
+- **Kleurversie volgt de achtergrond:** tweekleurig (oranje "Car") op navy, licht papier en foto's; volledig wit (`carkijker-logo-wit.png`) alleen op het oranje vlak.
 - Laat Nano Banana het logo **niet** zelf tekenen. Zet het er achteraf in Canva/Figma op, of upload de PNG en zeg "place the provided logo exactly as-is, do not redraw it".
 - Geen auto-icoon, emoji of symbool aan het woordmerk toevoegen. `og-image.jpg` (1200×630, deelpreview) volgt deze huisstijl. Bron: `bron/og-image.html`.
 
@@ -120,7 +122,8 @@ STYLE RULES
   text placed on a calm area. Premium but honest, not flashy.
 
 FIXED RULES
-- Carkijker logo always bottom-left (about 8% margin), exactly as provided, never redrawn.
+- Carkijker logo always bottom-left (about 8% margin), width about 22% of the image width,
+  exactly as provided, never redrawn. Two-color version (orange "Car"), except all-white on an orange background.
 - Use curly apostrophes (’), e.g. auto’s, foto’s.
 - All on-image text razor-sharp with clean edges, no glow or halo.
 - Every chart has labels and values.
@@ -233,7 +236,7 @@ in small white text. Nothing else. Swiss poster typography.
 6. **Serie bouwen:** sla het beste beeld per template op als vaste referentie ("match the style of image 2 exactly") voor visuele consistentie op je grid.
 7. **Controle voor posten:**
    - [ ] Alle cijfers en labels komen uit echte data
-   - [ ] Logo linksonder, niet hertekend
+   - [ ] Logo linksonder, 22% breed, juiste kleurversie, niet hertekend
    - [ ] Eén oranje accent
    - [ ] Gekrulde apostrof `’`, spelling klopt
    - [ ] Tekst scherp, geen waas
@@ -249,6 +252,8 @@ Plak in hetzelfde Gemini-gesprek, met het beeld erbij. Begin altijd met "Keep ev
 |---|---|
 | Wazige tekst / halo | `Keep everything identical. Re-render all text razor-sharp with clean edges, no glow or halo, Inter ExtraBold.` |
 | Logo verkeerd of hertekend | `Keep everything identical. Place the provided Carkijker logo bottom-left, exactly as-is, do not redraw it.` |
+| Logo te groot of te klein | `Keep everything identical. Resize the Carkijker logo to about 22% of the image width, same position bottom-left.` |
+| Logo in verkeerde kleur | `Keep everything identical. Replace the logo with the provided two-color Carkijker logo (orange "Car"), exactly as-is, same size and position.` |
 | Rechte apostrof | `Keep everything identical. Replace the straight apostrophe with a curly apostrophe ’.` |
 | Grafiek zonder labels | `Keep everything identical. Add a small grey label above each bar and a bold navy value at the right end of each bar: "[…]" "[…]", …` |
 | Vreemd €-teken | `Keep everything identical. Fix the euro sign so it is a correct, clean € glyph in the same bold font.` |
