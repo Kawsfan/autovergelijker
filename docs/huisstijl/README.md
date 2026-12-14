@@ -35,7 +35,7 @@ Woordmerk in Inter ExtraBold (800), tracking ongeveer −3%: **Car** in oranje +
 | `carkijker-logo-transparant.png` | Over foto's met een rustige lichte zone |
 
 - Laat Nano Banana het logo **niet** zelf tekenen. Zet het er achteraf in Canva/Figma op, of upload de PNG en zeg "place the provided logo exactly as-is, do not redraw it".
-- Geen auto-icoon, emoji of symbool aan het woordmerk toevoegen. De huidige `og-image.jpg` gebruikt nog 🚗 en een afwijkend oranje/navy: vervang die bij de volgende ronde door deze huisstijl.
+- Geen auto-icoon, emoji of symbool aan het woordmerk toevoegen. `og-image.jpg` (1200×630, deelpreview) volgt deze huisstijl. Bron: `bron/og-image.html`.
 
 ## 3. Kleuren
 
@@ -228,4 +228,5 @@ carkijker.nl
 |---|---|
 | `carkijker-brand-board.png` | Stijlreferentie voor Nano Banana (2400×1500) |
 | `carkijker-logo-{licht,donker,transparant}.png` | Woordmerk |
+| `bron/og-image.html` | Bron van `/og-image.jpg` (1200×630). Renderen op viewport 1200×630 en opslaan als JPEG q88 |
 | `bron/*.html` | Bron van board en logo's. Aanpassen en opnieuw renderen met Playwright |
