@@ -33,6 +33,7 @@ Woordmerk in Inter ExtraBold (800), tracking ongeveer −3%: **Car** in oranje +
 | `carkijker-logo-licht.png` | Op lichte achtergrond (#F5F5F0) |
 | `carkijker-logo-donker.png` | Op navy achtergrond (#1A1A2E) |
 | `carkijker-logo-transparant.png` | Over foto's met een rustige lichte zone |
+| `carkijker-logo-wit.png` | Volledig wit, transparant: op het oranje vlak en op donkere foto's |
 
 - **Vaste positie: altijd linksonder**, op ongeveer 8% van de linker- en onderrand. Op elk beeld dezelfde plek, ook op quote-slides, zodat je Instagram-grid als één reeks leest.
 - Laat Nano Banana het logo **niet** zelf tekenen. Zet het er achteraf in Canva/Figma op, of upload de PNG en zeg "place the provided logo exactly as-is, do not redraw it".
@@ -283,6 +284,6 @@ carkijker.nl
 | Bestand | Wat |
 |---|---|
 | `carkijker-brand-board.png` | Stijlreferentie voor Nano Banana (2400×1500) |
-| `carkijker-logo-{licht,donker,transparant}.png` | Woordmerk |
+| `carkijker-logo-{licht,donker,transparant,wit}.png` | Woordmerk |
 | `bron/og-image.html` | Bron van `/og-image.jpg` (1200×630). Renderen op viewport 1200×630 en opslaan als JPEG q88 |
 | `bron/*.html` | Bron van board en logo's. Aanpassen en opnieuw renderen met Playwright |
