@@ -22,7 +22,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const { parseerMPItems, parseerAutoScout24, parseerViaBovag, parseerAutoTrack, parseerAutoTrader, parseerGaspedaal } = require('../scripts/scrape.js');
+const { parseerMPItems, parseerAutoScout24, parseerViaBovag, parseerAutoTrack, parseerAutoTrader, parseerGaspedaal, dedupliceerCrossSource } = require('../scripts/scrape.js');
 
 function laadFixture(naam) {
   return fs.readFileSync(path.join(__dirname, 'fixtures', naam), 'utf-8');
@@ -271,5 +271,63 @@ test('parseerGaspedaal', async (t) => {
   await t.test('lege/kapotte html geeft een lege array, geen crash', () => {
     assert.deepEqual(parseerGaspedaal('', new Set(), 'GP leeg'), []);
     assert.deepEqual(parseerGaspedaal('<html><body>geen json-ld hier</body></html>', new Set(), 'GP kapot'), []);
+  });
+});
+
+test('dedupliceerCrossSource', async (t) => {
+  await t.test('twee verschillende autos (zelfde merk/model/bouwjaar, duidelijk andere prijs/km) blijven allebei staan', () => {
+    const r = dedupliceerCrossSource([
+      { merk: 'Volkswagen', model: 'Golf', jaar: 2018, km: 50000, prijs: 15000, bron: 'Marktplaats' },
+      { merk: 'Volkswagen', model: 'Golf', jaar: 2018, km: 120000, prijs: 8000, bron: 'AutoTrader' },
+    ]);
+    assert.equal(r.lijst.length, 2);
+    assert.deepEqual(r.verwijderdPerBron, {});
+  });
+
+  await t.test('regressie: twee verschillende autos die onder de oude 5000km/EUR500-buckets zouden botsen, botsen niet meer onder de smallere buckets', () => {
+    // Gevonden op 13 dec: AutoTrader verloor 159 van de 170 vers gescrapete
+    // advertenties aan deze dedup, omdat Marktplaats' candidate-pool (40.000+)
+    // de kans op een toevalstreffer in dezelfde brede bucket te groot maakte.
+    // Dit paar (3000 km / 300 euro verschil) viel onder de oude buckets
+    // (5000/500) in dezelfde bucket, onder de nieuwe (2000/200) niet meer.
+    const r = dedupliceerCrossSource([
+      { merk: 'Volkswagen', model: 'Golf', jaar: 2018, km: 40000, prijs: 12000, bron: 'Marktplaats' },
+      { merk: 'Volkswagen', model: 'Golf', jaar: 2018, km: 43000, prijs: 12300, bron: 'AutoTrader' },
+    ]);
+    assert.equal(r.lijst.length, 2, 'allebei andere autos, horen niet gededupliceerd te worden');
+    assert.deepEqual(r.verwijderdPerBron, {});
+  });
+
+  await t.test('een echte cross-source duplicaat (zelfde auto, zelfde prijs/km) wordt nog steeds herkend', () => {
+    const r = dedupliceerCrossSource([
+      { merk: 'Volkswagen', model: 'Golf', jaar: 2018, km: 50000, prijs: 15000, bron: 'Marktplaats', brandstof: 'Benzine', imgSrc: 'x', transmissie: 'Handgeschakeld' },
+      { merk: 'Volkswagen', model: 'Golf', jaar: 2018, km: 50000, prijs: 15000, bron: 'AutoTrader' },
+    ]);
+    assert.equal(r.lijst.length, 1);
+    assert.deepEqual(r.verwijderdPerBron, { AutoTrader: 1 });
+  });
+
+  await t.test('bij een botsing wint de listing met de meeste ingevulde velden (completeness-score)', () => {
+    const minder = { merk: 'Audi', model: 'A4', jaar: 2020, km: 60000, prijs: 20000, bron: 'Gaspedaal' };
+    const meer = { merk: 'Audi', model: 'A4', jaar: 2020, km: 60000, prijs: 20000, bron: 'Marktplaats', brandstof: 'Diesel', imgSrc: 'y', transmissie: 'Automaat' };
+    const r = dedupliceerCrossSource([minder, meer]);
+    assert.equal(r.lijst.length, 1);
+    assert.equal(r.lijst[0].bron, 'Marktplaats');
+    assert.deepEqual(r.verwijderdPerBron, { Gaspedaal: 1 });
+  });
+
+  await t.test('listings zonder merk of prijs worden ongemoeid doorgelaten (nooit gededupliceerd)', () => {
+    const r = dedupliceerCrossSource([
+      { model: 'Golf', jaar: 2018, km: 50000, prijs: 15000, bron: 'Marktplaats' },
+      { merk: 'Volkswagen', model: 'Golf', jaar: 2018, km: 50000, bron: 'AutoTrader' },
+    ]);
+    assert.equal(r.lijst.length, 2);
+    assert.deepEqual(r.verwijderdPerBron, {});
+  });
+
+  await t.test('lege input geeft een lege lijst, geen crash', () => {
+    const r = dedupliceerCrossSource([]);
+    assert.deepEqual(r.lijst, []);
+    assert.deepEqual(r.verwijderdPerBron, {});
   });
 });

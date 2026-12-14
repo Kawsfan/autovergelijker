@@ -1468,6 +1468,62 @@ function parseerAutoTrader(html, gezien, label) {
 
 // ÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂ MAIN ÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂ
 
+function dedupliceerCrossSource(listings) {
+  // Dezelfde auto op meerdere platforms herkennen via een fuzzy sleutel
+  // (merk/model/bouwjaar/km-bucket/prijs-bucket), omdat verschillende
+  // bronnen nooit een gedeeld ID hebben. Los getest (test/scrape.test.js)
+  // zodat de bucket-breedte met echte cijfers bij te stellen is -- precies
+  // wat hieronder is gebeurd.
+  //
+  // Bucket-breedte was oorspronkelijk 5000 km / EUR 500 (sep '26), opgezet
+  // n.a.v. een Gaspedaal-daling die samenviel met Marktplaats' diepte-1.000-
+  // escalatie (#117): met veel meer Marktplaats-kandidaten botst een
+  // kleinere bron vaker op dezelfde bucket als een heel ANDERE auto van
+  // hetzelfde merk/model/bouwjaar, puur toeval, geen echte duplicaat.
+  // Marktplaats' gestage verdere groei (nu 40.000-57.000 actieve
+  // advertenties) liet dit escaleren: op 13 dec bleek AutoTrader bijna
+  // volledig leeggegooid -- van 170 vers gescrapete advertenties sneuvelden
+  // er 159 (94%) als "duplicaat", terwijl de bron zelf prima werkte (HTTP
+  // 200's en volledige __NEXT_DATA__-parses in de run-log, zie PR die dit
+  // bestand wijzigde). Smallere buckets (2000 km / EUR 200) verkleinen de
+  // kans op zo'n toevalstreffer fors, met behoud van echte cross-source
+  // duplicaten (die vrijwel altijd exact dezelfde prijs/km-stand hebben,
+  // ongeacht bucketbreedte).
+  const DEDUP_KM_BUCKET = 2000;
+  const DEDUP_PRIJS_BUCKET = 200;
+
+  const dedupMap = {};
+  const dedupList = [];
+  const verwijderdPerBron = {};
+  function telVerwijderd(bron) {
+    const b = bron || 'onbekend';
+    verwijderdPerBron[b] = (verwijderdPerBron[b] || 0) + 1;
+  }
+  const score = x => (x.brandstof?1:0)+(x.km?1:0)+(x.jaar?1:0)+(x.imgSrc?1:0)+(x.transmissie?1:0);
+
+  for (const l of listings) {
+    if (!l.merk || !l.prijs) { dedupList.push(l); continue; }
+    const key = [
+      (l.merk || "").toLowerCase().replace(/\s+/g, ""),
+      (l.model || "").toLowerCase().replace(/\s+/g, ""),
+      l.jaar || 0,
+      Math.round((l.km || 0) / DEDUP_KM_BUCKET) * DEDUP_KM_BUCKET,
+      Math.round((l.prijs || 0) / DEDUP_PRIJS_BUCKET) * DEDUP_PRIJS_BUCKET
+    ].join("_");
+    if (!dedupMap[key]) {
+      dedupMap[key] = { listing: l, idx: dedupList.length };
+      dedupList.push(l);
+    } else if (score(l) > score(dedupMap[key].listing)) {
+      telVerwijderd(dedupMap[key].listing.bron);
+      dedupList[dedupMap[key].idx] = l;
+      dedupMap[key].listing = l;
+    } else {
+      telVerwijderd(l.bron);
+    }
+  }
+  return { lijst: dedupList, verwijderdPerBron };
+}
+
 async function main() {
   console.log('ÃÂÃÂ°ÃÂÃÂÃÂÃÂÃÂÃÂ Scraper gestart:', new Date().toISOString());
 
@@ -1670,47 +1726,13 @@ async function main() {
     }
     if (_beste) l.model = _beste;
   });
-  // Deduplicatie: verwijder zelfde auto van meerdere platforms
-  const _dedupMap = {};
-  const _dedupList = [];
-  // Per-bron telling van wat hier sneuvelt -- opgezet n.a.v. een opvallende
-  // Gaspedaal-daling (9.692 -> 7.612, sep '26) die samenviel met de
-  // Marktplaats-diepte-1.000-escalatie (#117). Vermoeden: Marktplaats staat
-  // eerst in `listings` (zie ...mpListings hierboven) en wint dus elke
-  // gelijkspel-score, dus met 4x zoveel Marktplaats-kandidaten botst een
-  // Gaspedaal-advertentie nu vaker op dezelfde (merk/model/bouwjaar/km-bucket/
-  // prijs-bucket) sleutel en sneuvelt als "duplicaat" -- ook wanneer het
-  // eigenlijk gewoon een andere auto is. Dit logt alleen (nog geen
-  // gedragswijziging) zodat we na een paar scrape-runs met echte cijfers
-  // kunnen bepalen of/hoe de sleutel preciezer moet.
-  const _dedupVerwijderdPerBron = {};
-  function _telDedupVerwijderd(bron) {
-    const b = bron || 'onbekend';
-    _dedupVerwijderdPerBron[b] = (_dedupVerwijderdPerBron[b] || 0) + 1;
-  }
-  for (const l of listings) {
-    if (!l.merk || !l.prijs) { _dedupList.push(l); continue; }
-    const _key = [
-      (l.merk || "").toLowerCase().replace(/\s+/g, ""),
-      (l.model || "").toLowerCase().replace(/\s+/g, ""),
-      l.jaar || 0,
-      Math.round((l.km || 0) / 5000) * 5000,
-      Math.round((l.prijs || 0) / 500) * 500
-    ].join("_");
-    const _score = x => (x.brandstof?1:0)+(x.km?1:0)+(x.jaar?1:0)+(x.imgSrc?1:0)+(x.transmissie?1:0);
-    if (!_dedupMap[_key]) {
-      _dedupMap[_key] = { listing: l, idx: _dedupList.length };
-      _dedupList.push(l);
-    } else if (_score(l) > _score(_dedupMap[_key].listing)) {
-      _telDedupVerwijderd(_dedupMap[_key].listing.bron);
-      _dedupList[_dedupMap[_key].idx] = l;
-      _dedupMap[_key].listing = l;
-    } else {
-      _telDedupVerwijderd(l.bron);
-    }
-  }
+  // Deduplicatie: verwijder zelfde auto van meerdere platforms (zie
+  // dedupliceerCrossSource hierboven voor de sleutel/bucket-toelichting).
+  const _dedupResultaat = dedupliceerCrossSource(listings);
+  const _dedupList = _dedupResultaat.lijst;
+  const _dedupVerwijderdPerBron = _dedupResultaat.verwijderdPerBron;
   const _dupCount = listings.length - _dedupList.length;
-  if (_dupCount > 0) console.log(` ÃÂ°ÃÂÃÂÃÂ  ${_dupCount} duplicaten verwijderd`);
+  if (_dupCount > 0) console.log(` ${_dupCount} duplicaten verwijderd`);
   listings = _dedupList;
 
 
@@ -2000,4 +2022,5 @@ module.exports = {
   parseerAutoTrack,
   parseerAutoScout24,
   parseerAutoTrader,
+  dedupliceerCrossSource,
 };
