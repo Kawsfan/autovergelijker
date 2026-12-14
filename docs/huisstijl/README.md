@@ -34,6 +34,7 @@ Woordmerk in Inter ExtraBold (800), tracking ongeveer −3%: **Car** in oranje +
 | `carkijker-logo-donker.png` | Op navy achtergrond (#1A1A2E) |
 | `carkijker-logo-transparant.png` | Over foto's met een rustige lichte zone |
 
+- **Vaste positie: altijd linksonder**, op ongeveer 8% van de linker- en onderrand. Op elk beeld dezelfde plek, ook op quote-slides, zodat je Instagram-grid als één reeks leest.
 - Laat Nano Banana het logo **niet** zelf tekenen. Zet het er achteraf in Canva/Figma op, of upload de PNG en zeg "place the provided logo exactly as-is, do not redraw it".
 - Geen auto-icoon, emoji of symbool aan het woordmerk toevoegen. `og-image.jpg` (1200×630, deelpreview) volgt deze huisstijl. Bron: `bron/og-image.html`.
 
@@ -65,7 +66,9 @@ Regel: **één** oranje accent per beeld. Oranje is een signaal, geen achtergron
 ## 4. Typografie
 
 - **Inter** (gratis, Google Fonts). Dichtste match met het systeemfont van de site.
-- Koppen: ExtraBold 800, tracking −3%, line-height 1.0–1.1, zinnen eindigen vaak met een punt ("51.000 auto's.").
+- Koppen: ExtraBold 800, tracking −3%, line-height 1.0–1.1, zinnen eindigen vaak met een punt ("51.000 auto’s.").
+- **Apostrof: altijd de gekrulde `’`** (auto’s, foto’s), nooit de rechte `'`. Op alle beelden hetzelfde.
+- Tekst in beeld altijd **scherp**: geen gloed, halo of waas rond letters. Ziet AI-tekst er wazig uit, zet hem dan opnieuw in Canva/Figma.
 - Body: Medium 500.
 - Labels: SemiBold 600, KAPITALEN, tracking +12%, klein en grijs.
 - Cijfers: altijd groot, tabular, met Nederlandse notatie: `€ 18.950`, `68.400 km`, `51.000+`.
@@ -80,10 +83,20 @@ Regel: **één** oranje accent per beeld. Oranje is een signaal, geen achtergron
 - Compositie: veel negatieve ruimte, één onderwerp, tekst in een rustig vlak.
 
 **Niet**
-- Herkenbare merklogo's, embleem-close-ups of leesbare kentekens (merkrecht + AI verzint tekst). Wil je een geel NL-kenteken: "blank yellow Dutch-style license plate, no characters".
+- Leesbare kentekens (AI verzint tekst). Gebruik: "fully blank yellow Dutch license plate with a clean blue EU strip, no characters".
+- Weggepoetste emblemen (zwarte schijf, lege plek op de grille): dat valt meer op dan het logo zelf.
+
+**Merklogo's op auto's**
+- Algemene sfeerbeelden (geen model genoemd): generieke auto zonder embleem, bij voorkeur van opzij of van achteren, zodat er geen lege plek op de grille opvalt.
+- Posts over een specifiek model (deal spotlight, prijscheck): **laat het originele embleem staan**, op grille én wielnaven. Een "Golf" zonder VW-logo ziet er nep uit.
+- Close-ups van emblemen als hoofdonderwerp: niet doen.
 - Sportwagens, supercars, neon, gaming-esthetiek, lensflares, "luxe"-clichés.
 - Stockfoto-mensen die naar een laptop wijzen of handen schudden.
 - Meer dan ~8 woorden tekst in de gegenereerde afbeelding.
+- Grafieken zonder labels of waarden.
+
+**Data: alleen echte cijfers**
+Prijzen, km-standen, percentages, aantallen en labels als "Goede deal" komen **altijd uit echte Carkijker-data** (een echte advertentie of eigen marktanalyse). De `[...]`-waarden in de templates hieronder zijn voorbeelden, geen feiten. Een post met verzonnen cijfers of een verzonnen "Goede deal" is misleidend.
 
 ## 6. Masterblok voor Nano Banana
 
@@ -105,7 +118,16 @@ STYLE RULES
 - Composition: minimal, lots of negative space, one focal point, generous margins,
   text placed on a calm area. Premium but honest, not flashy.
 
-AVOID: car brand logos or badges, readable license plates, supercars, neon, lens flares,
+FIXED RULES
+- Carkijker logo always bottom-left (about 8% margin), exactly as provided, never redrawn.
+- Use curly apostrophes (’), e.g. auto’s, foto’s.
+- All on-image text razor-sharp with clean edges, no glow or halo.
+- Every chart has labels and values.
+- Named car model: keep its original emblem on grille and wheels. Generic car: no emblem,
+  but never a black disc or blank patch where an emblem would be.
+- License plates: fully blank yellow Dutch plate with a clean blue EU strip, no characters.
+
+AVOID: readable license plates, removed or covered emblems, supercars, neon, lens flares,
 cluttered layouts, extra text, invented logos, watermarks, emoji, stock-photo people.
 Render all on-image text exactly as written between quotes, spelled exactly, nothing else.
 ```
@@ -118,19 +140,23 @@ Elke prompt = **masterblok + template**. Vul `[...]` in. Formaat staat er telken
 ```
 Aspect ratio 4:5. Night navy #1A1A2E background with a very subtle warm orange glow at the bottom.
 A thin vertical burnt orange #D14413 bar on the left edge.
-Large left-aligned extra-bold white headline: "51.000 auto's. Eén zoekopdracht."
+Large left-aligned extra-bold white headline, filling about 85% of the width: "51.000 auto’s. Eén zoekopdracht."
 Below it, smaller light grey text: "6 platforms · dagelijks bijgewerkt · gratis"
-Leave the bottom-left 20% empty for a logo. No car, purely typographic, editorial poster feel.
+In the lower-middle area one floating white rounded car listing card, slightly rotated, soft shadow:
+a green pill "Goede deal" and a simple line drawing of a hatchback, no other text.
+Place the provided Carkijker logo bottom-left, exactly as-is. Editorial poster feel.
 ```
 
 ### 7.2 Deal spotlight (feed 4:5), het belangrijkste format
 ```
 Aspect ratio 4:5. Realistic photo of a [dark grey 2020 compact hatchback] parked on a wet
 cobblestone street in front of Dutch brick row houses, overcast soft light, 3/4 front view,
-no logos, blank license plate. The car fills the top 60% of the frame.
+with its original manufacturer emblem on grille and wheels, fully blank yellow Dutch license plate
+with a clean blue EU strip. The car fills the top 60% of the frame.
 In the lower third, a floating white rounded UI card with soft shadow containing:
 a green pill badge "Goede deal", bold title "[Volkswagen Golf 1.5 TSI]",
 small grey line "[2020 · 68.400 km · Benzine]", and on the right a large bold navy price "[€ 18.950]".
+Place the provided Carkijker logo bottom-left below the card, exactly as-is.
 Clean, premium, like a product screenshot laid over an editorial photo.
 ```
 > Tip: genereer eerst foto + lege kaart ("empty white card, no text") en zet de echte data er zelf op in Canva. Cijfers blijven dan 100% kloppen.
@@ -141,6 +167,10 @@ Aspect ratio 4:5. Warm paper off-white #F5F5F0 background. Small uppercase grey 
 "MARKTANALYSE". Huge extra-bold navy number in the center: "[€ 2.400]".
 Below in medium navy text: "[gemiddeld verschil tussen goedkoopste en duurste Golf 7 met dezelfde km-stand]".
 One minimal horizontal bar chart beneath, navy bars, one bar highlighted in burnt orange #D14413.
+Each bar has a small grey label above it on the left and a bold navy value at its right end:
+"[Platform A]" "[€ 17.200]", "[Platform B]" "[€ 16.400]", "[Platform C]" "[€ 15.900]" (orange),
+"[Platform D]" "[€ 15.100]", "[Platform E]" "[€ 14.800]".
+Correct, clean € glyph in the same bold font. Provided Carkijker logo bottom-left, exactly as-is.
 Swiss editorial infographic style, lots of whitespace.
 ```
 
@@ -173,7 +203,7 @@ Aspect ratio 1:1. Night navy #1A1A2E background. A realistic studio-free cutout 
 [silver compact SUV] on a subtle soft reflective floor, lit by soft orange rim light #F2A074.
 Above it, small uppercase label "PRIJSCHECK", bold white headline "[Kia Niro EV]".
 Below the car three small white stat columns: "[€ 21.500] gem. prijs", "[312] te koop", "[−6%] dit kwartaal".
-No logos on the car.
+Keep the car’s original manufacturer emblem. Provided Carkijker logo bottom-left, exactly as-is.
 ```
 
 ### 7.7 Lifestyle / sfeer (feed 4:5 of reel-cover 9:16)
@@ -187,8 +217,9 @@ detail (a jacket). No text, no logos, leave sky area free for a headline.
 ### 7.8 Quote / tip (feed 4:5, volvlak oranje)
 ```
 Aspect ratio 4:5. Solid burnt orange #D14413 background. Large extra-bold white headline
-left-aligned: "[Vergelijk de prijs, niet de foto's.]" Small white text at the bottom:
-"carkijker.nl". Nothing else. Swiss poster typography.
+left-aligned: "[Vergelijk de prijs, niet de foto’s.]" Razor-sharp letters, no glow.
+Provided Carkijker logo (white version) bottom-left, exactly as-is, with "carkijker.nl" next to it
+in small white text. Nothing else. Swiss poster typography.
 ```
 
 ## 8. Werkwijze in Nano Banana
@@ -199,7 +230,32 @@ left-aligned: "[Vergelijk de prijs, niet de foto's.]" Small white text at the bo
 4. **Tekst:** max. ~8 woorden per beeld, altijd tussen aanhalingstekens. Prijzen en km-standen liever achteraf zelf zetten (Inter 800 in Canva/Figma).
 5. **Logo altijd achteraf** of als geüploade PNG met "do not redraw".
 6. **Serie bouwen:** sla het beste beeld per template op als vaste referentie ("match the style of image 2 exactly") voor visuele consistentie op je grid.
-7. **Controle voor posten:** kloppen de kleuren (één oranje accent), staat er geen merklogo of leesbaar kenteken in, zijn spelling en cijfers correct?
+7. **Controle voor posten:**
+   - [ ] Alle cijfers en labels komen uit echte data
+   - [ ] Logo linksonder, niet hertekend
+   - [ ] Eén oranje accent
+   - [ ] Gekrulde apostrof `’`, spelling klopt
+   - [ ] Tekst scherp, geen waas
+   - [ ] Grafieken hebben labels en waarden
+   - [ ] Kenteken leeg en geel, met een schone EU-strook
+   - [ ] Embleem: origineel bij een genoemd model, geen weggepoetste plek
+
+## 8b. Correctieprompts
+
+Plak in hetzelfde Gemini-gesprek, met het beeld erbij. Begin altijd met "Keep everything identical", zodat alleen het genoemde verandert.
+
+| Probleem | Correctieprompt |
+|---|---|
+| Wazige tekst / halo | `Keep everything identical. Re-render all text razor-sharp with clean edges, no glow or halo, Inter ExtraBold.` |
+| Logo verkeerd of hertekend | `Keep everything identical. Place the provided Carkijker logo bottom-left, exactly as-is, do not redraw it.` |
+| Rechte apostrof | `Keep everything identical. Replace the straight apostrophe with a curly apostrophe ’.` |
+| Grafiek zonder labels | `Keep everything identical. Add a small grey label above each bar and a bold navy value at the right end of each bar: "[…]" "[…]", …` |
+| Vreemd €-teken | `Keep everything identical. Fix the euro sign so it is a correct, clean € glyph in the same bold font.` |
+| Zwarte schijf / weggepoetst embleem | `Keep everything identical. Remove the black disc on the grille and restore a natural front grille with the original emblem.` |
+| Kenteken met rare tekens | `Keep everything identical. Make the license plate a fully blank yellow Dutch plate with a clean blue EU strip, no characters.` |
+| Te veel lege ruimte | `Keep everything identical. Make the headline about 20% larger.` |
+
+Lukt een correctie na twee pogingen niet, genereer het beeld dan opnieuw. Blijven corrigeren maakt het beeld vaak slechter.
 
 ## 9. Toon voor captions
 
@@ -217,7 +273,7 @@ Carkijker doet dat voor je, gratis → link in bio
 ```
 
 ```
-6 platforms. 51.000 auto's. Eén zoekbalk.
+6 platforms. 51.000 auto’s. Eén zoekbalk.
 Bij elke auto zie je direct of de prijs onder of boven de markt zit.
 carkijker.nl
 ```
