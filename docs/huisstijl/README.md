@@ -38,6 +38,7 @@ Woordmerk in Inter ExtraBold (800), tracking ongeveer −3%: **Car** in oranje +
 - **Vaste positie: altijd linksonder**, op ongeveer 8% van de linker- en onderrand. Op elk beeld dezelfde plek, ook op quote-slides, zodat je Instagram-grid als één reeks leest.
 - **Vaste breedte: 22% van de beeldbreedte**, op elk formaat. Bij 1080 px breed is dat ongeveer 240 px. Niet groter maken voor "meer merk": een rustig logo oogt premium.
 - **Kleurversie volgt de achtergrond:** tweekleurig (oranje "Car") op navy, licht papier en foto's; volledig wit (`carkijker-logo-wit.png`) alleen op het oranje vlak.
+- **Drukke foto's (klinkers, baksteen, bladeren, veel detail):** leg een donkere verloopband onder het logo, navy `#1A1A2E` van transparant naar ongeveer 60% dekking, alleen over het onderste deel van de foto. Het tweekleurige logo blijft dan leesbaar en het oranje "Car" valt niet weg tegen warme tinten.
 - Laat Nano Banana het logo **niet** zelf tekenen. Zet het er achteraf in Canva/Figma op, of upload de PNG en zeg "place the provided logo exactly as-is, do not redraw it".
 - Geen auto-icoon, emoji of symbool aan het woordmerk toevoegen. `og-image.jpg` (1200×630, deelpreview) volgt deze huisstijl. Bron: `bron/og-image.html`.
 
@@ -124,6 +125,8 @@ STYLE RULES
 FIXED RULES
 - Carkijker logo always bottom-left (about 8% margin), width about 22% of the image width,
   exactly as provided, never redrawn. Two-color version (orange "Car"), except all-white on an orange background.
+- On busy photos: add a subtle dark navy (#1A1A2E) gradient at the bottom of the photo,
+  from transparent to about 60% opacity, behind the logo, so the logo stays legible.
 - Use curly apostrophes (’), e.g. auto’s, foto’s.
 - All on-image text razor-sharp with clean edges, no glow or halo.
 - Every chart has labels and values.
@@ -160,7 +163,8 @@ with a clean blue EU strip. The car fills the top 60% of the frame.
 In the lower third, a floating white rounded UI card with soft shadow containing:
 a green pill badge "Goede deal", bold title "[Volkswagen Golf 1.5 TSI]",
 small grey line "[2020 · 68.400 km · Benzine]", and on the right a large bold navy price "[€ 18.950]".
-Place the provided Carkijker logo bottom-left below the card, exactly as-is.
+Add a subtle dark navy gradient at the very bottom of the photo (transparent to about 60%).
+Place the provided Carkijker logo bottom-left below the card on that gradient, exactly as-is.
 Clean, premium, like a product screenshot laid over an editorial photo.
 ```
 > Tip: genereer eerst foto + lege kaart ("empty white card, no text") en zet de echte data er zelf op in Canva. Cijfers blijven dan 100% kloppen.
@@ -237,6 +241,7 @@ in small white text. Nothing else. Swiss poster typography.
 7. **Controle voor posten:**
    - [ ] Alle cijfers en labels komen uit echte data
    - [ ] Logo linksonder, 22% breed, juiste kleurversie, niet hertekend
+   - [ ] Logo goed leesbaar (bij drukke foto: verloopband eronder)
    - [ ] Eén oranje accent
    - [ ] Gekrulde apostrof `’`, spelling klopt
    - [ ] Tekst scherp, geen waas
@@ -253,6 +258,7 @@ Plak in hetzelfde Gemini-gesprek, met het beeld erbij. Begin altijd met "Keep ev
 | Wazige tekst / halo | `Keep everything identical. Re-render all text razor-sharp with clean edges, no glow or halo, Inter ExtraBold.` |
 | Logo verkeerd of hertekend | `Keep everything identical. Place the provided Carkijker logo bottom-left, exactly as-is, do not redraw it.` |
 | Logo te groot of te klein | `Keep everything identical. Resize the Carkijker logo to about 22% of the image width, same position bottom-left.` |
+| Logo onleesbaar op drukke foto | `Keep everything identical. Add a subtle dark navy (#1A1A2E) gradient at the very bottom of the photo, from transparent to about 60% opacity, covering only the area below the card. Keep the Carkijker logo bottom-left, two-color, exactly as-is.` |
 | Logo in verkeerde kleur | `Keep everything identical. Replace the logo with the provided two-color Carkijker logo (orange "Car"), exactly as-is, same size and position.` |
 | Rechte apostrof | `Keep everything identical. Replace the straight apostrophe with a curly apostrophe ’.` |
 | Grafiek zonder labels | `Keep everything identical. Add a small grey label above each bar and a bold navy value at the right end of each bar: "[…]" "[…]", …` |
