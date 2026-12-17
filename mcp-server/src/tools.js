@@ -51,6 +51,12 @@ function sorteerOpDealscore(listings) {
   });
 }
 
+// Platformnamen die we niet bij naam doorgeven (verzoek AutoScout24 NL, dec
+// 2026) -- zelfde regel als CarkijkerCore.bronWeergave()/schoneTitel().
+var _NEUTRAAL_RE = /^(autoscout24|autotrack|autotrader|gaspedaal)$/i;
+function bronWeergave(b) { b = String(b || ''); return _NEUTRAAL_RE.test(b) ? 'Autoplatform' : b; }
+function schoneTitel(t) { return String(t || '').replace(/\s*[|\-–—]\s*(autoscout24|autotrack|autotrader|gaspedaal)(\.nl)?\s*$/i, '').trim(); }
+
 // opts.metImg: standaard false -- de MCP-tool search_listings (voor
 // AI-agents) laat imgSrc bewust weg (zie tools.test.js: "geen imgs/imgSrc-
 // ruis"), dat is alleen ruis in een tekst-gesprek. De /ask-route (de
@@ -68,9 +74,9 @@ function compacteListing(a, opts) {
     // localStorage-sleutel _av_favs), en 'id' stond al ongefilterd in de
     // publieke listings-top.json/merken-bestanden die hier worden opgehaald.
     id: a.id,
-    titel: a.titel, merk: a.merk, model: a.model, prijs: a.prijs, jaar: a.jaar, km: a.km,
+    titel: schoneTitel(a.titel), merk: a.merk, model: a.model, prijs: a.prijs, jaar: a.jaar, km: a.km,
     brandstof: a.brandstof, carrosserie: a.carrosserie, transmissie: a.transmissie,
-    dealScore: a.dealScore, bron: a.bron, locatie: a.locatie, url: a.url,
+    dealScore: a.dealScore, bron: bronWeergave(a.bron), locatie: a.locatie, url: a.url,
     bijgewerkt: a.bijgewerkt,
     // dealScore is PUUR prijs-t.o.v.-verwacht (zie lib/dealscore.js) en heeft
     // geen enkel besef van "beschadigd"/"defect" -- een total-loss-auto die
@@ -154,9 +160,9 @@ function marktStatsVoorMerk(marktHistorie, merkNaam, modelNaam, dagenTerugVoorTr
 // agents"-afspraak als compacteListing, zie daar).
 function volledigeListingDetails(a) {
   return {
-    id: a.id, titel: a.titel, merk: a.merk, model: a.model, prijs: a.prijs, jaar: a.jaar, km: a.km,
+    id: a.id, titel: schoneTitel(a.titel), merk: a.merk, model: a.model, prijs: a.prijs, jaar: a.jaar, km: a.km,
     brandstof: a.brandstof, carrosserie: a.carrosserie, transmissie: a.transmissie, kleur: a.kleur || null,
-    locatie: a.locatie, bron: a.bron, url: a.url, bijgewerkt: a.bijgewerkt, eersteGezien: a.eersteGezien || null,
+    locatie: a.locatie, bron: bronWeergave(a.bron), url: a.url, bijgewerkt: a.bijgewerkt, eersteGezien: a.eersteGezien || null,
     dealScore: typeof a.dealScore === 'number' ? a.dealScore : null,
     dealBasis: a.dealBasis || null,
     afschrijvingJaar: typeof a.afschrijvingJaar === 'number' ? a.afschrijvingJaar : null,

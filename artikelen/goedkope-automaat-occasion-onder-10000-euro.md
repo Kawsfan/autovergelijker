@@ -98,7 +98,7 @@ Twijfel je tussen benzine en hybride? De gids [benzine, diesel, hybride of elekt
 
 ## Hoe zijn deze cijfers berekend?
 
-Alle cijfers komen uit het Carkijker-aanbod van Marktplaats, AutoScout24, AutoTrack, AutoTrader, ViaBovag en andere platforms. De selectie bevat 5.732 advertenties met een vraagprijs tot €10.000 en transmissie 'automaat' (peildatum 15 november 2026). Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee.
+Alle cijfers komen uit het Carkijker-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. De selectie bevat 5.732 advertenties met een vraagprijs tot €10.000 en transmissie 'automaat' (peildatum 15 november 2026). Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee.
 
 Prijzen en kilometerstanden zijn de middelste waarde (mediaan), geen gemiddelde. De transmissie komt uit de advertentie zelf. Geautomatiseerde handbakken en elektrische auto's tellen daardoor ook als 'automaat'. Onder 'Range Rover' staan in de advertentiedata ook de Range Rover Sport en Evoque; de link verwijst naar het volledige Land Rover-aanbod.
 
@@ -130,6 +130,6 @@ Zie ook: [Bekijk het volledige occasion-aanbod](https://carkijker.nl/occasions/)
 
 ---
 
-Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
+Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
 
 [HTML-versie van dit artikel](https://carkijker.nl/artikelen/goedkope-automaat-occasion-onder-10000-euro/) · [Alle artikelen](https://carkijker.nl/artikelen/)

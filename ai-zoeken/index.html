@@ -275,10 +275,12 @@ function scoreKlasse(score) {
 // Zelfde bronkleuren als de resultaatkaarten op de hoofdsite (js/04-core.js,
 // .auto-bron-tag) -- consistente huisstijl tussen de gewone zoekmachine en
 // de AI-zoekassistent.
-var BRON_KLEUR = {
-  Marktplaats: '#0063D3', Gaspedaal: '#E87722', ViaBovag: '#003082',
-  AutoScout24: '#FF6600', AutoTrack: '#1B5FA8',
-};
+var BRON_KLEUR = { Marktplaats: '#0063D3', ViaBovag: '#003082' };
+// Zelfde neutralisatie als CarkijkerCore.bronWeergave() (lib/carkijker-core.js).
+function bronWeergave(b) {
+  b = String(b || '');
+  return /^(autoscout24|autotrack|autotrader|gaspedaal)$/i.test(b) ? 'Autoplatform' : b;
+}
 
 var ICON_JAAR = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>';
 var ICON_KM = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>';
@@ -345,7 +347,7 @@ function renderVglBar() {
   slots.innerHTML = _vglAi.map(function (id) {
     var a = _autoData[id];
     var titel = a && a.titel ? a.titel : id;
-    var naam = escHtml(titel.substring(0, 22)) + (titel.length > 22 ? '…' : '');
+    var naam = escHtml(titel.replace(/\s*[|\-–—]\s*(autoscout24|autotrack|autotrader|gaspedaal)(\.nl)?\s*$/i, '').substring(0, 22)) + (titel.length > 22 ? '…' : '');
     var prijs = a && a.prijs != null ? '€' + a.prijs.toLocaleString('nl-NL') : '';
     return '<div class="vgl-slot"><div><div class="naam">' + naam + '</div><div class="prijs">' + prijs + '</div></div>' +
       '<button onclick="toggleAiVgl(event,\'' + id + '\')" aria-label="Verwijder">&times;</button></div>';
@@ -370,7 +372,7 @@ function openVglModalAi() {
     { l: 'Km-stand', r: function (a) { return a.km != null ? a.km.toLocaleString('nl-NL') + ' km' : '—'; } },
     { l: 'Brandstof', r: function (a) { return a.brandstof || '—'; } },
     { l: 'Transmissie', r: function (a) { return a.transmissie || '—'; } },
-    { l: 'Bron', r: function (a) { var c = BRON_KLEUR[a.bron] || '#9ca3af'; return '<span style="font-weight:700;color:' + c + '">' + escHtml(a.bron || '—') + '</span>'; } },
+    { l: 'Bron', r: function (a) { var c = BRON_KLEUR[a.bron] || '#9ca3af'; return '<span style="font-weight:700;color:' + c + '">' + escHtml(bronWeergave(a.bron) || '—') + '</span>'; } },
     { l: 'Dealscore', r: function (a) { return typeof a.dealScore === 'number' ? '<span class="rk-score ' + scoreKlasse(a.dealScore) + '">' + Math.round(a.dealScore) + '</span>' : '—'; } },
   ];
   var cw = Math.floor(74 / sel.length);
@@ -381,7 +383,7 @@ function openVglModalAi() {
       return '<tr><td class="kenmerk">' + row.l + '</td>' + sel.map(function (a) { return '<td>' + row.r(a) + '</td>'; }).join('') + '</tr>';
     }).join('') +
     '</tbody></table>' +
-    sel.map(function (a) { return '<a class="vgl-link" href="' + escHtml(a.url || '#') + '" target="_blank" rel="noopener">Bekijk op ' + escHtml(a.bron || 'bron') + ' &rarr;</a>'; }).join('');
+    sel.map(function (a) { return '<a class="vgl-link" href="' + escHtml(a.url || '#') + '" target="_blank" rel="noopener">Bekijk op ' + escHtml(bronWeergave(a.bron) || 'bron') + ' &rarr;</a>'; }).join('');
   document.getElementById('vglTabelAi').innerHTML = html;
   document.getElementById('vglModalAi').style.display = 'block';
   document.body.style.overflow = 'hidden';
@@ -427,9 +429,9 @@ function renderResultaatKaart(a) {
     '<a class="resultaat-kaart" href="' + escHtml(a.url || '#') + '" target="_blank" rel="noopener">' +
       '<div class="rk-foto">' + fotoHtml + '</div>' +
       '<div class="rk-body">' +
-        '<div class="rk-titel">' + escHtml(a.titel || (a.merk + ' ' + (a.model || ''))) + '</div>' +
+        '<div class="rk-titel">' + escHtml(a.titel ? a.titel.replace(/\s*[|\-–—]\s*(autoscout24|autotrack|autotrader|gaspedaal)(\.nl)?\s*$/i, '') : (a.merk + ' ' + (a.model || ''))) + '</div>' +
         '<div class="rk-chips">' + chips + '</div>' +
-        (a.bron ? '<span class="rk-bron" style="color:' + bronKleur + '">' + escHtml(a.bron) + '</span>' : '') +
+        (a.bron ? '<span class="rk-bron" style="color:' + bronKleur + '">' + escHtml(bronWeergave(a.bron)) + '</span>' : '') +
         waarschuwingHtml +
       '</div>' +
       '<div class="rk-aside">' +

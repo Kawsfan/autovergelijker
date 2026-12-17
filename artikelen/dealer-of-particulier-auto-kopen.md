@@ -18,7 +18,7 @@ Een BOVAG-lidbedrijf (op Carkijker herkenbaar aan de bron ViaBOVAG) is verplicht
 
 ## Hoe herken je dealer of particulier in een advertentie?
 
-Carkijker toont waar mogelijk automatisch een **DEALER**- of **PRIVÉ**-badge op elke advertentiekaart. Advertenties van Gaspedaal, ViaBOVAG en AutoScout24 zijn altijd dealeraanbod; op Marktplaats, de enige bron met echte particuliere verkopers, wordt een advertentie als dealer herkend zodra de titel woorden als 'dealer', 'garage' of 'autobedrijf' bevat, en anders als particulier aangemerkt. Bij een enkele bron waar dit onderscheid niet met zekerheid te maken is, blijft de badge bewust weg in plaats van te gokken.
+Carkijker toont waar mogelijk automatisch een **DEALER**- of **PRIVÉ**-badge op elke advertentiekaart. Advertenties van ViaBOVAG en de andere dealerplatforms zijn altijd dealeraanbod; op Marktplaats, de enige bron met echte particuliere verkopers, wordt een advertentie als dealer herkend zodra de titel woorden als 'dealer', 'garage' of 'autobedrijf' bevat, en anders als particulier aangemerkt. Bij een enkele bron waar dit onderscheid niet met zekerheid te maken is, blijft de badge bewust weg in plaats van te gokken.
 
 ## Praktische tips per situatie
 
@@ -50,6 +50,6 @@ Zie ook: [De complete checklist voor het kopen van een tweedehands auto](https:/
 
 ---
 
-Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
+Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
 
 [HTML-versie van dit artikel](https://carkijker.nl/artikelen/dealer-of-particulier-auto-kopen/) · [Alle artikelen](https://carkijker.nl/artikelen/)

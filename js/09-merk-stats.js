@@ -62,7 +62,7 @@ function _injectCarSchema(cars) {
         a.km ? a.km.toLocaleString('nl-NL') + ' km' : '',
         a.brandstof || '',
         a.transmissie || '',
-        a.bron ? 'Via ' + a.bron : ''
+        a.bron ? 'Via ' + CarkijkerCore.bronWeergave(a.bron) : ''
       ].filter(Boolean);
       var desc = merk + (parts.length ? '  ' + parts.join(', ') + '.' : '.');
       var item = {

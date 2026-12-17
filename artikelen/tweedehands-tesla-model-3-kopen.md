@@ -84,7 +84,7 @@ De Performance is alleen zinvol als je de prestaties echt wilt; je betaalt in ac
 
 ## Hoe betrouwbaar zijn deze cijfers?
 
-Alle marktcijfers komen uit 359 advertenties voor de Tesla Model 3 op Carkijker, met peildatum 20 november 2026. Carkijker bundelt het aanbod van onder meer Marktplaats, AutoScout24, AutoTrack, AutoTrader en ViaBovag. Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee.
+Alle marktcijfers komen uit 359 advertenties voor de Tesla Model 3 op Carkijker, met peildatum 20 november 2026. Carkijker bundelt het aanbod van onder meer Marktplaats en ViaBOVAG. Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee.
 
 Prijzen en kilometerstanden zijn middelste waarden: de helft van de auto's zit erboven, de helft eronder. De data maakt geen onderscheid tussen Standard Range, Long Range en Performance, dus een bouwjaar met veel Long Range-exemplaren kan hoger uitvallen. De cijfers bewegen mee met het aanbod. Bekijk het [actuele Tesla Model 3-aanbod op Carkijker](/occasions/tesla/) voor de stand van vandaag, en gebruik de [Carkijker-dealscore](/artikelen/dealscore-uitgelegd/) om een losse advertentie te beoordelen.
 
@@ -114,6 +114,6 @@ Zie ook: [Bekijk het actuele Tesla Model 3-aanbod](https://carkijker.nl/occasion
 
 ---
 
-Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
+Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
 
 [HTML-versie van dit artikel](https://carkijker.nl/artikelen/tweedehands-tesla-model-3-kopen/) · [Alle artikelen](https://carkijker.nl/artikelen/)

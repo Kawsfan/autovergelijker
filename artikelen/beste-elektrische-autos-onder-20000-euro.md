@@ -116,7 +116,7 @@ Ook de motorrijtuigenbelasting is een kostenpost geworden. Elektrische auto's be
 
 ## Hoe zijn deze cijfers verzameld?
 
-De prijzen en kilometerstanden in deze gids komen uit 966 advertenties van elektrische auto's tot €20.000 op Carkijker, met peildatum 11 november 2026. Carkijker bundelt het aanbod van onder meer Marktplaats, AutoScout24, AutoTrack, AutoTrader en ViaBovag. Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee.
+De prijzen en kilometerstanden in deze gids komen uit 966 advertenties van elektrische auto's tot €20.000 op Carkijker, met peildatum 11 november 2026. Carkijker bundelt het aanbod van onder meer Marktplaats en ViaBOVAG. Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee.
 
 Alle prijzen zijn middelste vraagprijzen (medianen): de helft van de advertenties ligt hoger, de helft lager. Vraagprijzen zijn geen verkoopprijzen, en het aanbod verandert elke dag. Bekijk daarom het [actuele occasion-aanbod op Carkijker](/occasions/) en gebruik de [dealscore](/artikelen/dealscore-uitgelegd/) om een vraagprijs te vergelijken met vergelijkbare auto's. Loop bij een serieuze kandidaat ook de [checklist voor een tweedehands auto](/artikelen/tweedehands-auto-kopen-checklist/) langs.
 
@@ -146,6 +146,6 @@ Zie ook: [Bekijk het volledige occasion-aanbod](https://carkijker.nl/occasions/)
 
 ---
 
-Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
+Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
 
 [HTML-versie van dit artikel](https://carkijker.nl/artikelen/beste-elektrische-autos-onder-20000-euro/) · [Alle artikelen](https://carkijker.nl/artikelen/)

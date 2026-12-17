@@ -81,7 +81,7 @@ Welke brandstof bij jouw kilometers past, lees je in [benzine, diesel, hybride o
 
 ## Hoe betrouwbaar zijn deze cijfers?
 
-De cijfers zijn gebaseerd op 489 advertenties van de BMW 3 Serie op Carkijker, met peildatum 18 november 2026. Het aanbod komt van Marktplaats, AutoScout24, AutoTrack, AutoTrader, ViaBovag en andere platforms. Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee.
+De cijfers zijn gebaseerd op 489 advertenties van de BMW 3 Serie op Carkijker, met peildatum 18 november 2026. Het aanbod komt van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee.
 
 Alle prijzen en kilometerstanden zijn middelste waarden (medianen), geen gemiddelden. Per bouwjaar gaat het om 12 tot 38 advertenties, dus één bouwjaar kan door een paar auto's verschuiven. Het aanbod verandert dagelijks: bekijk het [actuele aanbod BMW 3 Serie occasions](/occasions/bmw/3-serie/) of de [marktanalyse van de BMW 3 Serie](/marktanalyse/bmw/3-serie/) voor de laatste stand. Of een specifieke vraagprijs scherp is, zie je aan de [dealscore](/artikelen/dealscore-uitgelegd/) van die advertentie.
 
@@ -111,6 +111,6 @@ Zie ook: [Bekijk het actuele aanbod BMW 3 Serie occasions](https://carkijker.nl/
 
 ---
 
-Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
+Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
 
 [HTML-versie van dit artikel](https://carkijker.nl/artikelen/tweedehands-bmw-3-serie-kopen/) · [Alle artikelen](https://carkijker.nl/artikelen/)

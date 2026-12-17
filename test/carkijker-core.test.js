@@ -408,3 +408,20 @@ test('bijgewerktTekst', async (t) => {
     assert.match(r, /\d+ \w+, \d{2}:\d{2}/);
   });
 });
+
+test('bronWeergave: merken van AutoScout24 NL worden neutraal, overige bronnen blijven', () => {
+  const { bronWeergave } = require('../lib/carkijker-core');
+  for (const b of ['AutoScout24', 'AutoTrack', 'AutoTrader', 'Gaspedaal', 'autoscout24']) {
+    assert.strictEqual(bronWeergave(b), 'Autoplatform');
+  }
+  assert.strictEqual(bronWeergave('Marktplaats'), 'Marktplaats');
+  assert.strictEqual(bronWeergave('ViaBovag'), 'ViaBovag');
+  assert.strictEqual(bronWeergave(''), '');
+});
+
+test('schoneTitel: haalt "| AutoTrack"-achtervoegsel weg', () => {
+  const { schoneTitel } = require('../lib/carkijker-core');
+  assert.strictEqual(schoneTitel('Audi Q2 Benzine [X-446-RP] | AutoTrack'), 'Audi Q2 Benzine [X-446-RP]');
+  assert.strictEqual(schoneTitel('Volvo V40 - Gaspedaal.nl'), 'Volvo V40');
+  assert.strictEqual(schoneTitel('Opel Astra Sports Tourer'), 'Opel Astra Sports Tourer');
+});

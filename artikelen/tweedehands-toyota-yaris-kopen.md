@@ -81,7 +81,7 @@ Heb je €18.000 of meer te besteden, dan komt de Yaris 4 in beeld, met een lith
 
 ## Hoe betrouwbaar zijn deze cijfers?
 
-De prijzen en kilometerstanden zijn middelste waarden (medianen) uit 547 Toyota Yaris-advertenties op Carkijker, peildatum 15 november 2026. Carkijker bundelt het aanbod van onder meer Marktplaats, AutoScout24, AutoTrack, AutoTrader en ViaBovag. Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee. De Yaris Cross en GR Yaris tellen ook niet mee: dat zijn andere modellen (een SUV en een sportauto) die in de advertentiedata onder "Yaris" staan.
+De prijzen en kilometerstanden zijn middelste waarden (medianen) uit 547 Toyota Yaris-advertenties op Carkijker, peildatum 15 november 2026. Carkijker bundelt het aanbod van onder meer Marktplaats en ViaBOVAG. Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee. De Yaris Cross en GR Yaris tellen ook niet mee: dat zijn andere modellen (een SUV en een sportauto) die in de advertentiedata onder "Yaris" staan.
 
 De prijzen per bouwjaar gelden voor hybride en benzine samen. Bij sommige bouwjaren gaat het om weinig advertenties, zoals 2005. Daar kan één auto de middelste prijs flink verschuiven. Een middelste vraagprijs is bovendien een vraagprijs, geen taxatie of verkoopprijs.
 
@@ -109,6 +109,6 @@ Zie ook: [Bekijk alle tweedehands Toyota Yaris occasions](https://carkijker.nl/o
 
 ---
 
-Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
+Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
 
 [HTML-versie van dit artikel](https://carkijker.nl/artikelen/tweedehands-toyota-yaris-kopen/) · [Alle artikelen](https://carkijker.nl/artikelen/)

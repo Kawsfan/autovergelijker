@@ -82,7 +82,7 @@ Koop je van een particulier, dan heb je minder rechten als er later iets mis bli
 
 ## Hoe betrouwbaar zijn deze cijfers?
 
-Alle cijfers komen uit 609 Volkswagen Golf-advertenties op Carkijker, verzameld van onder meer Marktplaats, AutoScout24, AutoTrack, AutoTrader en ViaBovag (peildatum 15 november 2026). Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee. De Golf Plus en Golf Sportsvan tellen ook niet mee: dat zijn hogere MPV's die in de advertentiedata onder "Golf" staan. Het gaat om vraagprijzen, niet om de uiteindelijke verkoopprijs.
+Alle cijfers komen uit 609 Volkswagen Golf-advertenties op Carkijker, verzameld van onder meer Marktplaats en ViaBOVAG (peildatum 15 november 2026). Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee. De Golf Plus en Golf Sportsvan tellen ook niet mee: dat zijn hogere MPV's die in de advertentiedata onder "Golf" staan. Het gaat om vraagprijzen, niet om de uiteindelijke verkoopprijs.
 
 De prijzen zijn op dit moment stabiel, maar het aanbod verandert dagelijks, dus deze cijfers bewegen mee. Bekijk het [actuele aanbod tweedehands Volkswagen Golf](/occasions/volkswagen/golf/) voor de stand van vandaag en loop bij een serieuze kandidaat de [complete aankoopchecklist](/artikelen/tweedehands-auto-kopen-checklist/) langs.
 
@@ -112,6 +112,6 @@ Zie ook: [Bekijk alle Volkswagen Golf occasions](https://carkijker.nl/occasions/
 
 ---
 
-Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
+Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
 
 [HTML-versie van dit artikel](https://carkijker.nl/artikelen/tweedehands-volkswagen-golf-kopen/) · [Alle artikelen](https://carkijker.nl/artikelen/)

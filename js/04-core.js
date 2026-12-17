@@ -113,6 +113,7 @@ async function laadListings() {
     _vulHeroCijfers(data.stats, data.bijgewerkt);
     alleResultaten = dedupAutos(data.listings || []);
     window._alleAutos = alleResultaten;
+    alleResultaten.forEach(function(a){if(a.titel)a.titel=CarkijkerCore.schoneTitel(a.titel);});
     alleResultaten.forEach(function(a){if(!a.merk||!/^[a-zA-ZÀ-ɏ]/.test(a.merk))a.merk=extraheerMerk(a.titel||"");});
     // a.model bestaat niet in de scraped data (alleen a.merk) -- zonder deze
     // backfill blijft de modeldropdown in Marktanalyse (en dus ook de
@@ -133,7 +134,7 @@ async function laadListings() {
         <div class="geen-resultaten">
           <h2>Nog geen advertenties</h2>
           <p>De scraper draait om 06:00, 12:00 en 18:00 UTC.<br/>
-          Of zoek direct op <a href="https://www.gaspedaal.nl/" target="_blank">Gaspedaal</a>.</p>
+          Probeer het over een paar uur opnieuw.</p>
         </div>`;
       ((document.getElementById('statusTekst')||{})||{}).textContent = 'Nog geen advertenties beschikbaar';
       return;
@@ -146,7 +147,7 @@ async function laadListings() {
       `${window._totaalAdvertenties} advertenties geladen` + (bijgewerkt ? ` · Bijgewerkt: ${bijgewerkt}` : '');
 
     // Update bron badge dynamically based on actual data
-    const bronnen = [...new Set(alleResultaten.map(l => l.bron).filter(Boolean))];
+    const bronnen = [...new Set(alleResultaten.map(l => CarkijkerCore.bronWeergave(l.bron)).filter(Boolean))];
     if (bronnen.length > 0) {
       (document.getElementById('bronBadge')||{}).textContent = bronnen.join(' · ');
     }
@@ -213,6 +214,7 @@ async function laadListings() {
           if(full.length > alleResultaten.length){
             alleResultaten = dedupAutos(full);
             window._alleAutos = alleResultaten;
+            alleResultaten.forEach(function(a){if(a.titel)a.titel=CarkijkerCore.schoneTitel(a.titel);});
             alleResultaten.forEach(function(a){if(!a.merk)a.merk=extraheerMerk(a.titel||'');});
             alleResultaten.forEach(function(a){if(!a.model)a.model=_getModel(a.titel||'');});
             _populeerMerkFilter();
@@ -602,7 +604,7 @@ function toonResultaten(lijst) {
         </div>
           ${a.verdachtGoedkoop?'<div class="auto-check-row"><button type="button" class="auto-deal-pill auto-check-pill" onclick="_toggleDealTip(event)" data-tip="Prijs wijkt statistisch sterk af van vergelijkbare auto\'s. Dat kan een koopje zijn, maar wees extra alert: nooit vooruitbetalen, auto altijd fysiek bekijken.">⚠ Extra check</button></div>':''}
         <div class="auto-card-footer">
-          <span class="auto-bron-tag">${escHtml(a.bron||'—')}${(()=>{var _d=isDealer(a);return _d===true?' · dealer':_d===false?' · privé':'';})()}</span>
+          <span class="auto-bron-tag">${escHtml(CarkijkerCore.bronWeergave(a.bron)||'—')}${(()=>{var _d=isDealer(a);return _d===true?' · dealer':_d===false?' · privé':'';})()}</span>
           ${(a.dealScore!=null&&a.dealScore>0)?'<button type="button" class="auto-deal-pill ds-meter" onclick="_toggleDealTip(event)" data-tip="Dealscore: vergelijkt prijs met soortgelijke occasions'+(a.dealBasis==='regressie'?', gecorrigeerd voor bouwjaar en km-stand':'')+'. Groen (60+) = goede deal, rood (<35) = duur.">'+CarkijkerCore.dealScoreMeterHtml(a.dealScore)+'</button>':''}
         </div></div>
     </div>`);
@@ -757,7 +759,7 @@ function openDetail(id) {
         <h2>${escHtml(a.titel)}</h2>
         <div>
           <div class="detail-prijs">€ ${a.prijs != null ? a.prijs.toLocaleString('nl-NL') : '–'}</div>
-          <div class="detail-prijs-sub">${a.bron || 'Gaspedaal'}</div>
+          <div class="detail-prijs-sub">${escHtml(CarkijkerCore.bronWeergave(a.bron) || 'Autoplatform')}</div>
         </div>
       </div>
       ${(()=>{

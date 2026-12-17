@@ -22,7 +22,7 @@ Vermeld merk, model, bouwjaar, km-stand, brandstoftype, transmissie, onderhoudsh
 
 ## Waar plaats je je advertentie?
 
-De grootste platforms (Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG) bereiken samen de meeste potentiële kopers. Elk platform heeft een net iets ander publiek en prijsstructuur, dus is het zinvol om op meerdere tegelijk te adverteren als je snel wilt verkopen.
+De grote Nederlandse autoplatforms, waaronder Marktplaats en ViaBOVAG, bereiken samen de meeste potentiële kopers. Elk platform heeft een net iets ander publiek en prijsstructuur, dus is het zinvol om op meerdere tegelijk te adverteren als je snel wilt verkopen.
 
 ## Blijf alert op oplichting
 
@@ -50,6 +50,6 @@ Zie ook: [Vergelijk je prijs met de markt (Volkswagen Golf)](https://carkijker.n
 
 ---
 
-Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
+Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
 
 [HTML-versie van dit artikel](https://carkijker.nl/artikelen/auto-verkopen-tips/) · [Alle artikelen](https://carkijker.nl/artikelen/)
