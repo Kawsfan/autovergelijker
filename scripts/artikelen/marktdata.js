@@ -239,7 +239,7 @@ function berekenMarktdata(rows, item, opties) {
   const basis = rows.filter(bruikbaar).filter(a => voldoetAanFilters(a, item.filters));
   const uit = {
     peildatum: opties.peildatum || new Date().toISOString().slice(0, 10),
-    bron: 'Carkijker-aanbod (Marktplaats, AutoScout24, AutoTrack, AutoTrader, ViaBovag e.a.), exclusief advertenties gemarkeerd als verdacht goedkoop',
+    bron: 'Carkijker-aanbod (Marktplaats, ViaBOVAG e.a.), exclusief advertenties gemarkeerd als verdacht goedkoop',
     filters: item.filters || {},
     totaalInSelectie: basis.length,
     modellen: [],

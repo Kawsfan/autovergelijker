@@ -98,7 +98,7 @@ Kijk boven 150.000 km extra naar distributie, koppeling, schokdempers en bij een
 
 ## Hoe zijn deze cijfers tot stand gekomen?
 
-Alle prijzen en kilometerstanden komen uit 5.217 SUV-advertenties met een vraagprijs tot €15.000 op Carkijker, peildatum 23 november 2026. Carkijker bundelt het aanbod van onder meer Marktplaats, AutoScout24, AutoTrack, AutoTrader en ViaBovag. Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee.
+Alle prijzen en kilometerstanden komen uit 5.217 SUV-advertenties met een vraagprijs tot €15.000 op Carkijker, peildatum 23 november 2026. Carkijker bundelt het aanbod van onder meer Marktplaats en ViaBOVAG. Advertenties die als verdacht goedkoop zijn gemarkeerd, tellen niet mee.
 
 Dit overzicht noemt steeds de middelste vraagprijs (mediaan): de helft van de auto's is duurder, de helft goedkoper. Zo vertekenen uitschieters het beeld niet. Het aanbod verandert dagelijks, dus de cijfers bewegen mee. De prijsontwikkeling per model vind je in de marktanalyse, bijvoorbeeld van de [Nissan Qashqai](/marktanalyse/nissan/qashqai/) en de [Kia Sportage](/marktanalyse/kia/sportage/).
 
@@ -130,6 +130,6 @@ Zie ook: [Bekijk tweedehands Nissan Qashqai occasions](https://carkijker.nl/occa
 
 ---
 
-Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
+Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.
 
 [HTML-versie van dit artikel](https://carkijker.nl/artikelen/beste-gezinsauto-suv-onder-15000-euro/) · [Alle artikelen](https://carkijker.nl/artikelen/)

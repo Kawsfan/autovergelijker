@@ -2,7 +2,7 @@
 var TRANS = {
   nl: {
     hero_h1: "Tweedehands auto's van 6 platforms, in één zoekopdracht",
-    hero_p:  "Dagelijks gescraped van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader. Geen account, geen kosten.",
+    hero_p:  "Dagelijks bijgewerkt vanuit 6 Nederlandse autoplatforms, waaronder Marktplaats en ViaBOVAG. Geen account, geen kosten.",
     search_ph: "Zoek op trefwoord, merk, model of plaats",
     lbl: ["Merk","Model","Bouwjaar","Prijs","Brandstof","Km.stand","Transmissie","Carrosserie"],
     sort: {"prijs-asc":"Prijs ↑","prijs-desc":"Prijs ↓","jaar-desc":"Nieuwste","km-asc":"Minste km"},
@@ -38,7 +38,7 @@ var TRANS = {
   },
   en: {
     hero_h1: "Used cars from 6 platforms, in one search",
-    hero_p:  "Daily scraped from Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack and AutoTrader. No account, no costs.",
+    hero_p:  "Updated daily from 6 Dutch car platforms, including Marktplaats and ViaBOVAG. No account, no costs.",
     search_ph: "Search by keyword, make, model or city",
     lbl: ["Make","Model","Year","Price","Fuel","Mileage","Transmission","Body type"],
     sort: {"prijs-asc":"Price \u2191","prijs-desc":"Price \u2193","jaar-desc":"Newest first","km-asc":"Lowest mileage"},

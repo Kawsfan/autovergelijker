@@ -123,7 +123,7 @@
       {l:'Km-stand',r:function(a){return '<b>'+(a.km!=null?a.km.toLocaleString('nl-NL')+' km':'—')+'</b>';}},
       {l:'Brandstof',r:function(a){return a.brandstof||'—';}},
       {l:'Transmissie',r:function(a){return a.transmissie||'—';}},
-      {l:'Bron',r:function(a){var m={'Marktplaats':'#0063D3','Gaspedaal':'#E87722','AutoScout24':'#FF6600','ViaBovag':'#003082'};var c=m[a.bron]||'#9ca3af';return '<span style="font-weight:700;color:'+c+'">'+(a.bron||'—')+'</span>';}},
+      {l:'Bron',r:function(a){var m={'Marktplaats':'#0063D3','ViaBovag':'#003082'};var c=m[a.bron]||'#6b7280';return '<span style="font-weight:700;color:'+c+'">'+escHtml(CarkijkerCore.bronWeergave(a.bron)||'—')+'</span>';}},
       {l:'Dealscore',r:function(a){var s=a.dealScore;if(s==null)return '—';var col=s>60?'#15803d':s<35?'#b91c1c':'#854d0e';var bg=s>60?'#dcfce7':s<35?'#fee2e2':'#fef9c3';var basis=a.dealBasis==='regressie'?' <span style="font-weight:400;color:#9ca3af;font-size:11px">(obv bouwjaar+km)</span>':'';return '<span style="background:'+bg+';color:'+col+';padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700">'+Math.round(s)+' score</span>'+basis;}},
     ];
     tabel.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:14px">'

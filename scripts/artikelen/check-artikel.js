@@ -34,6 +34,8 @@ const VERBODEN = [
   /\been eerlijke vergelijking\b/i, /\bmoeiteloos\b/i, /\bzorgeloos\b/i, /\bgeen paniek\b/i,
   /\ben dat is niet (voor niets|zonder reden)\b/i, /\bde sleutel tot\b/i, /\bin de wereld van\b/i,
   /\bheb je je ooit afgevraagd\b/i,
+  // Merken van AutoScout24 Nederland B.V. niet noemen (hun verzoek, dec 2026).
+  /\b(autoscout24|autotrack|autotrader|gaspedaal)\b/i,
 ];
 const VAGE_KOPPEN = /^(meer informatie|overwegingen|algemeen|inleiding|(onze )?conclusie|tot slot|overig)$/i;
 

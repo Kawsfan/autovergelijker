@@ -7,6 +7,7 @@ const fs   = require('fs');
 const path = require('path');
 const {
   isDealer, carrosserieKlasse, slugifyMerk, dealScoreKleur, dealScoreMeterHtml, icoon,
+  bronWeergave, schoneTitel,
   berekenPrijsHistogram, berekenJaarVerdeling, berekenTopDeals,
   berekenMerkenRanglijst, berekenAlleModelStats, vindVergelijkbareModellen, berekenRegionaleTop,
 } = require('./lib/carkijker-core');
@@ -254,7 +255,7 @@ function renderAutoCard(a, fallbackTitel) {
   // Dealer/particulier en bron samen als één rustig tekstlabel onderaan de
   // kaart, zelfde als de homepage (#220): geen gekleurde badges op de foto.
   const dealer = isDealer(a);
-  const bronLabel = escHtml(a.bron || '') + (dealer === true ? ' · dealer' : dealer === false ? ' · privé' : '');
+  const bronLabel = escHtml(bronWeergave(a.bron)) + (dealer === true ? ' · dealer' : dealer === false ? ' · privé' : '');
   // Eerdere vraagprijs doorgestreept naast de prijs, zelfde bron als de homepage.
   const oudePrijs = (a.prijsHistorie && a.prijsHistorie.length) ? +a.prijsHistorie[a.prijsHistorie.length - 1].prijs : 0;
   const prijsOudHtml = (oudePrijs && a.prijs && oudePrijs > a.prijs) ? '<s class="auto-prijs-oud" title="Eerdere vraagprijs">&euro; ' + fmt(oudePrijs) + '</s>' : '';
@@ -529,7 +530,7 @@ function buildPage({ merkSlug, modelSlug, modelNaam, filtered, listings, modelGr
     filtered.length + ' tweedehands ' + merkName + (modelName ? ' ' + modelName : '') + ' occasions.',
     gemPrijs ? 'Gemiddelde vraagprijs: EUR ' + fmt(gemPrijs) + '.' : '',
     medKm    ? 'Mediaan km-stand: ' + fmt(medKm) + ' km.' : '',
-    'Dagelijks bijgewerkt van 6 platforms, waaronder Marktplaats en AutoScout24.',
+    'Dagelijks bijgewerkt van 6 platforms, waaronder Marktplaats en ViaBOVAG.',
   ].filter(Boolean).join(' ');
   const modelTabel = modelPrijsTabelHtml(merkSlug, merkName, tabelRijen);
 
@@ -701,7 +702,7 @@ const MERK_INTRO = {
       ((modelIntro||merkIntro) ? '<div class="model-intro-blok"><p>'+(modelIntro||merkIntro)+'</p></div>' : '') +
       (kooptip ? '<p class="kooptip">'+kooptip+'</p>' : '') +
       '<h3 style="font-size:.9rem;margin-top:.75rem;margin-bottom:.3rem">Actuele marktdata</h3>' +
-      '<p>Op basis van <strong>'+filtered.length+' actuele advertenties</strong> is de gemiddelde vraagprijs van een tweedehands '+merkName+(modelName?' '+modelName:'')+' <strong>&euro; '+(gemPrijs?fmt(gemPrijs):'onbekend')+'</strong>. De mediaanprijs (de helft van de occasions is goedkoper) ligt op &euro; '+(medPrijs?fmt(medPrijs):'onbekend')+'. De mediaan kilometerstand is '+(medKm?fmt(medKm)+' km':'onbekend')+'. Carkijker vergelijkt dagelijks het aanbod van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader.' +
+      '<p>Op basis van <strong>'+filtered.length+' actuele advertenties</strong> is de gemiddelde vraagprijs van een tweedehands '+merkName+(modelName?' '+modelName:'')+' <strong>&euro; '+(gemPrijs?fmt(gemPrijs):'onbekend')+'</strong>. De mediaanprijs (de helft van de occasions is goedkoper) ligt op &euro; '+(medPrijs?fmt(medPrijs):'onbekend')+'. De mediaan kilometerstand is '+(medKm?fmt(medKm)+' km':'onbekend')+'. Carkijker vergelijkt dagelijks het aanbod van 6 Nederlandse autoplatforms, waaronder Marktplaats en ViaBOVAG.' +
       (trend ? ' De mediaanprijs is de afgelopen ' + trend.nDagen + ' dagen ' + (trend.delta < 0 ? 'met ' + Math.abs(trend.pct) + '% gedaald' : trend.delta > 0 ? 'met ' + trend.pct + '% gestegen' : 'stabiel gebleven') + ' (van &euro; ' + fmt(Math.round(trend.huidig - trend.delta)) + ' naar &euro; ' + fmt(trend.huidig) + ').' : '') +
       (afschrijving ? ' Op basis van vergelijkbare advertenties (gecorrigeerd voor bouwjaar en kilometerstand) verliest een ' + merkName + (modelName?' '+modelName:'') + ' gemiddeld ongeveer &euro; ' + fmt(afschrijving.afschrijvingJaar) + ' per jaar en &euro; ' + fmt(afschrijving.afschrijvingKm) + ' bij een verdubbeling van de kilometerstand.' : '') +
       '</p>' +
@@ -730,7 +731,7 @@ const MERK_INTRO = {
     faqItems.push({
       '@type': 'Question',
       'name': 'Waar kan ik een tweedehands ' + merkName + (modelName ? ' ' + modelName : '') + ' kopen?',
-      'acceptedAnswer': { '@type': 'Answer', 'text': 'Carkijker toont ' + filtered.length + ' tweedehands ' + merkName + (modelName ? ' ' + modelName : '') + ' occasions van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader op één plek. Het aanbod wordt dagelijks bijgewerkt.' }
+      'acceptedAnswer': { '@type': 'Answer', 'text': 'Carkijker toont ' + filtered.length + ' tweedehands ' + merkName + (modelName ? ' ' + modelName : '') + ' occasions van 6 Nederlandse autoplatforms, waaronder Marktplaats en ViaBOVAG op één plek. Het aanbod wordt dagelijks bijgewerkt.' }
     });
     if (tabelRijen.length >= 2) {
       const gs = tabelRijen.slice().sort(function(a, b){ return a.mediaan - b.mediaan; });
@@ -770,14 +771,14 @@ const MERK_INTRO = {
     (modelSlug ? '<a href="/occasions/'+merkSlug+'/'+modelSlug+'/">'+modelName+'</a>' : '') +
     '</nav>\n  <div class="container">\n' +
     '  <h1>'+(modelName?merkName+' '+modelName+' occasions':merkSlug?merkName+' occasions':'Tweedehands auto\'s per merk en stad')+'</h1>\n' +
-    '  <p class="subtitle">'+filtered.length+' tweedehands '+merkName+(modelName?' '+modelName:'')+' occasions, dagelijks bijgewerkt van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader</p>\n' +
+    '  <p class="subtitle">'+filtered.length+' tweedehands '+merkName+(modelName?' '+modelName:'')+' occasions, dagelijks bijgewerkt van 6 Nederlandse autoplatforms, waaronder Marktplaats en ViaBOVAG</p>\n' +
     '  '+statsHtml+'\n' +
     (merkLinks?'  <h2 style="font-size:.95rem;font-weight:700;color:#1a1a2e;margin-bottom:.5rem">Occasions per merk</h2>\n  <div class="model-nav">'+merkLinks+'</div>\n':'') +
     ((!merkSlug && CHINA_HUB_ACTIEF) ? '  <p style="margin:-.25rem 0 1rem;font-size:.875rem"><a href="/occasions/'+CHINA_HUB_SLUG+'/" style="color:#d14413">Tweedehands Chinese elektrische auto\'s: BYD, MG, Xpeng en meer &rarr;</a></p>\n' : '') +
     (stedenLinks?'  <h2 style="font-size:.95rem;font-weight:700;color:#1a1a2e;margin-bottom:.5rem">Occasions per stad</h2>\n  <div class="model-nav">'+stedenLinks+'</div>\n':'') +
     (modelLinks?'  <div class="model-nav">'+modelLinks+'</div>\n':'') +
     (modelTabel?'  '+modelTabel+'\n':'') +
-    ((!merkSlug) ? '  <section style="background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:1.25rem 1.5rem;margin-bottom:1.25rem">' +'<h2 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;color:#1a1a2e">Tweedehands auto kopen in Nederland</h2>' +'<p style="font-size:.875rem;color:#444;line-height:1.6">Carkijker toont dagelijks bijgewerkte occasions van <strong>Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader</strong> op &eacute;&eacute;n plek. Vergelijk '+listings.length+' tweedehands auto&rsquo;s op prijs, km-stand en merk. Klik op een merk om het volledige aanbod te zien, of ga terug naar de <a href="/" style="color:#d14413">live zoekmachine</a> voor uitgebreide filters.</p>' +'</section>\n' : '') +'  <div class="auto-grid" id="aanbod">'+(cards||'<p class="empty">Geen occasions gevonden voor deze combinatie. Probeer een andere merk- of modelcombinatie, of bekijk het <a href="/occasions/" style="color:#d14413">volledige aanbod</a>.</p>')+'</div>\n' +
+    ((!merkSlug) ? '  <section style="background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:1.25rem 1.5rem;margin-bottom:1.25rem">' +'<h2 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;color:#1a1a2e">Tweedehands auto kopen in Nederland</h2>' +'<p style="font-size:.875rem;color:#444;line-height:1.6">Carkijker toont dagelijks bijgewerkte occasions van <strong>6 Nederlandse autoplatforms, waaronder Marktplaats en ViaBOVAG</strong> op &eacute;&eacute;n plek. Vergelijk '+listings.length+' tweedehands auto&rsquo;s op prijs, km-stand en merk. Klik op een merk om het volledige aanbod te zien, of ga terug naar de <a href="/" style="color:#d14413">live zoekmachine</a> voor uitgebreide filters.</p>' +'</section>\n' : '') +'  <div class="auto-grid" id="aanbod">'+(cards||'<p class="empty">Geen occasions gevonden voor deze combinatie. Probeer een andere merk- of modelcombinatie, of bekijk het <a href="/occasions/" style="color:#d14413">volledige aanbod</a>.</p>')+'</div>\n' +
     geoText +
     '  <a href="/" class="back-link">&larr; Terug naar live zoeken</a>\n' +
     '  </div>\n</body>\n</html>';
@@ -849,7 +850,7 @@ function buildChineseEvPage(listings, merkPaginas, marktPaginas) {
   };
 
   // Intro: alleen de zinnen waar de data van vandaag echt achter staat.
-  const intro = ['Op Carkijker staan nu ' + fmt(alle.length) + ' occasions van Chinese automerken, verzameld van Marktplaats, AutoScout24, Gaspedaal en drie andere sites.'];
+  const intro = ['Op Carkijker staan nu ' + fmt(alle.length) + ' occasions van Chinese automerken, verzameld van Marktplaats, ViaBOVAG en vier andere sites.'];
   if (byd.length >= 20 && bydJaar >= nuJaar - 1 && bydKm != null && bydKm < 15000)
     intro.push('BYD-occasions zijn meestal bijna nieuw: de helft is uit ' + bydJaar + ' en heeft minder dan ' + fmt(Math.ceil(bydKm / 1000) * 1000) + ' km gereden.');
   if (mg.length >= 50 && mgJaar && mgKm != null) {
@@ -1088,7 +1089,7 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
   }
   faqItems.push({
     q: 'Waar vind ik tweedehands auto\'s in ' + stad.naam + '?',
-    a: 'Carkijker verzamelt dagelijks occasions uit ' + stad.naam + ' en omgeving van Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack en AutoTrader op één plek, van zowel particuliere verkopers als dealers.',
+    a: 'Carkijker verzamelt dagelijks occasions uit ' + stad.naam + ' en omgeving van 6 Nederlandse autoplatforms, waaronder Marktplaats en ViaBOVAG op één plek, van zowel particuliere verkopers als dealers.',
   });
   // Engelstalige vragen voor steden met veel expats (STEDEN[..].en). Search
   // Console: "used cars amsterdam" stond op positie 8 met 1.030 vertoningen en
@@ -1097,7 +1098,7 @@ function buildStadPage(stadSlug, stad, filtered, listings, landelijkeStats) {
   if (stad.en && filtered.length > 0) {
     enItems.push({
       q: 'How many used cars are for sale in ' + stad.naam + '?',
-      a: 'Carkijker currently lists ' + filtered.length + ' used cars in ' + stad.naam + ' from dealers and private sellers, collected daily from Marktplaats, AutoScout24, Gaspedaal, ViaBOVAG, AutoTrack and AutoTrader. Half of them are priced below &euro; ' + fmt(medPrijs) + '.',
+      a: 'Carkijker currently lists ' + filtered.length + ' used cars in ' + stad.naam + ' from dealers and private sellers, collected daily from 6 Dutch car platforms, including Marktplaats and ViaBOVAG. Half of them are priced below &euro; ' + fmt(medPrijs) + '.',
     });
     enItems.push({
       q: 'What do I need to buy a used car in the Netherlands?',
@@ -1538,6 +1539,7 @@ function main() {
   const raw = JSON.parse(fs.readFileSync(LISTINGS_PATH, 'utf-8'));
   const listings = raw.listings || [];
   console.log('Geladen: ' + listings.length + ' listings');
+  listings.forEach(function(a){ if(a.titel) a.titel = schoneTitel(a.titel); });
   listings.forEach(function(a){ if(!a.merk) a.merk = extraheerMerk(a.titel||''); });
   // Eén keer voor de hele dataset berekend (i.p.v. per marktanalyse-pagina
   // opnieuw) -- zie de toelichting bij vindVergelijkbareModellen() in

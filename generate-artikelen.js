@@ -92,7 +92,7 @@ function buildArtikelMarkdown(art) {
         .map(g => '[' + g.label + '](' + SITE_ORIGIN + g.url + ')').join(', ')
     : '';
 
-  const geoText = 'Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.';
+  const geoText = 'Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.';
 
   return [
     '# ' + decodeEntities(art.titel),
@@ -186,7 +186,7 @@ function buildArtikelPage(art) {
       '</div>'
     : '';
 
-  const geoText = 'Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, AutoScout24, Gaspedaal en ViaBOVAG. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.';
+  const geoText = 'Bronnen: Carkijker aggregeert dagelijks tweedehands auto-aanbod van Marktplaats, ViaBOVAG en andere Nederlandse autoplatforms. Dit artikel is geschreven door de Carkijker-redactie en wordt bijgewerkt zodra relevante regelgeving of marktomstandigheden wijzigen.';
 
   return '<!DOCTYPE html>\n<html lang="nl">\n<head>\n' +
     '  <meta charset="UTF-8">\n' +

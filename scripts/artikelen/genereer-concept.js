@@ -93,6 +93,7 @@ HTML in secties[].html:
 Structuur van de JSON (zie het voorbeeld):
 - "intro" = de directe-antwoord-alinea uit template §2: 40-60 woorden, max 3 zinnen, met minstens één hard cijfer en de exacte zoekterm. Het intro-blok wordt direct onder de H1 getoond.
 - "secties": 4-7 H2-secties, elk answer-first. H3's voor uitsplitsing per bouwjaar/generatie/onderdeel.
+- Noem AutoScout24, AutoTrack, AutoTrader en Gaspedaal nooit bij naam (ook niet als bron). Spreek van "Nederlandse autoplatforms"; Marktplaats en ViaBOVAG mogen wel.
 - Laatste sectie: een korte verantwoording van de cijfers (bron, peildatum, uitgesloten verdacht goedkope advertenties, cijfers bewegen mee met het aanbod) met een link naar het actuele aanbod.
 - "faq": 3-5 vragen die mensen letterlijk zo intikken, met zelfstandige antwoorden van 1-3 zinnen (worden FAQPage-schema).
 - "gerelateerd": 2-3 links (occasion-pagina eerst, dan relevante artikelen/tools).

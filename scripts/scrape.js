@@ -1049,7 +1049,8 @@ function parseerAutoTrack(html, gezien, label) {
     results.push({
       id,
       bron: 'AutoTrack',
-      titel: (item.name || '').substring(0, 80),
+      // Zonder "| AutoTrack"-achtervoegsel: dat merk tonen we niet (zie bronWeergave in lib/carkijker-core.js).
+      titel: (item.name || '').replace(/\s*\|\s*AutoTrack\s*$/i, '').substring(0, 80),
       prijs: typeof prijs === 'string' ? parseInt(prijs.replace(/[^\d]/g, '')) : prijs,
       jaar,
       km,
