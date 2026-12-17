@@ -9,6 +9,11 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  # CSP: 'unsafe-inline' blijft nodig zolang de pagina's inline onclick=/onerror=
+  # en inline <script>-blokken gebruiken. img-src staat https: open omdat
+  # occasion-foto's van tientallen bronnen-CDN's komen. Nieuwe externe
+  # script/fetch-host? Hier toevoegen, anders blokkeert de browser hem.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://xbuznnkrkfdsjyjkarjo.supabase.co wss://xbuznnkrkfdsjyjkarjo.supabase.co https://opendata.rdw.nl https://nominatim.openstreetmap.org https://mcp.carkijker.nl https://wsrv.nl https://images.weserv.nl https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
 
 # Data verandert 3x per dag (scraper-run). Kort cachen scheelt herhaalbezoekers
 # een revalidatie van ~5 MB per bezoek; CORS open voor agents (/voor-agents/).

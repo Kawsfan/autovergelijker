@@ -1,0 +1,6 @@
+# Kwetsbaarheid gevonden op carkijker.nl? Meld het via onderstaand adres.
+# Graag met een korte beschrijving en de stappen om het te reproduceren.
+Contact: mailto:info@carkijker.nl
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: nl, en
+Canonical: https://carkijker.nl/.well-known/security.txt
