@@ -59,9 +59,9 @@
   <url><loc>https://carkijker.nl/occasions/bmw/2-serie/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/4-serie/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/x2/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/bmw/ix3/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/z4/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/7-serie/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/bmw/ix3/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/i3/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/x4/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/i4/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -134,6 +134,23 @@
   <url><loc>https://carkijker.nl/occasions/citroen/e-c4/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/citroen/ds/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/citroen/c2/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/v60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/xc60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/xc40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/v40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/xc90/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/v70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/s60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/v50/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/c30/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/v90/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/xc70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/c70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/s80/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/amazon/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/s40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/s90/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/renault/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/renault/clio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/renault/captur/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -151,23 +168,6 @@
   <url><loc>https://carkijker.nl/occasions/renault/espace/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/renault/talisman/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/renault/austral/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/v60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/xc60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/xc40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/v40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/xc90/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/v70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/s60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/v50/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/v90/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/c30/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/xc70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/c70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/s80/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/amazon/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/s40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/fh/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/opel/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/opel/corsa/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/opel/astra/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -184,6 +184,23 @@
   <url><loc>https://carkijker.nl/occasions/opel/movano/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/opel/adam/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/opel/crossland/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/picanto/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/niro/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/sportage/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/ceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/rio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/stonic/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/xceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/venga/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/ev6/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/proceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/cee'd/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/sorento/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/e-niro/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/(pro)/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/ev2/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/carens/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/toyota/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/toyota/aygo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/toyota/yaris/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -201,23 +218,17 @@
   <url><loc>https://carkijker.nl/occasions/toyota/landcruiser/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/toyota/mirai/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/toyota/iq/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/picanto/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/niro/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/sportage/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/ceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/rio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/stonic/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/venga/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/xceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/ev6/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/proceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/cee'd/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/e-niro/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/sorento/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/(pro)/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/carens/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/ev2/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/leon/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/ibiza/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/ateca/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/arona/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/mii/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/altea/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/tarraco/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/alhambra/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/toledo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/seat/arosa/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/i10/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/kona/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -235,17 +246,6 @@
   <url><loc>https://carkijker.nl/occasions/hyundai/inster/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/matrix/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/i40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/leon/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/ibiza/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/ateca/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/arona/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/mii/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/altea/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/tarraco/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/alhambra/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/toledo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/seat/arosa/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/octavia/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/fabia/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -301,8 +301,8 @@
   <url><loc>https://carkijker.nl/occasions/mini/clubman/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mini/3-deurs/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mini/1.6/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mini/one/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mini/cabrio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mini/one/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mini/electric/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mini/hatchback/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mini/5-deurs/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -336,8 +336,9 @@
   <url><loc>https://carkijker.nl/occasions/mazda/6/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mazda/cx-60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mazda/mx-30/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mazda/demio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mazda/cx-80/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mazda/demio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mazda/6e/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/porsche/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/porsche/cayenne/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/porsche/911/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -461,9 +462,10 @@
   <url><loc>https://carkijker.nl/occasions/overig/fiat/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/toyota/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/porsche/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/overig/audi/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/alfa/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/jeep/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/overig/audi/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/overig/renault/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/opel/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/onderhouden/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/lynk-co/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -482,8 +484,8 @@
   <url><loc>https://carkijker.nl/occasions/mg/tf/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mg/mg3/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mg/mg5/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mg/midget/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mg/marvel-r/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mg/midget/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mg/td/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mg/mgs5/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/subaru/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -527,8 +529,8 @@
   <url><loc>https://carkijker.nl/occasions/leapmotor/c10/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/leapmotor/t03/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/leapmotor/b10/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/leapmotor/b05/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/leapmotor/b03x/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/leapmotor/b05/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/zeekr/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/zeekr/001/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/zeekr/7x/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -552,9 +554,10 @@
   <url><loc>https://carkijker.nl/occasions/genesis/g80/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/chevrolet/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/nio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://carkijker.nl/occasions/saab/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://carkijker.nl/occasions/saab/9-3/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/maxus/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/maxus/edeliver/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/saab/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/daihatsu/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volkswagen/golf/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volkswagen/polo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -597,9 +600,9 @@
   <url><loc>https://carkijker.nl/marktanalyse/bmw/2-serie/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/4-serie/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/x2/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/bmw/ix3/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/z4/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/7-serie/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/bmw/ix3/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/i3/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/x4/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/i4/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -668,6 +671,22 @@
   <url><loc>https://carkijker.nl/marktanalyse/citroen/e-c4/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/citroen/ds/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/citroen/c2/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/v60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/xc60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/xc40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/v40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/xc90/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/v70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/s60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/v50/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/c30/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/v90/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/xc70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/c70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/s80/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/amazon/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/s40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/s90/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/renault/clio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/renault/captur/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/renault/twingo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -684,22 +703,6 @@
   <url><loc>https://carkijker.nl/marktanalyse/renault/espace/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/renault/talisman/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/renault/austral/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/v60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/xc60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/xc40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/v40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/xc90/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/v70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/s60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/v50/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/v90/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/c30/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/xc70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/c70/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/s80/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/amazon/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/s40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/fh/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/opel/corsa/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/opel/astra/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/opel/grandland/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -715,6 +718,22 @@
   <url><loc>https://carkijker.nl/marktanalyse/opel/movano/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/opel/adam/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/opel/crossland/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/picanto/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/niro/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/sportage/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/ceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/rio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/stonic/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/xceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/venga/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/ev6/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/proceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/cee'd/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/sorento/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/e-niro/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/(pro)/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/ev2/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/carens/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/toyota/aygo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/toyota/yaris/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/toyota/corolla/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -731,22 +750,19 @@
   <url><loc>https://carkijker.nl/marktanalyse/toyota/landcruiser/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/toyota/mirai/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/toyota/iq/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/picanto/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/niro/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/sportage/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/ceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/rio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/stonic/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/venga/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/xceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/ev6/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/proceed/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/cee'd/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/e-niro/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/sorento/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/(pro)/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/carens/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/ev2/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/leon/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/ibiza/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/ateca/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/arona/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/mii/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/altea/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/tarraco/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/alhambra/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/toledo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/arosa/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/exeo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/cordoba/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/seat/inca/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/i10/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/kona/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/tucson/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -763,19 +779,6 @@
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/inster/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/matrix/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/i40/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/leon/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/ibiza/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/ateca/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/arona/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/mii/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/altea/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/tarraco/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/alhambra/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/toledo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/arosa/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/exeo/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/cordoba/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/seat/inca/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/octavia/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/fabia/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/kodiaq/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -830,8 +833,8 @@
   <url><loc>https://carkijker.nl/marktanalyse/mini/clubman/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mini/3-deurs/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mini/1.6/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mini/one/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mini/cabrio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mini/one/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mini/electric/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mini/hatchback/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mini/5-deurs/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -865,10 +868,10 @@
   <url><loc>https://carkijker.nl/marktanalyse/mazda/6/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mazda/cx-60/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mazda/mx-30/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mazda/demio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mazda/cx-80/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mazda/cx-6e/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mazda/demio/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mazda/6e/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mazda/cx-6e/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mazda/mx5/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mazda/cx-7/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mazda/cx-9/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1010,14 +1013,14 @@
   <url><loc>https://carkijker.nl/marktanalyse/overig/fiat/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/toyota/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/porsche/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/overig/audi/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/alfa/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/jeep/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/overig/audi/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/overig/renault/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/opel/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/koop%3A/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/honda/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/onderhouden/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/overig/tge/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/lynk-co/01/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/lynk-co/08/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/lynk-co/1.5td/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1034,14 +1037,14 @@
   <url><loc>https://carkijker.nl/marktanalyse/mg/tf/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mg/mg3/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mg/mg5/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mg/midget/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mg/marvel-r/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mg/midget/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mg/td/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mg/mgs5/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mg/zt/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mg/mgs9/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mg/cyberster/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mg/mgs6/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mg/cyberster/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/subaru/forester/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/subaru/xv/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/subaru/outback/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1087,8 +1090,8 @@
   <url><loc>https://carkijker.nl/marktanalyse/leapmotor/c10/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/leapmotor/t03/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/leapmotor/b10/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/leapmotor/b05/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/leapmotor/b03x/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/leapmotor/b05/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/zeekr/001/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/zeekr/7x/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/zeekr/7gt/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1114,10 +1117,10 @@
   <url><loc>https://carkijker.nl/marktanalyse/nio/el6/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nio/el8/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nio/el7/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/maxus/edeliver/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/maxus/deliver/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/saab/9-3/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/saab/9-5/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/maxus/edeliver/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/maxus/deliver/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/daihatsu/cuore/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/daihatsu/sirion/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/daihatsu/terios/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
