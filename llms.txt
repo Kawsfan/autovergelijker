@@ -27,8 +27,8 @@ Carkijker zet het auto-aanbod van 6 Nederlandse platforms, tweedehands en nieuw,
 - [Mercedes-Benz occasions](https://carkijker.nl/occasions/mercedes-benz/)
 - [Peugeot occasions](https://carkijker.nl/occasions/peugeot/)
 - [Kia occasions](https://carkijker.nl/occasions/kia/)
-- [Opel occasions](https://carkijker.nl/occasions/opel/)
 - [Volvo occasions](https://carkijker.nl/occasions/volvo/)
+- [Opel occasions](https://carkijker.nl/occasions/opel/)
 - [Toyota occasions](https://carkijker.nl/occasions/toyota/)
 - [Overzicht alle merken](https://carkijker.nl/occasions/): volledige lijst van occasions per merk en model
 
