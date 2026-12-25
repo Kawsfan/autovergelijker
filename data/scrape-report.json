@@ -1,18 +1,17 @@
 {
-  "timestamp": "2026-12-25T00:48:04.994Z",
-  "totaalNieuw": 28563,
+  "timestamp": "2026-12-25T08:22:23.041Z",
+  "totaalNieuw": 23064,
   "bronnen": {
-    "Marktplaats": 20898,
-    "Gaspedaal": 4265,
+    "Marktplaats": 19657,
     "ViaBovag": 24,
-    "AutoTrack": 1388,
-    "AutoScout24": 1815,
-    "AutoTrader": 173
+    "AutoTrack": 1400,
+    "AutoScout24": 1808,
+    "AutoTrader": 175
   },
   "marktplaats": {
     "gevraagdPerPagina": 30,
     "maxPerPagina": 30,
-    "verzoeken": 855,
-    "ruw": 25363
+    "verzoeken": 816,
+    "ruw": 24103
   }
 }
