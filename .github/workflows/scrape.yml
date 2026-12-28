@@ -70,6 +70,9 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
+          # Basis vastleggen (main zoals gecheckout bij start van deze job) --
+          # nodig voor de conflict-check hieronder, VOOR we zelf committen.
+          BASIS_COMMIT=$(git rev-parse HEAD)
           # index.html hoort hierbij: generate-occasions.js herschrijft daar de
           # statische merken-/steden-linkblokken in (updateHomepageMerkenLinks/
           # updateHomepageStedenLinks). Stond dit lijstje niet compleet, dan
@@ -87,9 +90,51 @@ jobs:
             exit 0
           fi
           git commit -m "Auto: listings + occasions bijgewerkt"
+
+          # Gezien in de week van 21-28 dec: het aantal mislukte runs liep op
+          # (4 -> 10/week) doordat de scrape-watchdog (.github/workflows/
+          # scrape-watchdog.yml) vaker inhaalruns triggerde, wat de kans op
+          # twee elkaar overlappende scrape-runs vergrootte. Zo'n botsing is
+          # GEEN "echte" samenvoeg-kwestie: elke run herschrijft dezelfde
+          # gegenereerde bestanden (data/, occasions/, marktanalyse/,
+          # artikelen/, sitemap.xml, llms.txt, en de generator-blokken in
+          # index.html) helemaal opnieuw vanaf de live brondata, dus de net
+          # gegenereerde versie is altijd een geldige, actuele snapshot.
+          # Voorwaarde om dat veilig automatisch op te lossen: ALLE commits
+          # die intussen op main bijkwamen moeten zelf ook scrape-auto-commits
+          # zijn (zelfde commit-boodschap). Zodra daar een PR-merge tussen
+          # zit, NOOIT automatisch oplossen -- dan zou een mensenwijziging in
+          # bv. index.html stilletjes overschreven kunnen worden, en dat is
+          # precies waarom deze guard hier ooit is gezet (zie de git-geschiedenis
+          # van dit bestand voor het 20 aug- en 4 dec-incident).
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
-            echo "Push poging $i mislukt, retry in 10s..."
+            if git pull --rebase origin main; then
+              git push && exit 0
+            fi
+            CONFLICTEN=$(git diff --name-only --diff-filter=U)
+            if [ -z "$CONFLICTEN" ]; then
+              echo "Pull/rebase mislukt zonder conflicten (bv. netwerkfout) -- retry in 10s..."
+              git rebase --abort 2>/dev/null || true
+              sleep 10
+              continue
+            fi
+            NIEUWE_COMMITS=$(git log --format=%s "$BASIS_COMMIT"..origin/main)
+            ANDERS_DAN_AUTO=$(echo "$NIEUWE_COMMITS" | grep -v '^Auto: listings + occasions bijgewerkt$' || true)
+            if [ -n "$ANDERS_DAN_AUTO" ]; then
+              echo "Conflict met een niet-scrape-commit op main -- handmatige aandacht nodig, niet automatisch oplossen:"
+              echo "$NIEUWE_COMMITS"
+              git rebase --abort
+              break
+            fi
+            echo "Conflict is puur tegen een andere scrape-auto-commit -- onze net gegenereerde versie overschrijft veilig:"
+            echo "$CONFLICTEN"
+            echo "$CONFLICTEN" | xargs git checkout --theirs --
+            echo "$CONFLICTEN" | xargs git add --
+            if GIT_EDITOR=true git rebase --continue; then
+              git push && exit 0
+            fi
+            echo "Rebase-continue of push alsnog mislukt, retry in 10s..."
+            git rebase --abort 2>/dev/null || true
             sleep 10
           done
           exit 1
