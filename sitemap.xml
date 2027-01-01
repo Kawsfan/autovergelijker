@@ -39,10 +39,10 @@
   <url><loc>https://carkijker.nl/occasions/volkswagen/transporter/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volkswagen/t-roc/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volkswagen/caddy/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volkswagen/up!/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volkswagen/crafter/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volkswagen/passat/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volkswagen/up!/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volkswagen/id.3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volkswagen/passat/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volkswagen/t-cross/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volkswagen/id.4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volkswagen/touran/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -54,8 +54,8 @@
   <url><loc>https://carkijker.nl/occasions/bmw/1-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/5-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/x5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/bmw/x1/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/x3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/bmw/x1/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/2-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/4-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/x2/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -65,11 +65,28 @@
   <url><loc>https://carkijker.nl/occasions/bmw/i4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/7-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/bmw/x4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/bmw/6-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/bmw/x6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/sprinter/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/a-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/c-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/vito/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/e-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/cla-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/b-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/cla/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/glc-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/v-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/glc/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/s-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/gla-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/gla/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/citan/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mercedes-benz/gle-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/audi/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/audi/a3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/audi/a6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/audi/a4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/audi/a6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/audi/q3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/audi/a1/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/audi/q5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -83,23 +100,6 @@
   <url><loc>https://carkijker.nl/occasions/audi/rs6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/audi/rs3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/audi/s3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/a-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/sprinter/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/c-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/vito/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/e-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/cla-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/b-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/cla/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/glc-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/v-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/glc/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/gla-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/s-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/gla/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/citan/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mercedes-benz/gle-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/peugeot/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/peugeot/208/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/peugeot/308/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -110,8 +110,8 @@
   <url><loc>https://carkijker.nl/occasions/peugeot/5008/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/peugeot/207/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/peugeot/partner/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/peugeot/expert/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/peugeot/206/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/peugeot/expert/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/peugeot/508/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/peugeot/e-208/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/peugeot/e-2008/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -125,31 +125,14 @@
   <url><loc>https://carkijker.nl/occasions/volvo/xc90/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volvo/s60/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volvo/v50/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/volvo/c30/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volvo/v90/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/volvo/c30/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volvo/s80/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volvo/xc70/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volvo/c70/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volvo/s40/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volvo/c40/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/volvo/s90/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/corsa/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/astra/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/grandland/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/mokka/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/vivaro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/karl/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/meriva/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/crossland-x/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/combo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/insignia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/zafira/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/movano/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/crossland/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/agila/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/adam/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/opel/mokka-e/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/toyota/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/toyota/aygo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/toyota/yaris/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -167,23 +150,6 @@
   <url><loc>https://carkijker.nl/occasions/toyota/mirai/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/toyota/verso-s/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/toyota/iq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/picanto/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/niro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/sportage/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/ceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/rio/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/stonic/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/proceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/xceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/ev6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/venga/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/cee'd/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/e-niro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/sorento/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/(pro)/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/carens/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/kia/seltos/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/renault/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/renault/clio/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/renault/twingo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -201,6 +167,40 @@
   <url><loc>https://carkijker.nl/occasions/renault/talisman/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/renault/espace/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/renault/modus/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/corsa/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/astra/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/grandland/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/mokka/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/vivaro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/karl/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/meriva/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/crossland-x/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/combo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/insignia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/zafira/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/movano/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/crossland/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/agila/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/adam/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/opel/mokka-e/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/picanto/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/niro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/sportage/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/ceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/rio/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/stonic/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/proceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/xceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/ev6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/venga/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/cee'd/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/e-niro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/sorento/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/(pro)/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/carens/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/kia/seltos/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/citroen/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/citroen/c1/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/citroen/c3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -215,8 +215,8 @@
   <url><loc>https://carkijker.nl/occasions/citroen/ds4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/citroen/grand/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/citroen/jumper/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/citroen/ds/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/citroen/c2/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/citroen/ds/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/citroen/xsara/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/fiat/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/fiat/500/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -266,25 +266,25 @@
   <url><loc>https://carkijker.nl/occasions/hyundai/i20/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/i30/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/ioniq-5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/hyundai/ix20/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/hyundai/ioniq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/ix35/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/hyundai/ix20/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/atos/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/hyundai/ioniq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/getz/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/bayon/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/santa-fe/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/matrix/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/hyundai/inster/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/hyundai/nexo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/hyundai/i40/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/octavia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/fabia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/skoda/kodiaq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/superb/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/karoq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/skoda/kodiaq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/enyaq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/skoda/kamiq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/citigo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/skoda/kamiq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/scala/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/yeti/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/skoda/rapid/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -306,20 +306,20 @@
   <url><loc>https://carkijker.nl/occasions/mini/1.5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mini/john/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mini/aceman/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/mini/2.0/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mini/1.4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mini/2.0/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/qashqai/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/micra/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/juke/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/nissan/leaf/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/note/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/nissan/leaf/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/x-trail/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/pixo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/pulsar/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/interstar/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/nissan/qashqai%2B2/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/nv200/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/nissan/qashqai%2B2/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/townstar/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/ariya/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/nissan/navara/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -364,6 +364,7 @@
   <url><loc>https://carkijker.nl/occasions/mitsubishi/pajero/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mitsubishi/lancer/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/mitsubishi/canter/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/mitsubishi/galant/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/dacia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/dacia/sandero/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/dacia/duster/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -453,6 +454,7 @@
   <url><loc>https://carkijker.nl/occasions/overig/mini/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/fiat/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/mooie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/overig/tge/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/toyota/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/peugeot/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/opel/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -463,7 +465,6 @@
   <url><loc>https://carkijker.nl/occasions/overig/kia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/volkswagen/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/overig/ford/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/overig/alfa/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/lynk-co/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/lynk-co/01/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/lynk-co/08/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -510,6 +511,7 @@
   <url><loc>https://carkijker.nl/occasions/smart/eq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/smart/0.7/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/smart/smart/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/smart/cabrio/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/jaecoo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/jaecoo/7/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/jaecoo/5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -537,11 +539,11 @@
   <url><loc>https://carkijker.nl/occasions/dodge/dodge/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/iveco/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/iveco/daily/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/occasions/chevrolet/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/genesis/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/genesis/gv70/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/genesis/gv60/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/occasions/genesis/g80/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/occasions/chevrolet/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/nio/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/saab/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://carkijker.nl/occasions/daihatsu/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -567,10 +569,10 @@
   <url><loc>https://carkijker.nl/marktanalyse/volkswagen/transporter/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volkswagen/t-roc/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volkswagen/caddy/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volkswagen/up!/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volkswagen/crafter/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volkswagen/passat/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volkswagen/up!/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volkswagen/id.3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volkswagen/passat/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volkswagen/t-cross/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volkswagen/id.4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volkswagen/touran/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -581,8 +583,8 @@
   <url><loc>https://carkijker.nl/marktanalyse/bmw/1-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/5-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/x5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/bmw/x1/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/x3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/bmw/x1/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/2-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/4-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/x2/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -592,10 +594,26 @@
   <url><loc>https://carkijker.nl/marktanalyse/bmw/i4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/7-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/bmw/x4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/bmw/6-serie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/bmw/x6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/sprinter/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/a-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/c-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/vito/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/e-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/cla-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/b-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/cla/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/glc-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/v-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/glc/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/s-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/gla-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/gla/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/citan/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/gle-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/audi/a3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/audi/a6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/audi/a4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/audi/a6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/audi/q3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/audi/a1/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/audi/q5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -609,22 +627,6 @@
   <url><loc>https://carkijker.nl/marktanalyse/audi/rs6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/audi/rs3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/audi/s3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/a-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/sprinter/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/c-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/vito/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/e-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/cla-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/b-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/cla/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/glc-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/v-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/glc/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/gla-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/s-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/gla/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/citan/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mercedes-benz/gle-klasse/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/peugeot/208/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/peugeot/308/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/peugeot/107/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -634,8 +636,8 @@
   <url><loc>https://carkijker.nl/marktanalyse/peugeot/5008/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/peugeot/207/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/peugeot/partner/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/peugeot/expert/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/peugeot/206/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/peugeot/expert/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/peugeot/508/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/peugeot/e-208/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/peugeot/e-2008/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -649,30 +651,14 @@
   <url><loc>https://carkijker.nl/marktanalyse/volvo/xc90/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volvo/s60/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volvo/v50/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/volvo/c30/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volvo/v90/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/volvo/c30/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volvo/s80/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volvo/xc70/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volvo/c70/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volvo/s40/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volvo/c40/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/volvo/s90/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/corsa/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/astra/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/grandland/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/mokka/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/vivaro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/karl/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/meriva/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/crossland-x/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/combo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/insignia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/zafira/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/movano/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/crossland/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/agila/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/adam/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/opel/mokka-e/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/toyota/aygo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/toyota/yaris/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/toyota/c-hr/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -689,22 +675,6 @@
   <url><loc>https://carkijker.nl/marktanalyse/toyota/mirai/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/toyota/verso-s/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/toyota/iq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/picanto/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/niro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/sportage/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/ceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/rio/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/stonic/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/proceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/xceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/ev6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/venga/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/cee'd/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/e-niro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/sorento/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/(pro)/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/carens/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/kia/seltos/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/renault/clio/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/renault/twingo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/renault/captur/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -721,6 +691,38 @@
   <url><loc>https://carkijker.nl/marktanalyse/renault/talisman/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/renault/espace/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/renault/modus/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/corsa/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/astra/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/grandland/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/mokka/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/vivaro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/karl/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/meriva/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/crossland-x/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/combo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/insignia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/zafira/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/movano/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/crossland/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/agila/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/adam/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/opel/mokka-e/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/picanto/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/niro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/sportage/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/ceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/rio/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/stonic/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/proceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/xceed/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/ev6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/venga/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/cee'd/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/e-niro/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/sorento/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/(pro)/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/carens/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/kia/seltos/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/citroen/c1/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/citroen/c3/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/citroen/c4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -734,8 +736,8 @@
   <url><loc>https://carkijker.nl/marktanalyse/citroen/ds4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/citroen/grand/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/citroen/jumper/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/citroen/ds/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/citroen/c2/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/citroen/ds/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/citroen/xsara/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/fiat/500/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/fiat/panda/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -768,7 +770,7 @@
   <url><loc>https://carkijker.nl/marktanalyse/suzuki/swace/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/suzuki/sx4-s-cross/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/suzuki/samurai/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/suzuki/kizashi/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/suzuki/across/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/seat/leon/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/seat/ibiza/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/seat/ateca/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -788,24 +790,24 @@
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/i20/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/i30/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/ioniq-5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/hyundai/ix20/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/hyundai/ioniq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/ix35/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/hyundai/ix20/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/atos/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/hyundai/ioniq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/getz/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/bayon/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/santa-fe/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/matrix/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/hyundai/inster/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/hyundai/nexo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/hyundai/i40/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/octavia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/fabia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/skoda/kodiaq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/superb/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/karoq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/skoda/kodiaq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/enyaq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/skoda/kamiq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/citigo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/skoda/kamiq/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/scala/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/yeti/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/skoda/rapid/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -828,19 +830,19 @@
   <url><loc>https://carkijker.nl/marktanalyse/mini/1.5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mini/john/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mini/aceman/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/mini/2.0/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/mini/1.4/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/mini/2.0/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/qashqai/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/micra/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/juke/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/nissan/leaf/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/note/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/nissan/leaf/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/x-trail/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/pixo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/pulsar/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/interstar/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/nissan/qashqai%2B2/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/nv200/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/nissan/qashqai%2B2/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/townstar/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/ariya/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nissan/navara/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -997,6 +999,7 @@
   <url><loc>https://carkijker.nl/marktanalyse/overig/mini/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/fiat/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/mooie/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/overig/tge/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/toyota/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/peugeot/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/opel/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1007,7 +1010,6 @@
   <url><loc>https://carkijker.nl/marktanalyse/overig/kia/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/volkswagen/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/overig/ford/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/overig/alfa/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/lynk-co/01/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/lynk-co/08/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/lynk-co/1.5td/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1068,6 +1070,7 @@
   <url><loc>https://carkijker.nl/marktanalyse/smart/0.7/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/smart/smart/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/smart/crossblade/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/smart/cabrio/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/jaecoo/7/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/jaecoo/5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/jaecoo/8/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1089,14 +1092,14 @@
   <url><loc>https://carkijker.nl/marktanalyse/dodge/dodge/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/iveco/daily/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/iveco/gesloten/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/genesis/gv70/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/genesis/gv60/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://carkijker.nl/marktanalyse/genesis/g80/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/chevrolet/spark/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/chevrolet/aveo/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/chevrolet/corvette/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/chevrolet/silverado/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/chevrolet/matiz/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/genesis/gv70/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/genesis/gv60/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://carkijker.nl/marktanalyse/genesis/g80/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nio/et5/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nio/el6/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://carkijker.nl/marktanalyse/nio/el8/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
